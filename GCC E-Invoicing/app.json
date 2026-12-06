@@ -9,7 +9,7 @@
   "EULA": "https://www.clouditservice.com/eula",
   "help": "https://www.clouditservice.com/einvoicing/help",
   "url": "https://www.clouditservice.com",
-  "logo": "",
+  "logo": "logo.png",
   "contextSensitiveHelpUrl": "https://www.clouditservice.com/einvoicing/help/",
   "dependencies": [
     {

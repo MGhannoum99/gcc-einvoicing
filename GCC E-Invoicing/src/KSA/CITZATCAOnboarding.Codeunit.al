@@ -14,7 +14,6 @@ codeunit 70100018 "CIT ZATCA Onboarding"
     Access = Public;
 
     var
-        Bytes: Codeunit "CIT Bytes";
         WrongStatusErr: Label 'EGS unit %1 must have status %2 for this step. Current status: %3.', Comment = '%1 = code, %2 = expected status, %3 = current status';
 
     procedure CreateKey(var EGSUnit: Record "CIT ZATCA EGS Unit")

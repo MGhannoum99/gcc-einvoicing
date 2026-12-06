@@ -64,9 +64,9 @@ codeunit 70100017 "CIT ZATCA Integration" implements IDocumentSender, IDocumentR
 
     local procedure SaveResponse(var Submission: Record "CIT ZATCA Submission"; ApiClient: Codeunit "CIT ZATCA API Client"; Response: JsonObject)
     var
+        Base64Convert: Codeunit "Base64 Convert";
         Token: JsonToken;
         OutStr: OutStream;
-        Base64Convert: Codeunit "Base64 Convert";
     begin
         Submission."HTTP Status" := ApiClient.GetLastStatusCode();
         Submission."Submitted At" := CurrentDateTime();

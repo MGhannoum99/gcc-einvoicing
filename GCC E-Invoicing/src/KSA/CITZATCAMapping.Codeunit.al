@@ -21,7 +21,7 @@ codeunit 70100015 "CIT ZATCA Mapping"
         Header."Buyer Name" := SalesInvoiceHeader."Bill-to Name";
         Header."Buyer Street" := SalesInvoiceHeader."Bill-to Address";
         Header."Buyer City" := SalesInvoiceHeader."Bill-to City";
-        Header."Buyer Postal Code" := SalesInvoiceHeader."Bill-to Post Code";
+        Header."Buyer Postal Code" := CopyStr(SalesInvoiceHeader."Bill-to Post Code", 1, MaxStrLen(Header."Buyer Postal Code"));
         Header."Buyer Country" := CopyStr(CountryOrDefault(SalesInvoiceHeader."Bill-to Country/Region Code"), 1, 2);
         Header."Buyer VAT No." := SalesInvoiceHeader."VAT Registration No.";
         Header."Supply Date" := SalesInvoiceHeader."Shipment Date";
@@ -48,7 +48,7 @@ codeunit 70100015 "CIT ZATCA Mapping"
         Header."Buyer Name" := SalesCrMemoHeader."Bill-to Name";
         Header."Buyer Street" := SalesCrMemoHeader."Bill-to Address";
         Header."Buyer City" := SalesCrMemoHeader."Bill-to City";
-        Header."Buyer Postal Code" := SalesCrMemoHeader."Bill-to Post Code";
+        Header."Buyer Postal Code" := CopyStr(SalesCrMemoHeader."Bill-to Post Code", 1, MaxStrLen(Header."Buyer Postal Code"));
         Header."Buyer Country" := CopyStr(CountryOrDefault(SalesCrMemoHeader."Bill-to Country/Region Code"), 1, 2);
         Header."Buyer VAT No." := SalesCrMemoHeader."VAT Registration No.";
         Header."Billing Reference No." := SalesCrMemoHeader."Applies-to Doc. No.";
