@@ -85,7 +85,7 @@ codeunit 70100001 "CIT DER"
     var
         Parts: List of [Text];
         Content: List of [Integer];
-        Arc: BigInteger;
+        Arc: Integer;
         Encoded: List of [Integer];
         First: Integer;
         Second: Integer;

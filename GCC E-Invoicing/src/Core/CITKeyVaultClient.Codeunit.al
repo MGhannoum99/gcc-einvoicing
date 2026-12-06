@@ -144,11 +144,13 @@ codeunit 70100004 "CIT Key Vault Client"
         Json: JsonObject;
         Token: JsonToken;
         ExpiresIn: Integer;
+        Scope: Text;
     begin
         if (not AccessToken.IsEmpty()) and (CurrentDateTime() < TokenExpiresAt) then
             exit(AccessToken);
+        Scope := ScopeTxt;
         // TODO(spike): URL-encode the client secret; SecretText cannot go through TypeHelper.UrlEncode.
-        Content.WriteFrom(SecretStrSubstNo('grant_type=client_credentials&client_id=%1&client_secret=%2&scope=%3', ClientId, ClientSecret, ScopeTxt));
+        Content.WriteFrom(SecretStrSubstNo('grant_type=client_credentials&client_id=%1&client_secret=%2&scope=%3', ClientId, ClientSecret, Scope));
         Content.GetHeaders(ContentHeaders);
         ContentHeaders.Remove('Content-Type');
         ContentHeaders.Add('Content-Type', 'application/x-www-form-urlencoded');
