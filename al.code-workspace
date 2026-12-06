@@ -1,0 +1,10 @@
+{
+  "folders": [
+    { "path": "GCC E-Invoicing" },
+    { "path": "GCC E-Invoicing Test" },
+    { "path": ".AL-Go" }
+  ],
+  "settings": {
+    "al.codeAnalyzers": [ "${AppSourceCop}", "${CodeCop}", "${UICop}" ]
+  }
+}

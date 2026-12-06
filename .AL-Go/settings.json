@@ -1,0 +1,28 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/AL-Go-Actions/v10.1/.Modules/settings.schema.json",
+  "country": "w1",
+  "appSourceCopMandatoryAffixes": [
+    "CIT"
+  ],
+  "enableAppSourceCop": true,
+  "enableCodeCop": true,
+  "enableUICop": true,
+  "enablePerTenantExtensionCop": false,
+  "rulesetFile": "",
+  "appFolders": [
+    "GCC E-Invoicing"
+  ],
+  "testFolders": [
+    "GCC E-Invoicing Test"
+  ],
+  "bcptTestFolders": [],
+  "environments": [
+    "CloudIT-Dev"
+  ],
+  "DeployToCloudIT-Dev": {
+    "EnvironmentType": "SaaS",
+    "EnvironmentName": "CloudIT-Dev",
+    "Branches": [ "main" ],
+    "continuousDeployment": true
+  }
+}

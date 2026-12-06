@@ -1,0 +1,43 @@
+{
+  "id": "9482a1da-f727-4bc2-bace-40e8b1f9bf46",
+  "name": "GCC E-Invoicing",
+  "publisher": "Cloud IT Service",
+  "version": "1.0.0.0",
+  "brief": "ZATCA (Saudi Arabia) Phase 2 e-invoicing for Business Central, with a UAE module to follow.",
+  "description": "Direct connection from Business Central to ZATCA's Fatoora platform: UBL 2.1 XML, invoice hash chain, ECDSA secp256k1 cryptographic stamp, QR code, CSID onboarding and renewal, clearance and reporting. Built on the Business Central E-Document framework.",
+  "privacyStatement": "https://www.clouditservice.com/privacy",
+  "EULA": "https://www.clouditservice.com/eula",
+  "help": "https://www.clouditservice.com/einvoicing/help",
+  "url": "https://www.clouditservice.com",
+  "logo": "",
+  "contextSensitiveHelpUrl": "https://www.clouditservice.com/einvoicing/help/",
+  "dependencies": [
+    {
+      "id": "e1d97edc-c239-46b4-8d84-6368bdf67c8b",
+      "name": "E-Document Core",
+      "publisher": "Microsoft",
+      "version": "27.0.0.0"
+    }
+  ],
+  "screenshots": [],
+  "platform": "27.0.0.0",
+  "application": "27.0.0.0",
+  "idRanges": [
+    {
+      "from": 70100000,
+      "to": 70100499
+    }
+  ],
+  "resourceExposurePolicy": {
+    "allowDebugging": false,
+    "allowDownloadingSource": false,
+    "includeSourceInSymbolFile": false
+  },
+  "runtime": "16.0",
+  "target": "Cloud",
+  "features": [
+    "NoImplicitWith",
+    "TranslationFile"
+  ],
+  "supportedLocales": [ "en-US", "ar-SA" ]
+}

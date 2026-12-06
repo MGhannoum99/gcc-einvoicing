@@ -1,0 +1,153 @@
+namespace CloudIT.EInvoicing.KSA;
+
+using System.Text;
+
+/// <summary>
+/// Fatoora API calls (Developer Portal manual, API summary): compliance CSID, compliance
+/// check, production CSID, renewal, clearance and reporting. Basic authentication uses
+/// binarySecurityToken:secret; the secret stays SecretText end to end.
+/// </summary>
+codeunit 70100012 "CIT ZATCA API Client"
+{
+    Access = Public;
+
+    var
+        LastStatusCode: Integer;
+        LastResponseText: Text;
+        AcceptVersionTxt: Label 'V2', Locked = true;
+        ApiErr: Label 'ZATCA returned HTTP %1 for %2: %3', Comment = '%1 = status code, %2 = API name, %3 = response';
+
+    procedure RequestComplianceCsid(Setup: Record "CIT ZATCA Setup"; Otp: Text; CsrForApi: Text; var RequestId: Text; var BinarySecurityToken: Text; var Secret: SecretText)
+    var
+        Body: JsonObject;
+        Response: JsonObject;
+    begin
+        Body.Add('csr', CsrForApi);
+        Response := Send(Setup, 'POST', '/compliance', Body, Otp, '', false, '', true);
+        ReadCsidResponse(Response, RequestId, BinarySecurityToken, Secret);
+    end;
+
+    procedure ComplianceCheck(Setup: Record "CIT ZATCA Setup"; BinarySecurityToken: Text; Secret: SecretText; InvoiceHash: Text; Uuid: Text; InvoiceXmlBase64: Text): JsonObject
+    begin
+        exit(Send(Setup, 'POST', '/compliance/invoices', InvoiceBody(InvoiceHash, Uuid, InvoiceXmlBase64), '', BinarySecurityToken, false, '', false, Secret));
+    end;
+
+    procedure RequestProductionCsid(Setup: Record "CIT ZATCA Setup"; ComplianceToken: Text; ComplianceSecret: SecretText; ComplianceRequestId: Text; var RequestId: Text; var BinarySecurityToken: Text; var Secret: SecretText)
+    var
+        Body: JsonObject;
+        Response: JsonObject;
+    begin
+        Body.Add('compliance_request_id', ComplianceRequestId);
+        Response := Send(Setup, 'POST', '/production/csids', Body, '', ComplianceToken, false, '', true, ComplianceSecret);
+        ReadCsidResponse(Response, RequestId, BinarySecurityToken, Secret);
+    end;
+
+    procedure RenewProductionCsid(Setup: Record "CIT ZATCA Setup"; Otp: Text; CsrForApi: Text; ProductionToken: Text; ProductionSecret: SecretText; var RequestId: Text; var BinarySecurityToken: Text; var Secret: SecretText)
+    var
+        Body: JsonObject;
+        Response: JsonObject;
+    begin
+        Body.Add('csr', CsrForApi);
+        Response := Send(Setup, 'PATCH', '/production/csids', Body, Otp, ProductionToken, false, '', true, ProductionSecret);
+        ReadCsidResponse(Response, RequestId, BinarySecurityToken, Secret);
+    end;
+
+    /// <summary>B2B clearance. Returns the response; "clearedInvoice" holds the cleared XML (Base64) that becomes the legal invoice.</summary>
+    procedure ClearInvoice(Setup: Record "CIT ZATCA Setup"; ProductionToken: Text; ProductionSecret: SecretText; InvoiceHash: Text; Uuid: Text; InvoiceXmlBase64: Text): JsonObject
+    begin
+        exit(Send(Setup, 'POST', '/invoices/clearance/single', InvoiceBody(InvoiceHash, Uuid, InvoiceXmlBase64), '', ProductionToken, true, '1', false, ProductionSecret));
+    end;
+
+    /// <summary>B2C reporting, within 24 hours of issue.</summary>
+    procedure ReportInvoice(Setup: Record "CIT ZATCA Setup"; ProductionToken: Text; ProductionSecret: SecretText; InvoiceHash: Text; Uuid: Text; InvoiceXmlBase64: Text): JsonObject
+    begin
+        exit(Send(Setup, 'POST', '/invoices/reporting/single', InvoiceBody(InvoiceHash, Uuid, InvoiceXmlBase64), '', ProductionToken, true, '0', false, ProductionSecret));
+    end;
+
+    procedure GetLastStatusCode(): Integer
+    begin
+        exit(LastStatusCode);
+    end;
+
+    procedure GetLastResponseText(): Text
+    begin
+        exit(LastResponseText);
+    end;
+
+    local procedure InvoiceBody(InvoiceHash: Text; Uuid: Text; InvoiceXmlBase64: Text): JsonObject
+    var
+        Body: JsonObject;
+    begin
+        Body.Add('invoiceHash', InvoiceHash);
+        Body.Add('uuid', Uuid);
+        Body.Add('invoice', InvoiceXmlBase64);
+        exit(Body);
+    end;
+
+    local procedure ReadCsidResponse(Response: JsonObject; var RequestId: Text; var BinarySecurityToken: Text; var Secret: SecretText)
+    var
+        Token: JsonToken;
+    begin
+        Response.Get('requestID', Token);
+        RequestId := Token.AsValue().AsText();
+        Response.Get('binarySecurityToken', Token);
+        BinarySecurityToken := Token.AsValue().AsText();
+        Response.Get('secret', Token);
+        Secret := Token.AsValue().AsText();
+    end;
+
+    local procedure Send(Setup: Record "CIT ZATCA Setup"; Method: Text; Path: Text; Body: JsonObject; Otp: Text; BinarySecurityToken: Text; SetClearanceStatus: Boolean; ClearanceStatus: Text; FailOnError: Boolean): JsonObject
+    var
+        NoSecret: SecretText;
+    begin
+        exit(Send(Setup, Method, Path, Body, Otp, BinarySecurityToken, SetClearanceStatus, ClearanceStatus, FailOnError, NoSecret));
+    end;
+
+    local procedure Send(Setup: Record "CIT ZATCA Setup"; Method: Text; Path: Text; Body: JsonObject; Otp: Text; BinarySecurityToken: Text; SetClearanceStatus: Boolean; ClearanceStatus: Text; FailOnError: Boolean; Secret: SecretText): JsonObject
+    var
+        Client: HttpClient;
+        Request: HttpRequestMessage;
+        Response: HttpResponseMessage;
+        Content: HttpContent;
+        ContentHeaders: HttpHeaders;
+        Headers: HttpHeaders;
+        BodyText: Text;
+        Result: JsonObject;
+    begin
+        Body.WriteTo(BodyText);
+        Content.WriteFrom(BodyText);
+        Content.GetHeaders(ContentHeaders);
+        ContentHeaders.Remove('Content-Type');
+        ContentHeaders.Add('Content-Type', 'application/json');
+        Request.Method(Method);
+        Request.SetRequestUri(Setup.GetBaseUrl() + Path);
+        Request.Content(Content);
+        Request.GetHeaders(Headers);
+        Headers.Add('Accept', 'application/json');
+        Headers.Add('Accept-Language', 'en');
+        Headers.Add('Accept-Version', AcceptVersionTxt);
+        if Otp <> '' then
+            Headers.Add('OTP', Otp);
+        if SetClearanceStatus then
+            Headers.Add('Clearance-Status', ClearanceStatus);
+        if BinarySecurityToken <> '' then
+            Headers.Add('Authorization', BasicAuth(BinarySecurityToken, Secret));
+        Client.Send(Request, Response);
+        LastStatusCode := Response.HttpStatusCode();
+        Response.Content().ReadAs(LastResponseText);
+        if FailOnError and not Response.IsSuccessStatusCode() then
+            Error(ApiErr, LastStatusCode, Path, LastResponseText);
+        if LastResponseText <> '' then
+            if Result.ReadFrom(LastResponseText) then;
+        exit(Result);
+    end;
+
+    local procedure BasicAuth(BinarySecurityToken: Text; Secret: SecretText): SecretText
+    var
+        Base64Convert: Codeunit "Base64 Convert";
+    begin
+        // TODO(spike): Base64 of a SecretText. Base64 Convert has a SecretText overload in recent
+        // versions; confirm it exists in the minimum version we target (27.0).
+        exit(SecretStrSubstNo('Basic %1', Base64Convert.ToBase64(SecretStrSubstNo('%1:%2', BinarySecurityToken, Secret))));
+    end;
+}
