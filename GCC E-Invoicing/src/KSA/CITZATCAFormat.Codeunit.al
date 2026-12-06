@@ -34,8 +34,8 @@ codeunit 70100016 "CIT ZATCA Format" implements "E-Document"
     begin
         CompanyInformation.Get();
         RequireField(CompanyInformation."VAT Registration No." <> '', CompanyInformation.FieldCaption("VAT Registration No."), CompanyInformation.TableCaption());
-        RequireField(CompanyInformation."CIT Building No." <> '', CompanyInformation.FieldCaption("CIT Building No."), CompanyInformation.TableCaption());
-        RequireField(CompanyInformation."CIT District" <> '', CompanyInformation.FieldCaption("CIT District"), CompanyInformation.TableCaption());
+        RequireField(CompanyInformation."CIT ZATCA Building No." <> '', CompanyInformation.FieldCaption("CIT ZATCA Building No."), CompanyInformation.TableCaption());
+        RequireField(CompanyInformation."CIT ZATCA District" <> '', CompanyInformation.FieldCaption("CIT ZATCA District"), CompanyInformation.TableCaption());
         RequireField(CompanyInformation."Post Code" <> '', CompanyInformation.FieldCaption("Post Code"), CompanyInformation.TableCaption());
         Setup.GetRecordOnce();
         if Setup."Default EGS Unit" = '' then
@@ -54,7 +54,7 @@ codeunit 70100016 "CIT ZATCA Format" implements "E-Document"
                 // Standard (B2B) invoices need the buyer's address, and a VAT number or another ID.
                 RequireField(SalesHeader."Bill-to Address" <> '', SalesHeader.FieldCaption("Bill-to Address"), SalesHeader.TableCaption());
                 RequireField(SalesHeader."Bill-to City" <> '', SalesHeader.FieldCaption("Bill-to City"), SalesHeader.TableCaption());
-                RequireField((SalesHeader."VAT Registration No." <> '') or (Customer."CIT Buyer ID" <> ''), SalesHeader.FieldCaption("VAT Registration No."), SalesHeader.TableCaption());
+                RequireField((SalesHeader."VAT Registration No." <> '') or (Customer."CIT ZATCA Buyer ID" <> ''), SalesHeader.FieldCaption("VAT Registration No."), SalesHeader.TableCaption());
             end;
     end;
 

@@ -93,21 +93,21 @@ codeunit 70100015 "CIT ZATCA Mapping"
         if Header."Seller Name" = '' then
             Header."Seller Name" := CompanyInformation.Name;
         Header."Seller VAT No." := CompanyInformation."VAT Registration No.";
-        Header."Seller ID" := CompanyInformation."CIT CR No.";
+        Header."Seller ID" := CompanyInformation."CIT ZATCA CR No.";
         Header."Seller Street" := CompanyInformation.Address;
-        Header."Seller Building No." := CompanyInformation."CIT Building No.";
-        Header."Seller Additional No." := CompanyInformation."CIT Additional No.";
-        Header."Seller District" := CompanyInformation."CIT District";
+        Header."Seller Building No." := CompanyInformation."CIT ZATCA Building No.";
+        Header."Seller Additional No." := CompanyInformation."CIT ZATCA Additional No.";
+        Header."Seller District" := CompanyInformation."CIT ZATCA District";
         Header."Seller City" := CompanyInformation.City;
         Header."Seller Postal Code" := CopyStr(CompanyInformation."Post Code", 1, MaxStrLen(Header."Seller Postal Code"));
 
         if Customer.Get(CustomerNo) then begin
             Header.Simplified := Customer."CIT ZATCA Simplified";
-            Header."Buyer Building No." := Customer."CIT Building No.";
-            Header."Buyer Additional No." := Customer."CIT Additional No.";
-            Header."Buyer District" := Customer."CIT District";
-            Header."Buyer ID Scheme" := Customer."CIT Buyer ID Scheme";
-            Header."Buyer ID" := Customer."CIT Buyer ID";
+            Header."Buyer Building No." := Customer."CIT ZATCA Building No.";
+            Header."Buyer Additional No." := Customer."CIT ZATCA Additional No.";
+            Header."Buyer District" := Customer."CIT ZATCA District";
+            Header."Buyer ID Scheme" := Customer."CIT ZATCA Buyer ID Scheme";
+            Header."Buyer ID" := Customer."CIT ZATCA Buyer ID";
         end;
     end;
 
