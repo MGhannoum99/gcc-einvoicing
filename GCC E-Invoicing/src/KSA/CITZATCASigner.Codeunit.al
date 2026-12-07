@@ -28,6 +28,7 @@ codeunit 70100014 "CIT ZATCA Signer"
         QR: Codeunit "CIT ZATCA QR";
         HashInput: Text;
         InvoiceHash: List of [Integer];
+        SigningDigest: List of [Integer];
         SignatureDer: List of [Integer];
         SignatureBase64: Text;
         PublicKeyInfo: List of [Integer];
@@ -44,8 +45,10 @@ codeunit 70100014 "CIT ZATCA Signer"
         Bytes.Sha256OfTextUtf8(HashInput, InvoiceHash);
         InvoiceHashBase64 := Bytes.ToBase64(InvoiceHash);
 
-        // Step 2: ECDSA over the invoice hash, in Key Vault.
-        KeyVault.SignDigest(KeyId, InvoiceHash, SignatureDer);
+        // Step 2: ECDSA over the invoice hash, in Key Vault. ZATCA verifies SHA256withECDSA over the
+        // 32 hash bytes (SDK 3.0.8 SignatureValidator), so the digest Key Vault signs is SHA-256 of the hash.
+        Bytes.Sha256(InvoiceHash, SigningDigest);
+        KeyVault.SignDigest(KeyId, SigningDigest, SignatureDer);
         SignatureBase64 := Bytes.ToBase64(SignatureDer);
 
         // Steps 3 to 5: certificate digest and signed properties.
@@ -81,9 +84,10 @@ codeunit 70100014 "CIT ZATCA Signer"
     end;
 
     /// <summary>
-    /// The xades:SignedProperties element as hashed.
-    /// TODO(spike 1): the SDK hashes this element with specific namespace declarations and
-    /// whitespace. Confirm against the SDK output and adjust this one procedure.
+    /// The xades:SignedProperties element as ZATCA hashes it: SDK 3.0.8 takes dom4j asXML() of the
+    /// embedded element, which declares xmlns:xades on the root and xmlns:ds on each ds element and
+    /// self-closes the empty ds:DigestMethod. We embed the same text minus the namespace declarations,
+    /// so the validator's re-serialization equals this text. Settled in the 7 Dec 2026 sandbox spike.
     /// </summary>
     procedure BuildSignedProperties(SigningTime: Text; CertDigest: Text; IssuerName: Text; SerialNumber: Text): Text
     begin
@@ -119,7 +123,7 @@ codeunit 70100014 "CIT ZATCA Signer"
         Writer.EndElement();
         Writer.EndElement();
         Writer.EndElement();
-        exit(Writer.GetText());
+        exit(Writer.GetText().Replace('"></ds:DigestMethod>', '"/>'));
     end;
 
     local procedure BuildExtension(InvoiceDigest: Text; SignedPropertiesDigest: Text; SignatureBase64: Text; CertificateBase64: Text; SignedProperties: Text): Text

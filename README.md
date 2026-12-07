@@ -7,10 +7,11 @@ One AL app with a shared e-invoicing core and country modules, built on Microsof
 - `GCC E-Invoicing/src/UAE`: PINT AE module and ASP adapters (from January 2027)
 - `GCC E-Invoicing Test`: test app
 - `tools/reference`: Python reference checks for the byte-level pieces
+- `tools/spike`: sandbox spike scripts (CSR, signing per the AL design, SDK signature check)
 
 ## Status
 
-Spike stage (December 2026). Items marked `TODO(spike)` in the code are confirmed against the ZATCA SDK and sandbox before 12 December.
+Spike done 7 December 2026: compliance CSID, the six compliance documents, production CSID, clearance and reporting all pass in the ZATCA developer-portal sandbox, and the signature parts match ZATCA SDK 3.0.8's SignatureValidator. See `tools/spike/README.md`.
 
 ## Placeholders to replace before the first deployment
 

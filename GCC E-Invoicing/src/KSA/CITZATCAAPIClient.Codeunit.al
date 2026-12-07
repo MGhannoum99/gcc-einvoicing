@@ -15,6 +15,7 @@ codeunit 70100012 "CIT ZATCA API Client"
         LastStatusCode: Integer;
         LastResponseText: Text;
         AcceptVersionTxt: Label 'V2', Locked = true;
+        UserAgentTxt: Label 'CloudIT-GCC-EInvoicing/1.0', Locked = true;
         ApiErr: Label 'ZATCA returned HTTP %1 for %2: %3', Comment = '%1 = status code, %2 = API name, %3 = response';
 
     procedure RequestComplianceCsid(Setup: Record "CIT ZATCA Setup"; Otp: Text; CsrForApi: Text; var RequestId: Text; var BinarySecurityToken: Text; var Secret: SecretText)
@@ -126,6 +127,8 @@ codeunit 70100012 "CIT ZATCA API Client"
         Headers.Add('Accept', 'application/json');
         Headers.Add('Accept-Language', 'en');
         Headers.Add('Accept-Version', AcceptVersionTxt);
+        // Cloudflare in front of the Fatoora gateway answers 403 (error 1010) to requests without a User-Agent.
+        Headers.Add('User-Agent', UserAgentTxt);
         if Otp <> '' then
             Headers.Add('OTP', Otp);
         if SetClearanceStatus then

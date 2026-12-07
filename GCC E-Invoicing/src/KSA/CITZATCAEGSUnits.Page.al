@@ -44,6 +44,35 @@ page 70100001 "CIT ZATCA EGS Units"
                     Onboarding.CreateKey(Rec);
                 end;
             }
+            action(ComplianceCsid)
+            {
+                Caption = 'Request compliance CSID';
+                ToolTip = 'Send the CSR with the OTP from the Fatoora portal to get the compliance CSID.';
+                Image = Certificate;
+
+                trigger OnAction()
+                var
+                    Onboarding: Codeunit "CIT ZATCA Onboarding";
+                    OtpDialog: Page "CIT ZATCA OTP Dialog";
+                begin
+                    if OtpDialog.RunModal() <> Action::OK then
+                        exit;
+                    Onboarding.RequestComplianceCsid(Rec, OtpDialog.GetOtp());
+                end;
+            }
+            action(ComplianceChecks)
+            {
+                Caption = 'Run compliance checks';
+                ToolTip = 'Send the sample invoice, credit note and debit note ZATCA requires before the production CSID.';
+                Image = TestReport;
+
+                trigger OnAction()
+                var
+                    Onboarding: Codeunit "CIT ZATCA Onboarding";
+                begin
+                    Onboarding.RunComplianceChecks(Rec);
+                end;
+            }
             action(ProductionCsid)
             {
                 Caption = 'Get production CSID';

@@ -26,6 +26,7 @@ codeunit 70100017 "CIT ZATCA Integration" implements IDocumentSender, IDocumentR
         Submission: Record "CIT ZATCA Submission";
         EDocumentErrorHelper: Codeunit "E-Document Error Helper";
         ApiClient: Codeunit "CIT ZATCA API Client";
+        Onboarding: Codeunit "CIT ZATCA Onboarding";
         Base64Convert: Codeunit "Base64 Convert";
         TempBlob: Codeunit "Temp Blob";
         InStr: InStream;
@@ -42,10 +43,11 @@ codeunit 70100017 "CIT ZATCA Integration" implements IDocumentSender, IDocumentR
         InvoiceXmlBase64 := Base64Convert.ToBase64(InStr);
         Uuid := LowerCase(DelChr(Format(Submission."Document UUID"), '=', '{}'));
 
+        // The API's user name is the binarySecurityToken (Base64 of the Base64 certificate), not the stored certificate.
         if Submission.Simplified then
-            Response := ApiClient.ReportInvoice(Setup, EGSUnit.GetCertificate(true), EGSUnit.GetCsidSecret(true), Submission."Invoice Hash", Uuid, InvoiceXmlBase64)
+            Response := ApiClient.ReportInvoice(Setup, Onboarding.EncodeToken(EGSUnit.GetCertificate(true)), EGSUnit.GetCsidSecret(true), Submission."Invoice Hash", Uuid, InvoiceXmlBase64)
         else
-            Response := ApiClient.ClearInvoice(Setup, EGSUnit.GetCertificate(true), EGSUnit.GetCsidSecret(true), Submission."Invoice Hash", Uuid, InvoiceXmlBase64);
+            Response := ApiClient.ClearInvoice(Setup, Onboarding.EncodeToken(EGSUnit.GetCertificate(true)), EGSUnit.GetCsidSecret(true), Submission."Invoice Hash", Uuid, InvoiceXmlBase64);
 
         SaveResponse(Submission, ApiClient, Response);
         // 200 = accepted, 202 = accepted with warnings; anything else is a rejection or an outage.
