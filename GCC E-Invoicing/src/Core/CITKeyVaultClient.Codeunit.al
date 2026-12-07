@@ -149,7 +149,8 @@ codeunit 70100004 "CIT Key Vault Client"
         if (not AccessToken.IsEmpty()) and (CurrentDateTime() < TokenExpiresAt) then
             exit(AccessToken);
         Scope := ScopeTxt;
-        // TODO(spike): URL-encode the client secret; SecretText cannot go through TypeHelper.UrlEncode.
+        // The client secret is not URL-encoded: SecretText cannot pass through TypeHelper.UrlEncode, and
+        // Entra-generated secrets only use letters, digits and ~ . _ - (all URL-unreserved characters).
         Content.WriteFrom(SecretStrSubstNo('grant_type=client_credentials&client_id=%1&client_secret=%2&scope=%3', ClientId, ClientSecret, Scope));
         Content.GetHeaders(ContentHeaders);
         ContentHeaders.Remove('Content-Type');

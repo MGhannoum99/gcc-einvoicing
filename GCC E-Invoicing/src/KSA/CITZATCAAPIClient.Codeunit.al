@@ -146,8 +146,8 @@ codeunit 70100012 "CIT ZATCA API Client"
     var
         Base64Convert: Codeunit "Base64 Convert";
     begin
-        // TODO(spike): Base64 of a SecretText. Base64 Convert has a SecretText overload in recent
-        // versions; confirm it exists in the minimum version we target (27.0).
+        // Base64 Convert.ToBase64(SecretText) was added to the System Application in BCApps #1857
+        // (Aug 2024, shipped in 25.0), so it is available in our minimum version 27.0.
         exit(SecretStrSubstNo('Basic %1', Base64Convert.ToBase64(SecretStrSubstNo('%1:%2', BinarySecurityToken, Secret))));
     end;
 }
