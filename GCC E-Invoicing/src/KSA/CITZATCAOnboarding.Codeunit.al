@@ -14,6 +14,11 @@ codeunit 70100018 "CIT ZATCA Onboarding"
     Access = Public;
 
     var
+        ComplianceFailedErr: Label 'ZATCA did not accept all compliance documents:\%1', Comment = '%1 = one line per document';
+        CompliancePassedMsg: Label 'All compliance documents passed. You can now get the production CSID.\%1', Comment = '%1 = one line per document';
+        ComplianceLineTxt: Label '%1: HTTP %2 %3 %4', Comment = '%1 = document, %2 = status code, %3 = validation status, %4 = messages', Locked = true;
+        BuyerVatTxt: Label '399999999800003', Locked = true;
+        InitialPihTxt: Label 'NWZlY2ViNjZmZmM4NmYzOGQ5NTI3ODZjNmQ2OTZjNzljMmRiYzIzOWRkNGU5MWI0NjcyOWQ3M2EyN2ZiNTdlOQ==', Locked = true;
         WrongStatusErr: Label 'EGS unit %1 must have status %2 for this step. Current status: %3.', Comment = '%1 = code, %2 = expected status, %3 = current status';
 
     procedure CreateKey(var EGSUnit: Record "CIT ZATCA EGS Unit")
@@ -79,6 +84,140 @@ codeunit 70100018 "CIT ZATCA Onboarding"
         CheckStatus(EGSUnit, EGSUnit.Status::"Compliance CSID");
         EGSUnit.Status := EGSUnit.Status::"Compliance Checked";
         EGSUnit.Modify();
+    end;
+
+    /// <summary>
+    /// Sends the sample documents ZATCA requires before it issues a production CSID: invoice, credit note
+    /// and debit note for each invoice type the unit issues (standard, simplified), signed with the
+    /// compliance CSID. The documents use their own ICV and PIH chain and do not touch the unit's chain.
+    /// </summary>
+    procedure RunComplianceChecks(var EGSUnit: Record "CIT ZATCA EGS Unit")
+    var
+        Setup: Record "CIT ZATCA Setup";
+        KeyVault: Codeunit "CIT Key Vault Client";
+        Summary: TextBuilder;
+        Pih: Text;
+        Icv: Integer;
+        TypeIndex: Integer;
+        TypePosition: Integer;
+        AllPassed: Boolean;
+    begin
+        CheckStatus(EGSUnit, EGSUnit.Status::"Compliance CSID");
+        Setup.GetRecordOnce();
+        InitKeyVault(Setup, KeyVault);
+        AllPassed := true;
+        Pih := InitialPihTxt;
+        // Invoice Types: first digit standard, second digit simplified.
+        for TypePosition := 1 to 2 do
+            if CopyStr(EGSUnit."Invoice Types", TypePosition, 1) = '1' then
+                for TypeIndex := 1 to 3 do begin
+                    Icv += 1;
+                    if not SendComplianceDocument(Setup, EGSUnit, KeyVault, TypePosition = 2, TypeIndex, Icv, Pih, Summary) then
+                        AllPassed := false;
+                end;
+        if not AllPassed then
+            Error(ComplianceFailedErr, Summary.ToText());
+        MarkComplianceChecked(EGSUnit);
+        Message(CompliancePassedMsg, Summary.ToText());
+    end;
+
+    local procedure SendComplianceDocument(Setup: Record "CIT ZATCA Setup"; EGSUnit: Record "CIT ZATCA EGS Unit"; KeyVault: Codeunit "CIT Key Vault Client"; Simplified: Boolean; TypeIndex: Integer; Icv: Integer; var Pih: Text; var Summary: TextBuilder): Boolean
+    var
+        TempHeader: Record "CIT ZATCA Doc. Header" temporary;
+        TempLines: Record "CIT ZATCA Doc. Line" temporary;
+        Mapping: Codeunit "CIT ZATCA Mapping";
+        Signer: Codeunit "CIT ZATCA Signer";
+        ApiClient: Codeunit "CIT ZATCA API Client";
+        Base64Convert: Codeunit "Base64 Convert";
+        Response: JsonObject;
+        Token: JsonToken;
+        SignedXml: Text;
+        InvoiceHash: Text;
+        ValidationStatus: Text;
+        Messages: Text;
+        Certificate: Text;
+    begin
+        TempHeader.Init();
+        TempHeader."Document No." := CopyStr('CMP-' + Format(Icv), 1, MaxStrLen(TempHeader."Document No."));
+        TempHeader."Document UUID" := CreateGuid();
+        TempHeader."Type Code" := CopyStr(SelectStr(TypeIndex, '388,381,383'), 1, 3);
+        TempHeader.Simplified := Simplified;
+        TempHeader."Issue Date" := Today();
+        TempHeader."Issue Time" := DT2Time(CurrentDateTime());
+        TempHeader."Currency Code" := 'SAR';
+        TempHeader.ICV := Icv;
+        TempHeader.PIH := CopyStr(Pih, 1, MaxStrLen(TempHeader.PIH));
+        Mapping.SetSeller(TempHeader);
+        if Simplified then
+            TempHeader."Buyer Name" := 'Walk-in customer'
+        else begin
+            TempHeader."Buyer Name" := 'Compliance Test Buyer';
+            TempHeader."Buyer VAT No." := BuyerVatTxt;
+            TempHeader."Buyer Street" := 'Salah Al-Din';
+            TempHeader."Buyer Building No." := '1111';
+            TempHeader."Buyer District" := 'Al-Murooj';
+            TempHeader."Buyer City" := 'Riyadh';
+            TempHeader."Buyer Postal Code" := '12222';
+            TempHeader."Buyer Country" := 'SA';
+            TempHeader."Supply Date" := Today();
+        end;
+        if TypeIndex > 1 then begin
+            TempHeader."Billing Reference No." := CopyStr('CMP-' + Format(Icv - TypeIndex + 1), 1, MaxStrLen(TempHeader."Billing Reference No."));
+            TempHeader."Instruction Note" := 'Compliance check';
+        end;
+        TempHeader.Insert();
+
+        TempLines.Init();
+        TempLines."Line No." := 1;
+        TempLines.Description := 'Compliance check item';
+        TempLines.Quantity := 1;
+        TempLines."Unit Price" := 100;
+        TempLines."Line Amount" := 100;
+        TempLines."VAT Category" := 'S';
+        TempLines."VAT %" := 15;
+        TempLines."VAT Amount" := 15;
+        TempLines.Insert();
+
+        Certificate := EGSUnit.GetCertificate(false);
+        SignedXml := Signer.SignInvoice(TempHeader, TempLines, Certificate, EGSUnit."Key ID", KeyVault, InvoiceHash);
+        Pih := InvoiceHash;
+        Response := ApiClient.ComplianceCheck(Setup, EncodeToken(Certificate), EGSUnit.GetCsidSecret(false), InvoiceHash,
+            LowerCase(DelChr(Format(TempHeader."Document UUID"), '=', '{}')), Base64Convert.ToBase64(SignedXml));
+
+        if Response.SelectToken('validationResults.status', Token) then
+            if not Token.AsValue().IsNull() then
+                ValidationStatus := Token.AsValue().AsText();
+        if ValidationStatus = '' then
+            Messages := CopyStr(ApiClient.GetLastResponseText(), 1, 500)
+        else
+            Messages := ValidationMessages(Response);
+        Summary.AppendLine(StrSubstNo(ComplianceLineTxt, TempHeader."Document No." + ' (' + TempHeader."Type Code" + SimplifiedSuffix(Simplified) + ')',
+            ApiClient.GetLastStatusCode(), ValidationStatus, Messages));
+        exit((ApiClient.GetLastStatusCode() in [200, 202]) and ((ValidationStatus = 'PASS') or (ValidationStatus = 'WARNING')));
+    end;
+
+    local procedure ValidationMessages(Response: JsonObject): Text
+    var
+        Token: JsonToken;
+        Item: JsonToken;
+        Field: JsonToken;
+        Result: TextBuilder;
+        ListIndex: Integer;
+    begin
+        for ListIndex := 1 to 2 do
+            if Response.SelectToken('validationResults.' + SelectStr(ListIndex, 'warningMessages,errorMessages'), Token) then
+                if Token.IsArray() then
+                    foreach Item in Token.AsArray() do
+                        if Item.AsObject().Get('message', Field) then
+                            Result.Append(' | ' + Field.AsValue().AsText());
+        exit(Result.ToText());
+    end;
+
+    local procedure SimplifiedSuffix(Simplified: Boolean): Text
+    begin
+        if Simplified then
+            exit(' simplified');
+        exit(' standard');
     end;
 
     /// <summary>ZATCA's binarySecurityToken is Base64 of the Base64 certificate; we store the certificate once decoded.</summary>

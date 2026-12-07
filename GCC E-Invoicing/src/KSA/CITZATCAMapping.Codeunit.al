@@ -67,14 +67,10 @@ codeunit 70100015 "CIT ZATCA Mapping"
 
     local procedure InitHeader(var Header: Record "CIT ZATCA Doc. Header"; DocumentNo: Code[20]; TypeCode: Code[3]; PostingDate: Date; CreatedAt: DateTime; CurrencyCode: Code[10]; CurrencyFactor: Decimal; CustomerNo: Code[20])
     var
-        CompanyInformation: Record "Company Information";
         GeneralLedgerSetup: Record "General Ledger Setup";
         Customer: Record Customer;
-        Setup: Record "CIT ZATCA Setup";
     begin
-        CompanyInformation.Get();
         GeneralLedgerSetup.Get();
-        Setup.GetRecordOnce();
         Header.Init();
         Header."Document No." := DocumentNo;
         Header."Document UUID" := CreateGuid();
@@ -89,6 +85,26 @@ codeunit 70100015 "CIT ZATCA Mapping"
             Header."Currency Factor" := CurrencyFactor;
         end;
 
+        SetSeller(Header);
+
+        if Customer.Get(CustomerNo) then begin
+            Header.Simplified := Customer."CIT ZATCA Simplified";
+            Header."Buyer Building No." := Customer."CIT ZATCA Building No.";
+            Header."Buyer Additional No." := Customer."CIT ZATCA Additional No.";
+            Header."Buyer District" := Customer."CIT ZATCA District";
+            Header."Buyer ID Scheme" := Customer."CIT ZATCA Buyer ID Scheme";
+            Header."Buyer ID" := Customer."CIT ZATCA Buyer ID";
+        end;
+    end;
+
+    /// <summary>Seller fields from ZATCA Setup and Company Information.</summary>
+    procedure SetSeller(var Header: Record "CIT ZATCA Doc. Header")
+    var
+        CompanyInformation: Record "Company Information";
+        Setup: Record "CIT ZATCA Setup";
+    begin
+        CompanyInformation.Get();
+        Setup.GetRecordOnce();
         Header."Seller Name" := Setup."Seller Name";
         if Header."Seller Name" = '' then
             Header."Seller Name" := CompanyInformation.Name;
@@ -100,15 +116,6 @@ codeunit 70100015 "CIT ZATCA Mapping"
         Header."Seller District" := CompanyInformation."CIT ZATCA District";
         Header."Seller City" := CompanyInformation.City;
         Header."Seller Postal Code" := CopyStr(CompanyInformation."Post Code", 1, MaxStrLen(Header."Seller Postal Code"));
-
-        if Customer.Get(CustomerNo) then begin
-            Header.Simplified := Customer."CIT ZATCA Simplified";
-            Header."Buyer Building No." := Customer."CIT ZATCA Building No.";
-            Header."Buyer Additional No." := Customer."CIT ZATCA Additional No.";
-            Header."Buyer District" := Customer."CIT ZATCA District";
-            Header."Buyer ID Scheme" := Customer."CIT ZATCA Buyer ID Scheme";
-            Header."Buyer ID" := Customer."CIT ZATCA Buyer ID";
-        end;
     end;
 
     local procedure AddLine(var Lines: Record "CIT ZATCA Doc. Line"; LineNo: Integer; Description: Text; Quantity: Decimal; UnitOfMeasureCode: Code[10]; UnitPrice: Decimal; Allowance: Decimal; NetAmount: Decimal; VATPercent: Decimal; VATBusPostingGroup: Code[20]; VATProdPostingGroup: Code[20])

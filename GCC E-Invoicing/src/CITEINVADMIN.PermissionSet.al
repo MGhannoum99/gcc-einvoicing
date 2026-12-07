@@ -18,6 +18,7 @@ permissionset 70100000 "CIT E-INV ADMIN"
         table "CIT ZATCA Doc. Line" = X,
         page "CIT ZATCA Setup" = X,
         page "CIT ZATCA EGS Units" = X,
+        page "CIT ZATCA OTP Dialog" = X,
         codeunit "CIT Bytes" = X,
         codeunit "CIT DER" = X,
         codeunit "CIT X509 Reader" = X,
