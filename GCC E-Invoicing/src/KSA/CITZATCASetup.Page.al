@@ -32,14 +32,22 @@ page 70100000 "CIT ZATCA Setup"
                 field(ClientSecret; ClientSecretInput)
                 {
                     Caption = 'Client secret';
-                    ToolTip = 'Specifies the client secret of the app registration. It is stored in isolated storage and never shown again.';
+                    ToolTip = 'Specifies the client secret Value (not the Secret ID) of the app registration. It is stored in isolated storage; the field shows dots once a secret is stored.';
                     ExtendedDatatype = Masked;
 
                     trigger OnValidate()
                     begin
+                        if ClientSecretInput = StoredPlaceholderTxt then
+                            exit;
                         Rec.SetClientSecret(ClientSecretInput);
-                        ClientSecretInput := '';
+                        ShowSecretState();
                     end;
+                }
+                field(ClientSecretStored; ClientSecretStored)
+                {
+                    Caption = 'Client secret stored';
+                    ToolTip = 'Specifies whether a client secret is stored for this company.';
+                    Editable = false;
                 }
                 field("HSM Protected Keys"; Rec."HSM Protected Keys") { ToolTip = 'Specifies whether new keys are HSM-protected (Key Vault Premium).'; }
             }
@@ -62,9 +70,22 @@ page 70100000 "CIT ZATCA Setup"
 
     var
         ClientSecretInput: Text;
+        ClientSecretStored: Boolean;
+        StoredPlaceholderTxt: Label '********', Locked = true;
 
     trigger OnOpenPage()
     begin
         Rec.GetRecordOnce();
+        ShowSecretState();
+    end;
+
+    /// <summary>The secret itself never comes back to the page: the field shows a placeholder when one is stored.</summary>
+    local procedure ShowSecretState()
+    begin
+        ClientSecretStored := Rec.HasClientSecret();
+        if ClientSecretStored then
+            ClientSecretInput := StoredPlaceholderTxt
+        else
+            ClientSecretInput := '';
     end;
 }

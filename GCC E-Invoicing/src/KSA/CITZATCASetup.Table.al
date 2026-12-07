@@ -92,6 +92,11 @@ table 70100000 "CIT ZATCA Setup"
         IsolatedStorage.Set(ClientSecretKeyTxt, Secret, DataScope::Company);
     end;
 
+    procedure HasClientSecret(): Boolean
+    begin
+        exit(IsolatedStorage.Contains(ClientSecretKeyTxt, DataScope::Company));
+    end;
+
     procedure GetClientSecret() Secret: SecretText
     begin
         if IsolatedStorage.Get(ClientSecretKeyTxt, DataScope::Company, Secret) then;
