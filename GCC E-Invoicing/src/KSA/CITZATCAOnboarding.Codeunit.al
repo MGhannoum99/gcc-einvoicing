@@ -14,6 +14,7 @@ codeunit 70100018 "CIT ZATCA Onboarding"
     Access = Public;
 
     var
+        GatewayDownErr: Label 'ZATCA did not answer or is limiting requests right now, so the compliance checks stopped. Nothing was lost: wait a few minutes and run the compliance checks again.\%1', Comment = '%1 = one line per document sent';
         ComplianceFailedErr: Label 'ZATCA did not accept all compliance documents:\%1', Comment = '%1 = one line per document';
         CompliancePassedMsg: Label 'All compliance documents passed. You can now get the production CSID.\%1', Comment = '%1 = one line per document';
         ComplianceLineTxt: Label '%1: HTTP %2 %3 %4', Comment = '%1 = document, %2 = status code, %3 = validation status, %4 = messages', Locked = true;
@@ -101,6 +102,7 @@ codeunit 70100018 "CIT ZATCA Onboarding"
         TypeIndex: Integer;
         TypePosition: Integer;
         AllPassed: Boolean;
+        GatewayDown: Boolean;
     begin
         CheckStatus(EGSUnit, EGSUnit.Status::"Compliance CSID");
         Setup.GetRecordOnce();
@@ -110,18 +112,23 @@ codeunit 70100018 "CIT ZATCA Onboarding"
         // Invoice Types: first digit standard, second digit simplified.
         for TypePosition := 1 to 2 do
             if CopyStr(EGSUnit."Invoice Types", TypePosition, 1) = '1' then
-                for TypeIndex := 1 to 3 do begin
-                    Icv += 1;
-                    if not SendComplianceDocument(Setup, EGSUnit, KeyVault, TypePosition = 2, TypeIndex, Icv, Pih, Summary) then
-                        AllPassed := false;
-                end;
+                for TypeIndex := 1 to 3 do
+                    if not GatewayDown then begin
+                        if Icv > 0 then
+                            Sleep(3000); // pace the calls: the gateway rate-limits bursts
+                        Icv += 1;
+                        if not SendComplianceDocument(Setup, EGSUnit, KeyVault, TypePosition = 2, TypeIndex, Icv, Pih, Summary, GatewayDown) then
+                            AllPassed := false;
+                    end;
+        if GatewayDown then
+            Error(GatewayDownErr, Summary.ToText());
         if not AllPassed then
             Error(ComplianceFailedErr, Summary.ToText());
         MarkComplianceChecked(EGSUnit);
         Message(CompliancePassedMsg, Summary.ToText());
     end;
 
-    local procedure SendComplianceDocument(Setup: Record "CIT ZATCA Setup"; EGSUnit: Record "CIT ZATCA EGS Unit"; KeyVault: Codeunit "CIT Key Vault Client"; Simplified: Boolean; TypeIndex: Integer; Icv: Integer; var Pih: Text; var Summary: TextBuilder): Boolean
+    local procedure SendComplianceDocument(Setup: Record "CIT ZATCA Setup"; EGSUnit: Record "CIT ZATCA EGS Unit"; KeyVault: Codeunit "CIT Key Vault Client"; Simplified: Boolean; TypeIndex: Integer; Icv: Integer; var Pih: Text; var Summary: TextBuilder; var GatewayDown: Boolean): Boolean
     var
         TempHeader: Record "CIT ZATCA Doc. Header" temporary;
         TempLines: Record "CIT ZATCA Doc. Line" temporary;
@@ -193,6 +200,7 @@ codeunit 70100018 "CIT ZATCA Onboarding"
             Messages := ValidationMessages(Response);
         Summary.AppendLine(StrSubstNo(ComplianceLineTxt, TempHeader."Document No." + ' (' + TempHeader."Type Code" + SimplifiedSuffix(Simplified) + ')',
             ApiClient.GetLastStatusCode(), ValidationStatus, Messages));
+        GatewayDown := ApiClient.IsTransient(ApiClient.GetLastStatusCode());
         exit((ApiClient.GetLastStatusCode() in [200, 202]) and ((ValidationStatus = 'PASS') or (ValidationStatus = 'WARNING')));
     end;
 
