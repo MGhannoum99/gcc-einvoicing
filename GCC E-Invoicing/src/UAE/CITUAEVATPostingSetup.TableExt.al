@@ -1,0 +1,27 @@
+namespace CloudIT.EInvoicing.UAE;
+
+using Microsoft.Finance.VAT.Setup;
+
+tableextension 70100201 "CIT UAE VAT Posting Setup" extends "VAT Posting Setup"
+{
+    fields
+    {
+        field(70100200; "CIT UAE Tax Category"; Code[2])
+        {
+            Caption = 'UAE tax category';
+            ToolTip = 'Specifies the PINT AE tax category: S standard, Z zero rated, E exempt, O out of scope. If blank, S is used when VAT % is above zero.';
+            DataClassification = CustomerContent;
+        }
+        field(70100201; "CIT UAE Exemption Code"; Code[20])
+        {
+            Caption = 'UAE exemption reason code';
+            ToolTip = 'Specifies the exemption reason code for category E, for example DL8.46.2 (residential units).';
+            DataClassification = CustomerContent;
+        }
+        field(70100202; "CIT UAE Exemption Reason"; Text[250])
+        {
+            Caption = 'UAE exemption reason';
+            DataClassification = CustomerContent;
+        }
+    }
+}

@@ -1,0 +1,18 @@
+namespace CloudIT.EInvoicing.UAE;
+
+/// <summary>Accredited Service Providers that the connector can talk to. Each value names its adapter codeunit.</summary>
+enum 70100200 "CIT UAE ASP" implements "CIT UAE ASP Adapter"
+{
+    Extensible = true;
+    DefaultImplementation = "CIT UAE ASP Adapter" = "CIT UAE Loopback Adapter";
+
+    value(0; " ")
+    {
+        Caption = ' ';
+    }
+    value(1; "Loopback (testing)")
+    {
+        Caption = 'Loopback (testing, no ASP)';
+        Implementation = "CIT UAE ASP Adapter" = "CIT UAE Loopback Adapter";
+    }
+}

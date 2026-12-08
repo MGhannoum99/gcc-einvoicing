@@ -2,11 +2,13 @@ namespace CloudIT.EInvoicing;
 
 using CloudIT.EInvoicing.KSA;
 using CloudIT.EInvoicing.Core;
+using CloudIT.EInvoicing.UAE;
 
 permissionset 70100000 "CIT E-INV ADMIN"
 {
     Caption = 'GCC E-Invoicing administration';
     Assignable = true;
+    IncludedPermissionSets = "CIT E-INV UAE ADMIN";
     Permissions =
         tabledata "CIT ZATCA Setup" = RIMD,
         tabledata "CIT ZATCA EGS Unit" = RIMD,
