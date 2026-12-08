@@ -16,6 +16,7 @@ codeunit 70100012 "CIT ZATCA API Client"
         LastResponseText: Text;
         AcceptVersionTxt: Label 'V2', Locked = true;
         UserAgentTxt: Label 'CloudIT-GCC-EInvoicing/1.0', Locked = true;
+        RateLimitedErr: Label 'ZATCA is busy or limiting requests from this Business Central environment (%1, HTTP %2). Wait a few minutes, then try again.', Comment = '%1 = API path, %2 = status code';
         ApiErr: Label 'ZATCA returned HTTP %1 for %2: %3', Comment = '%1 = status code, %2 = API name, %3 = response';
 
     procedure RequestComplianceCsid(Setup: Record "CIT ZATCA Setup"; Otp: Text; CsrForApi: Text; var RequestId: Text; var BinarySecurityToken: Text; var Secret: SecretText)
@@ -106,16 +107,41 @@ codeunit 70100012 "CIT ZATCA API Client"
 
     local procedure Send(Setup: Record "CIT ZATCA Setup"; Method: Text; Path: Text; Body: JsonObject; Otp: Text; BinarySecurityToken: Text; SetClearanceStatus: Boolean; ClearanceStatus: Text; FailOnError: Boolean; Secret: SecretText): JsonObject
     var
+        Response: HttpResponseMessage;
+        BodyText: Text;
+        Result: JsonObject;
+        Attempt: Integer;
+    begin
+        Body.WriteTo(BodyText);
+        // Cloudflare in front of the gateway rate-limits per caller IP (HTTP 429, error 1015), and
+        // Business Central online shares its outbound IPs. The limit clears within about two minutes.
+        // 502-504 mean the gateway did not answer Cloudflare in time; these also pass on retry.
+        for Attempt := 1 to MaxAttempts() do begin
+            SendOnce(Setup, Method, Path, BodyText, Otp, BinarySecurityToken, SetClearanceStatus, ClearanceStatus, Secret, Response);
+            LastStatusCode := Response.HttpStatusCode();
+            Response.Content().ReadAs(LastResponseText);
+            if (not IsTransient(LastStatusCode)) or (Attempt = MaxAttempts()) then
+                break;
+            Sleep(RetryDelayMs(Attempt));
+        end;
+        if FailOnError and not Response.IsSuccessStatusCode() then
+            if IsTransient(LastStatusCode) then
+                Error(RateLimitedErr, Path, LastStatusCode)
+            else
+                Error(ApiErr, LastStatusCode, Path, LastResponseText);
+        if LastResponseText <> '' then
+            if Result.ReadFrom(LastResponseText) then;
+        exit(Result);
+    end;
+
+    local procedure SendOnce(Setup: Record "CIT ZATCA Setup"; Method: Text; Path: Text; BodyText: Text; Otp: Text; BinarySecurityToken: Text; SetClearanceStatus: Boolean; ClearanceStatus: Text; Secret: SecretText; var Response: HttpResponseMessage)
+    var
         Client: HttpClient;
         Request: HttpRequestMessage;
-        Response: HttpResponseMessage;
         Content: HttpContent;
         ContentHeaders: HttpHeaders;
         Headers: HttpHeaders;
-        BodyText: Text;
-        Result: JsonObject;
     begin
-        Body.WriteTo(BodyText);
         Content.WriteFrom(BodyText);
         Content.GetHeaders(ContentHeaders);
         ContentHeaders.Remove('Content-Type');
@@ -136,13 +162,23 @@ codeunit 70100012 "CIT ZATCA API Client"
         if BinarySecurityToken <> '' then
             Headers.Add('Authorization', BasicAuth(BinarySecurityToken, Secret));
         Client.Send(Request, Response);
-        LastStatusCode := Response.HttpStatusCode();
-        Response.Content().ReadAs(LastResponseText);
-        if FailOnError and not Response.IsSuccessStatusCode() then
-            Error(ApiErr, LastStatusCode, Path, LastResponseText);
-        if LastResponseText <> '' then
-            if Result.ReadFrom(LastResponseText) then;
-        exit(Result);
+    end;
+
+    local procedure MaxAttempts(): Integer
+    begin
+        exit(3);
+    end;
+
+    /// <summary>Rate limit or gateway outage: worth retrying, and the caller should stop sending more documents.</summary>
+    procedure IsTransient(StatusCode: Integer): Boolean
+    begin
+        exit(StatusCode in [0, 429, 502, 503, 504]);
+    end;
+
+    /// <summary>30 then 45 seconds between attempts.</summary>
+    local procedure RetryDelayMs(Attempt: Integer): Integer
+    begin
+        exit((15 + Attempt * 15) * 1000);
     end;
 
     local procedure BasicAuth(BinarySecurityToken: Text; Secret: SecretText): SecretText
