@@ -82,7 +82,7 @@ codeunit 70100202 "CIT UAE Validator"
         CheckDocument(Header, Issues);
         CheckSeller(Header, Issues);
         CheckBuyer(Header, Issues);
-        CheckLines(Header, Lines, Issues);
+        CheckLines(Lines, Issues);
         exit(Issues.IsEmpty());
     end;
 
@@ -191,7 +191,7 @@ codeunit 70100202 "CIT UAE Validator"
                 AddRequired(Issues, 'ibr-144-ae', BuyerSubdivisionTxt, DocumentTxt);
     end;
 
-    local procedure CheckLines(var Header: Record "CIT UAE Doc. Header"; var Lines: Record "CIT UAE Doc. Line"; var Issues: Record "CIT UAE Validation Issue")
+    local procedure CheckLines(var Lines: Record "CIT UAE Doc. Line"; var Issues: Record "CIT UAE Validation Issue")
     var
         HasTaxableLine: Boolean;
     begin

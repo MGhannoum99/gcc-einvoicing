@@ -15,10 +15,10 @@ enum 70100202 "CIT UAE Buyer Status"
     }
     value(2; "Export No Peppol ID")
     {
-        Caption = 'Export, buyer has no Peppol ID (0235:9900000099)';
+        Caption = 'Export without Peppol ID (0235:9900000099)';
     }
     value(3; Consumer)
     {
-        Caption = 'Consumer, out of scope';
+        Caption = 'Consumer (out of scope)';
     }
 }
