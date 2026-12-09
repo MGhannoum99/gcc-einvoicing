@@ -22,6 +22,9 @@ codeunit 70100018 "CIT ZATCA Onboarding"
         ComplianceLineTxt: Label '%1: HTTP %2 %3 %4', Comment = '%1 = document, %2 = status code, %3 = validation status, %4 = messages', Locked = true;
         BuyerVatTxt: Label '399999999800003', Locked = true;
         InitialPihTxt: Label 'NWZlY2ViNjZmZmM4NmYzOGQ5NTI3ODZjNmQ2OTZjNzljMmRiYzIzOWRkNGU5MWI0NjcyOWQ3M2EyN2ZiNTdlOQ==', Locked = true;
+        ComplianceCsidMsg: Label 'EGS unit %1 received its compliance CSID. Next, run the compliance checks.', Comment = '%1 = EGS unit code';
+        ProductionCsidMsg: Label 'EGS unit %1 received its production CSID and is now active. You can send invoices to ZATCA.', Comment = '%1 = EGS unit code';
+        WrongComplianceStatusErr: Label 'EGS unit %1 must have status %2 or %3 for this step. Current status: %4.', Comment = '%1 = code, %2 and %3 = allowed statuses, %4 = current status';
         WrongStatusErr: Label 'EGS unit %1 must have status %2 for this step. Current status: %3.', Comment = '%1 = code, %2 = expected status, %3 = current status';
 
     procedure CreateKey(var EGSUnit: Record "CIT ZATCA EGS Unit")
@@ -62,6 +65,7 @@ codeunit 70100018 "CIT ZATCA Onboarding"
         EGSUnit.SetCsidSecret(false, Secret);
         EGSUnit.Status := EGSUnit.Status::"Compliance CSID";
         EGSUnit.Modify();
+        Message(ComplianceCsidMsg, EGSUnit.Code);
     end;
 
     procedure RequestProductionCsid(var EGSUnit: Record "CIT ZATCA EGS Unit")
@@ -79,12 +83,15 @@ codeunit 70100018 "CIT ZATCA Onboarding"
         EGSUnit.SetCsidSecret(true, Secret);
         EGSUnit.Status := EGSUnit.Status::Active;
         EGSUnit.Modify();
+        Message(ProductionCsidMsg, EGSUnit.Code);
     end;
 
     /// <summary>Called by the compliance-check step once ZATCA accepts every required test document.</summary>
     procedure MarkComplianceChecked(var EGSUnit: Record "CIT ZATCA EGS Unit")
     begin
-        CheckStatus(EGSUnit, EGSUnit.Status::"Compliance CSID");
+        CheckComplianceStatus(EGSUnit);
+        if EGSUnit.Status = EGSUnit.Status::"Compliance Checked" then
+            exit;
         EGSUnit.Status := EGSUnit.Status::"Compliance Checked";
         EGSUnit.Modify();
     end;
@@ -108,7 +115,7 @@ codeunit 70100018 "CIT ZATCA Onboarding"
         AllPassed: Boolean;
         GatewayDown: Boolean;
     begin
-        CheckStatus(EGSUnit, EGSUnit.Status::"Compliance CSID");
+        CheckComplianceStatus(EGSUnit);
         Readiness.GetSellerIssues(Issues);
         if Issues.Count() > 0 then
             if not Confirm(SellerIssuesQst, false, Readiness.JoinLines(Issues)) then
@@ -187,7 +194,7 @@ codeunit 70100018 "CIT ZATCA Onboarding"
         BodyText: Text;
         FileName: Text;
     begin
-        CheckStatus(EGSUnit, EGSUnit.Status::"Compliance CSID");
+        CheckComplianceStatus(EGSUnit);
         Setup.GetRecordOnce();
         InitKeyVault(Setup, KeyVault);
         BuildComplianceDocument(EGSUnit, KeyVault, CopyStr(EGSUnit."Invoice Types", 1, 1) <> '1', 1, 1, InitialPihTxt, SignedXml, InvoiceHash, Uuid, DocumentLabel);
@@ -311,5 +318,12 @@ codeunit 70100018 "CIT ZATCA Onboarding"
     begin
         if EGSUnit.Status <> Expected then
             Error(WrongStatusErr, EGSUnit.Code, Expected, EGSUnit.Status);
+    end;
+
+    local procedure CheckComplianceStatus(EGSUnit: Record "CIT ZATCA EGS Unit")
+    begin
+        // The compliance checks can run again after they passed, until the production CSID is issued.
+        if not (EGSUnit.Status in [EGSUnit.Status::"Compliance CSID", EGSUnit.Status::"Compliance Checked"]) then
+            Error(WrongComplianceStatusErr, EGSUnit.Code, EGSUnit.Status::"Compliance CSID", EGSUnit.Status::"Compliance Checked", EGSUnit.Status);
     end;
 }
