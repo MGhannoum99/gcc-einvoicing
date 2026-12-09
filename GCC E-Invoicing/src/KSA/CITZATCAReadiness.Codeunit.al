@@ -12,7 +12,7 @@ codeunit 70100019 "CIT ZATCA Readiness"
 
     var
         VatNoTxt: Label 'Company Information: VAT Registration No. must be 15 digits, starting and ending with 3.';
-        CrNoTxt: Label 'Company Information: Commercial registration no. (seller ID, BT-29) is missing or has characters other than letters and digits.';
+        CrNoTxt: Label 'Company Information: Registration No. (commercial registration, seller ID BT-29) is missing or has characters other than letters and digits.';
         BuildingNoTxt: Label 'Company Information: Building no. must be exactly 4 digits.';
         PostCodeTxt: Label 'Company Information: Post Code must be 5 digits.';
         MissingFieldTxt: Label 'Company Information: %1 is missing.', Comment = '%1 = field caption';
@@ -26,7 +26,7 @@ codeunit 70100019 "CIT ZATCA Readiness"
         CompanyInformation.Get();
         if not IsZatcaVatNo(CompanyInformation."VAT Registration No.") then
             Issues.Add(VatNoTxt);
-        if (CompanyInformation."CIT ZATCA CR No." = '') or not IsAlphanumeric(CompanyInformation."CIT ZATCA CR No.") then
+        if (CompanyInformation.CITZATCASellerCrNo() = '') or not IsAlphanumeric(CompanyInformation.CITZATCASellerCrNo()) then
             Issues.Add(CrNoTxt);
         if CompanyInformation.Address = '' then
             Issues.Add(StrSubstNo(MissingFieldTxt, CompanyInformation.FieldCaption(Address)));
