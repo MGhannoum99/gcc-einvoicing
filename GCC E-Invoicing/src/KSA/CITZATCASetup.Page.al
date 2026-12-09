@@ -56,6 +56,22 @@ page 70100000 "CIT ZATCA Setup"
 
     actions
     {
+        area(Processing)
+        {
+            action(CheckMasterData)
+            {
+                Caption = 'Check master data';
+                ToolTip = 'Check the seller data ZATCA needs: VAT number, commercial registration number and national address.';
+                Image = CheckList;
+
+                trigger OnAction()
+                var
+                    Readiness: Codeunit "CIT ZATCA Readiness";
+                begin
+                    Readiness.ShowSellerReadiness();
+                end;
+            }
+        }
         area(Navigation)
         {
             action(EGSUnits)
