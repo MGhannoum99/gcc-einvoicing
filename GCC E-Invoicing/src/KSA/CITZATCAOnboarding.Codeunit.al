@@ -15,6 +15,7 @@ codeunit 70100018 "CIT ZATCA Onboarding"
     Access = Public;
 
     var
+        SellerIssuesQst: Label 'ZATCA will return warnings for this seller data:\%1\Run the compliance checks anyway?', Comment = '%1 = list of issues';
         GatewayDownErr: Label 'ZATCA did not answer or is limiting requests right now, so the compliance checks stopped. Nothing was lost: wait a few minutes and run the compliance checks again.\%1', Comment = '%1 = one line per document sent';
         ComplianceFailedErr: Label 'ZATCA did not accept all compliance documents:\%1', Comment = '%1 = one line per document';
         CompliancePassedMsg: Label 'All compliance documents passed. You can now get the production CSID.\%1', Comment = '%1 = one line per document';
@@ -97,7 +98,9 @@ codeunit 70100018 "CIT ZATCA Onboarding"
     var
         Setup: Record "CIT ZATCA Setup";
         KeyVault: Codeunit "CIT Key Vault Client";
+        Readiness: Codeunit "CIT ZATCA Readiness";
         Summary: TextBuilder;
+        Issues: List of [Text];
         Pih: Text;
         Icv: Integer;
         TypeIndex: Integer;
@@ -106,6 +109,10 @@ codeunit 70100018 "CIT ZATCA Onboarding"
         GatewayDown: Boolean;
     begin
         CheckStatus(EGSUnit, EGSUnit.Status::"Compliance CSID");
+        Readiness.GetSellerIssues(Issues);
+        if Issues.Count() > 0 then
+            if not Confirm(SellerIssuesQst, false, Readiness.JoinLines(Issues)) then
+                exit;
         Setup.GetRecordOnce();
         InitKeyVault(Setup, KeyVault);
         AllPassed := true;
