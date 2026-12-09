@@ -15,8 +15,10 @@ codeunit 70100002 "CIT X509 Reader"
         TbsPosition: Integer;
         SerialPosition: Integer;
         IssuerPosition: Integer;
+        ValidityPosition: Integer;
         SpkiPosition: Integer;
         SignatureValuePosition: Integer;
+        XmlDateTimeTxt: Label '%1-%2-%3T%4:%5:%6Z', Locked = true;
 
     /// <summary>Loads a certificate from Base64 DER (ZATCA's binarySecurityToken decoded once).</summary>
     procedure LoadFromBase64(CertificateBase64: Text)
@@ -40,8 +42,8 @@ codeunit 70100002 "CIT X509 Reader"
         SerialPosition := Position;
         Position := Der.NextPosition(CertDer, Position); // signature AlgorithmIdentifier
         IssuerPosition := Der.NextPosition(CertDer, Position);
-        Position := Der.NextPosition(CertDer, IssuerPosition); // validity
-        Position := Der.NextPosition(CertDer, Position); // subject
+        ValidityPosition := Der.NextPosition(CertDer, IssuerPosition);
+        Position := Der.NextPosition(CertDer, ValidityPosition); // subject
         SpkiPosition := Der.NextPosition(CertDer, Position);
     end;
 
@@ -78,6 +80,34 @@ codeunit 70100002 "CIT X509 Reader"
                 Result.Append(', ');
         end;
         exit(Result.ToText());
+    end;
+
+    /// <summary>The certificate's notAfter date and time (UTC).</summary>
+    procedure ValidTo(): DateTime
+    var
+        TimeBytes: List of [Integer];
+        Tag: Integer;
+        ContentStart: Integer;
+        ContentLength: Integer;
+        NotAfterPosition: Integer;
+        Value: Text;
+        Result: DateTime;
+    begin
+        Der.ReadHeader(CertDer, ValidityPosition, Tag, ContentStart, ContentLength); // Validity SEQUENCE
+        NotAfterPosition := Der.NextPosition(CertDer, ContentStart);
+        Der.ReadHeader(CertDer, NotAfterPosition, Tag, ContentStart, ContentLength);
+        Der.ContentAt(CertDer, NotAfterPosition, TimeBytes);
+        Value := AsciiText(TimeBytes);
+        if Tag = 23 then // UTCTime YYMMDDHHMMSSZ: years 50-99 are 19xx
+            if CopyStr(Value, 1, 2) >= '50' then
+                Value := '19' + Value
+            else
+                Value := '20' + Value;
+        // GeneralizedTime YYYYMMDDHHMMSSZ -> XML dateTime
+        Value := StrSubstNo(XmlDateTimeTxt, CopyStr(Value, 1, 4), CopyStr(Value, 5, 2), CopyStr(Value, 7, 2), CopyStr(Value, 9, 2), CopyStr(Value, 11, 2), CopyStr(Value, 13, 2));
+        if not Evaluate(Result, Value, 9) then
+            exit(0DT);
+        exit(Result);
     end;
 
     procedure PublicKeyInfo(var Result: List of [Integer])

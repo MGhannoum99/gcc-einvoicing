@@ -81,6 +81,7 @@ codeunit 70100018 "CIT ZATCA Onboarding"
         ApiClient.RequestProductionCsid(Setup, EncodeToken(EGSUnit.GetCertificate(false)), EGSUnit.GetCsidSecret(false), EGSUnit."Compliance Request ID", RequestId, Token, Secret);
         EGSUnit.SetCertificate(true, DecodeToken(Token));
         EGSUnit.SetCsidSecret(true, Secret);
+        EGSUnit.UpdateCertificateExpiry();
         EGSUnit.Status := EGSUnit.Status::Active;
         EGSUnit.Modify();
         Message(ProductionCsidMsg, EGSUnit.Code);

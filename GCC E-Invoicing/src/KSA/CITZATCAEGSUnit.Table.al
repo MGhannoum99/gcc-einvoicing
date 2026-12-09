@@ -1,5 +1,7 @@
 namespace CloudIT.EInvoicing.KSA;
 
+using CloudIT.EInvoicing.Core;
+
 /// <summary>
 /// One e-invoice generation solution (EGS) unit registered with ZATCA. Holds the key
 /// reference, the CSIDs and the hash chain state (invoice counter and previous invoice hash).
@@ -143,5 +145,18 @@ table 70100001 "CIT ZATCA EGS Unit"
         else
             "Compliance Certificate".CreateOutStream(OutStr, TextEncoding::UTF8);
         OutStr.Write(CertificateBase64);
+    end;
+
+    /// <summary>Sets Certificate Expires On from the stored production certificate.</summary>
+    procedure UpdateCertificateExpiry()
+    var
+        X509: Codeunit "CIT X509 Reader";
+        Certificate: Text;
+    begin
+        Certificate := GetCertificate(true);
+        if Certificate = '' then
+            exit;
+        X509.LoadFromBase64(Certificate);
+        "Certificate Expires On" := X509.ValidTo();
     end;
 }
