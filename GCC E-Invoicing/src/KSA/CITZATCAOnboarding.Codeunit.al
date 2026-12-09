@@ -3,6 +3,7 @@ namespace CloudIT.EInvoicing.KSA;
 using CloudIT.EInvoicing.Core;
 using Microsoft.Foundation.Company;
 using System.Text;
+using System.Utilities;
 
 /// <summary>
 /// EGS onboarding (technical guideline 3.3): create the key in Key Vault, send the CSR with
@@ -130,19 +131,78 @@ codeunit 70100018 "CIT ZATCA Onboarding"
 
     local procedure SendComplianceDocument(Setup: Record "CIT ZATCA Setup"; EGSUnit: Record "CIT ZATCA EGS Unit"; KeyVault: Codeunit "CIT Key Vault Client"; Simplified: Boolean; TypeIndex: Integer; Icv: Integer; var Pih: Text; var Summary: TextBuilder; var GatewayDown: Boolean): Boolean
     var
-        TempHeader: Record "CIT ZATCA Doc. Header" temporary;
-        TempLines: Record "CIT ZATCA Doc. Line" temporary;
-        Mapping: Codeunit "CIT ZATCA Mapping";
-        Signer: Codeunit "CIT ZATCA Signer";
         ApiClient: Codeunit "CIT ZATCA API Client";
         Base64Convert: Codeunit "Base64 Convert";
         Response: JsonObject;
         Token: JsonToken;
         SignedXml: Text;
         InvoiceHash: Text;
+        Uuid: Text;
+        DocumentLabel: Text;
         ValidationStatus: Text;
         Messages: Text;
-        Certificate: Text;
+    begin
+        BuildComplianceDocument(EGSUnit, KeyVault, Simplified, TypeIndex, Icv, Pih, SignedXml, InvoiceHash, Uuid, DocumentLabel);
+        Pih := InvoiceHash;
+        Response := ApiClient.ComplianceCheck(Setup, EncodeToken(EGSUnit.GetCertificate(false)), EGSUnit.GetCsidSecret(false), InvoiceHash,
+            Uuid, Base64Convert.ToBase64(SignedXml));
+
+        if Response.SelectToken('validationResults.status', Token) then
+            if not Token.AsValue().IsNull() then
+                ValidationStatus := Token.AsValue().AsText();
+        if ValidationStatus = '' then
+            Messages := CopyStr(ApiClient.GetLastResponseText(), 1, 500)
+        else
+            Messages := ValidationMessages(Response);
+        Summary.AppendLine(StrSubstNo(ComplianceLineTxt, DocumentLabel, ApiClient.GetLastStatusCode(), ValidationStatus, Messages));
+        GatewayDown := ApiClient.IsTransient(ApiClient.GetLastStatusCode());
+        exit((ApiClient.GetLastStatusCode() in [200, 202]) and ((ValidationStatus = 'PASS') or (ValidationStatus = 'WARNING')));
+    end;
+
+    /// <summary>
+    /// Diagnostic: downloads the request body the compliance check sends for the first document
+    /// (standard invoice, or simplified if the unit issues only simplified), without credentials.
+    /// Nothing is sent to ZATCA.
+    /// </summary>
+    procedure DownloadComplianceRequest(var EGSUnit: Record "CIT ZATCA EGS Unit")
+    var
+        Setup: Record "CIT ZATCA Setup";
+        KeyVault: Codeunit "CIT Key Vault Client";
+        Base64Convert: Codeunit "Base64 Convert";
+        TempBlob: Codeunit "Temp Blob";
+        Body: JsonObject;
+        OutStr: OutStream;
+        InStr: InStream;
+        SignedXml: Text;
+        InvoiceHash: Text;
+        Uuid: Text;
+        DocumentLabel: Text;
+        BodyText: Text;
+        FileName: Text;
+    begin
+        CheckStatus(EGSUnit, EGSUnit.Status::"Compliance CSID");
+        Setup.GetRecordOnce();
+        InitKeyVault(Setup, KeyVault);
+        BuildComplianceDocument(EGSUnit, KeyVault, CopyStr(EGSUnit."Invoice Types", 1, 1) <> '1', 1, 1, InitialPihTxt, SignedXml, InvoiceHash, Uuid, DocumentLabel);
+        Body.Add('invoiceHash', InvoiceHash);
+        Body.Add('uuid', Uuid);
+        Body.Add('invoice', Base64Convert.ToBase64(SignedXml));
+        Body.Add('certificate', EGSUnit.GetCertificate(false));
+        Body.Add('baseUrl', Setup.GetBaseUrl());
+        Body.WriteTo(BodyText);
+        TempBlob.CreateOutStream(OutStr, TextEncoding::UTF8);
+        OutStr.WriteText(BodyText);
+        TempBlob.CreateInStream(InStr, TextEncoding::UTF8);
+        FileName := 'zatca-compliance-request-' + EGSUnit.Code + '.json';
+        DownloadFromStream(InStr, '', '', '', FileName);
+    end;
+
+    local procedure BuildComplianceDocument(EGSUnit: Record "CIT ZATCA EGS Unit"; KeyVault: Codeunit "CIT Key Vault Client"; Simplified: Boolean; TypeIndex: Integer; Icv: Integer; Pih: Text; var SignedXml: Text; var InvoiceHash: Text; var Uuid: Text; var DocumentLabel: Text)
+    var
+        TempHeader: Record "CIT ZATCA Doc. Header" temporary;
+        TempLines: Record "CIT ZATCA Doc. Line" temporary;
+        Mapping: Codeunit "CIT ZATCA Mapping";
+        Signer: Codeunit "CIT ZATCA Signer";
     begin
         TempHeader.Init();
         TempHeader."Document No." := CopyStr('CMP-' + Format(Icv), 1, MaxStrLen(TempHeader."Document No."));
@@ -185,23 +245,9 @@ codeunit 70100018 "CIT ZATCA Onboarding"
         TempLines."VAT Amount" := 15;
         TempLines.Insert();
 
-        Certificate := EGSUnit.GetCertificate(false);
-        SignedXml := Signer.SignInvoice(TempHeader, TempLines, Certificate, EGSUnit."Key ID", KeyVault, InvoiceHash);
-        Pih := InvoiceHash;
-        Response := ApiClient.ComplianceCheck(Setup, EncodeToken(Certificate), EGSUnit.GetCsidSecret(false), InvoiceHash,
-            LowerCase(DelChr(Format(TempHeader."Document UUID"), '=', '{}')), Base64Convert.ToBase64(SignedXml));
-
-        if Response.SelectToken('validationResults.status', Token) then
-            if not Token.AsValue().IsNull() then
-                ValidationStatus := Token.AsValue().AsText();
-        if ValidationStatus = '' then
-            Messages := CopyStr(ApiClient.GetLastResponseText(), 1, 500)
-        else
-            Messages := ValidationMessages(Response);
-        Summary.AppendLine(StrSubstNo(ComplianceLineTxt, TempHeader."Document No." + ' (' + TempHeader."Type Code" + SimplifiedSuffix(Simplified) + ')',
-            ApiClient.GetLastStatusCode(), ValidationStatus, Messages));
-        GatewayDown := ApiClient.IsTransient(ApiClient.GetLastStatusCode());
-        exit((ApiClient.GetLastStatusCode() in [200, 202]) and ((ValidationStatus = 'PASS') or (ValidationStatus = 'WARNING')));
+        SignedXml := Signer.SignInvoice(TempHeader, TempLines, EGSUnit.GetCertificate(false), EGSUnit."Key ID", KeyVault, InvoiceHash);
+        Uuid := LowerCase(DelChr(Format(TempHeader."Document UUID"), '=', '{}'));
+        DocumentLabel := TempHeader."Document No." + ' (' + TempHeader."Type Code" + SimplifiedSuffix(Simplified) + ')';
     end;
 
     local procedure ValidationMessages(Response: JsonObject): Text

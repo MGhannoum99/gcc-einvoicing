@@ -73,6 +73,19 @@ page 70100001 "CIT ZATCA EGS Units"
                     Onboarding.RunComplianceChecks(Rec);
                 end;
             }
+            action(DownloadComplianceRequest)
+            {
+                Caption = 'Download compliance test request';
+                ToolTip = 'Download the request the compliance checks send for the first document, without credentials, for troubleshooting. Nothing is sent to ZATCA.';
+                Image = ExportFile;
+
+                trigger OnAction()
+                var
+                    Onboarding: Codeunit "CIT ZATCA Onboarding";
+                begin
+                    Onboarding.DownloadComplianceRequest(Rec);
+                end;
+            }
             action(ProductionCsid)
             {
                 Caption = 'Get production CSID';
