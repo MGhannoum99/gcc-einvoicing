@@ -61,7 +61,8 @@ codeunit 70100019 "CIT ZATCA Readiness"
         exit(Result.ToText());
     end;
 
-    local procedure IsZatcaVatNo(Value: Text): Boolean
+    /// <summary>A Saudi VAT number: 15 digits, starting and ending with 3.</summary>
+    procedure IsZatcaVatNo(Value: Text): Boolean
     begin
         exit(IsDigits(Value, 15) and (CopyStr(Value, 1, 1) = '3') and (CopyStr(Value, 15, 1) = '3'));
     end;

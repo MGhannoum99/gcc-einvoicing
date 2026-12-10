@@ -2,6 +2,7 @@ namespace CloudIT.EInvoicing.KSA;
 
 using CloudIT.EInvoicing.Core;
 using Microsoft.eServices.EDocument;
+using Microsoft.Finance.VAT.Setup;
 using Microsoft.Foundation.Company;
 using Microsoft.Sales.Customer;
 using Microsoft.Sales.Document;
@@ -23,6 +24,10 @@ codeunit 70100016 "CIT ZATCA Format" implements "E-Document"
         NoEgsErr: Label 'Choose a default EGS unit in ZATCA Setup before posting.';
         EgsNotActiveErr: Label 'EGS unit %1 has no production CSID yet. Finish onboarding in the ZATCA setup guide.', Comment = '%1 = EGS unit code';
         NoteReasonErr: Label 'Enter the credit or debit note reason. ZATCA requires it.';
+        BuyerVatInvalidErr: Label 'The customer VAT registration no. %1 is not a valid Saudi VAT number. It must have 15 digits and start and end with 3.', Comment = '%1 = VAT registration number';
+        BuyerVatSameErr: Label 'The customer VAT registration no. is the same as your company''s. ZATCA rejects invoices where buyer and seller are the same.';
+        StandardRateCategoryErr: Label 'VAT posting setup %1 / %2 charges %3 percent VAT, so its ZATCA VAT category must be S. Change it on the VAT Posting Setup page.', Comment = '%1 = VAT business posting group, %2 = VAT product posting group, %3 = VAT percent';
+        ZeroRateCategoryErr: Label 'VAT posting setup %1 / %2 charges 0 percent VAT, so its ZATCA VAT category must be Z, E or O, with an exemption code. Change it on the VAT Posting Setup page.', Comment = '%1 = VAT business posting group, %2 = VAT product posting group';
         PricesInclVatErr: Label 'Prices including VAT are not supported yet for ZATCA e-invoices.';
 
     procedure Check(var SourceDocumentHeader: RecordRef; EDocumentService: Record "E-Document Service"; EDocumentProcessingPhase: Enum "E-Document Processing Phase")
@@ -55,7 +60,9 @@ codeunit 70100016 "CIT ZATCA Format" implements "E-Document"
                 RequireField(SalesHeader."Bill-to Address" <> '', SalesHeader.FieldCaption("Bill-to Address"), SalesHeader.TableCaption());
                 RequireField(SalesHeader."Bill-to City" <> '', SalesHeader.FieldCaption("Bill-to City"), SalesHeader.TableCaption());
                 RequireField((SalesHeader."VAT Registration No." <> '') or (Customer."CIT ZATCA Buyer ID" <> ''), SalesHeader.FieldCaption("VAT Registration No."), SalesHeader.TableCaption());
+                CheckBuyerVatNo(SalesHeader."VAT Registration No.", CompanyInformation."VAT Registration No.");
             end;
+        CheckVatCategories(SalesHeader);
     end;
 
     procedure Create(EDocumentService: Record "E-Document Service"; var EDocument: Record "E-Document"; var SourceDocumentHeader: RecordRef; var SourceDocumentLines: RecordRef; var TempBlob: Codeunit "Temp Blob")
@@ -139,5 +146,41 @@ codeunit 70100016 "CIT ZATCA Format" implements "E-Document"
     begin
         if not Condition then
             Error(MissingFieldErr, FieldCaption, TableCaption);
+    end;
+
+    local procedure CheckBuyerVatNo(BuyerVatNo: Text; SellerVatNo: Text)
+    var
+        Readiness: Codeunit "CIT ZATCA Readiness";
+    begin
+        if BuyerVatNo = '' then
+            exit;
+        if not Readiness.IsZatcaVatNo(BuyerVatNo) then
+            Error(BuyerVatInvalidErr, BuyerVatNo);
+        if BuyerVatNo = SellerVatNo then
+            Error(BuyerVatSameErr);
+    end;
+
+    local procedure CheckVatCategories(SalesHeader: Record "Sales Header")
+    var
+        SalesLine: Record "Sales Line";
+        VATPostingSetup: Record "VAT Posting Setup";
+        Category: Code[2];
+    begin
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.SetFilter(Type, '<>%1', SalesLine.Type::" ");
+        if SalesLine.FindSet() then
+            repeat
+                if VATPostingSetup.Get(SalesLine."VAT Bus. Posting Group", SalesLine."VAT Prod. Posting Group") then begin
+                    // A blank category is sent as S, matching the mapping.
+                    Category := VATPostingSetup."CIT ZATCA VAT Category";
+                    if Category = '' then
+                        Category := 'S';
+                    if (SalesLine."VAT %" > 0) and (Category <> 'S') then
+                        Error(StandardRateCategoryErr, VATPostingSetup."VAT Bus. Posting Group", VATPostingSetup."VAT Prod. Posting Group", SalesLine."VAT %");
+                    if (SalesLine."VAT %" = 0) and (Category = 'S') then
+                        Error(ZeroRateCategoryErr, VATPostingSetup."VAT Bus. Posting Group", VATPostingSetup."VAT Prod. Posting Group");
+                end;
+            until SalesLine.Next() = 0;
     end;
 }
