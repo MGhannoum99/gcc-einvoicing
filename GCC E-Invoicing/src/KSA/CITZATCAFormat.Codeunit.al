@@ -81,6 +81,17 @@ codeunit 70100016 "CIT ZATCA Format" implements "E-Document"
         SignedXml: Text;
         InvoiceHash: Text;
     begin
+        // An e-document is signed once. If it is exported again (for example to resend after an
+        // error), reuse the signed XML so it keeps its counter value and the hash chain does not move.
+        if Submission.Get(EDocument."Entry No") then begin
+            SignedXml := Submission.GetBlobText(Submission.FieldNo("Signed XML"));
+            if SignedXml <> '' then begin
+                TempBlob.CreateOutStream(OutStr, TextEncoding::UTF8);
+                OutStr.WriteText(SignedXml);
+                exit;
+            end;
+        end;
+
         case SourceDocumentHeader.Number() of
             Database::"Sales Invoice Header":
                 begin
@@ -121,11 +132,14 @@ codeunit 70100016 "CIT ZATCA Format" implements "E-Document"
         Submission."Document UUID" := TempHeader."Document UUID";
         Submission.Simplified := TempHeader.Simplified;
         Submission."Document No." := TempHeader."Document No.";
+        SignedXml := '<?xml version="1.0" encoding="UTF-8"?>' + SignedXml;
+        Submission."Signed XML".CreateOutStream(OutStr, TextEncoding::UTF8);
+        OutStr.WriteText(SignedXml);
         if not Submission.Insert() then
             Submission.Modify();
 
         TempBlob.CreateOutStream(OutStr, TextEncoding::UTF8);
-        OutStr.WriteText('<?xml version="1.0" encoding="UTF-8"?>' + SignedXml);
+        OutStr.WriteText(SignedXml);
     end;
 
     procedure CreateBatch(EDocumentService: Record "E-Document Service"; var EDocuments: Record "E-Document"; var SourceDocumentHeaders: RecordRef; var SourceDocumentsLines: RecordRef; var TempBlob: Codeunit "Temp Blob")
