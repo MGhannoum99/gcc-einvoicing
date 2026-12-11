@@ -31,6 +31,8 @@ codeunit 70100017 "CIT ZATCA Integration" implements IDocumentSender, IDocumentR
         TempBlob: Codeunit "Temp Blob";
         InStr: InStream;
         Response: JsonObject;
+        HttpRequest: HttpRequestMessage;
+        HttpResponse: HttpResponseMessage;
         InvoiceXmlBase64: Text;
         Uuid: Text;
     begin
@@ -49,6 +51,10 @@ codeunit 70100017 "CIT ZATCA Integration" implements IDocumentSender, IDocumentR
         else
             Response := ApiClient.ClearInvoice(Setup, Onboarding.EncodeToken(EGSUnit.GetCertificate(true)), EGSUnit.GetCsidSecret(true), Submission."Invoice Hash", Uuid, InvoiceXmlBase64);
 
+        // Hand the exchange to the framework so it appears under Integration Logs.
+        ApiClient.GetLastHttpMessages(HttpRequest, HttpResponse);
+        SendContext.Http().SetHttpRequestMessage(HttpRequest);
+        SendContext.Http().SetHttpResponseMessage(HttpResponse);
         SaveResponse(Submission, ApiClient, Response);
         // 200 = accepted, 202 = accepted with warnings; anything else is a rejection or an outage.
         if not (ApiClient.GetLastStatusCode() in [200, 202]) then

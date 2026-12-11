@@ -1,5 +1,7 @@
 namespace CloudIT.EInvoicing.KSA;
 
+using System.Utilities;
+
 /// <summary>ZATCA data per E-Document: chain position, hash, UUID, ZATCA's answer and the cleared XML.</summary>
 table 70100004 "CIT ZATCA Submission"
 {
@@ -20,6 +22,7 @@ table 70100004 "CIT ZATCA Submission"
         field(12; "Last Response"; Blob) { Caption = 'Last Response'; }
         field(13; "Cleared XML"; Blob) { Caption = 'Cleared XML'; }
         field(14; "Submitted At"; DateTime) { Caption = 'Submitted At'; }
+        field(15; "Signed XML"; Blob) { Caption = 'Signed XML'; }
     }
 
     keys
@@ -27,4 +30,22 @@ table 70100004 "CIT ZATCA Submission"
         key(PK; "E-Document Entry No.") { Clustered = true; }
         key(Chain; "EGS Unit Code", ICV) { }
     }
+
+    procedure GetBlobText(FieldNo: Integer): Text
+    var
+        RecRef: RecordRef;
+        FieldRef: FieldRef;
+        TempBlob: Codeunit "Temp Blob";
+        InStr: InStream;
+        Value: Text;
+    begin
+        RecRef.GetTable(Rec);
+        FieldRef := RecRef.Field(FieldNo);
+        TempBlob.FromFieldRef(FieldRef);
+        if not TempBlob.HasValue() then
+            exit('');
+        TempBlob.CreateInStream(InStr, TextEncoding::UTF8);
+        InStr.Read(Value);
+        exit(Value);
+    end;
 }
