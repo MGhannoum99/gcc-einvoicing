@@ -14,7 +14,7 @@ pageextension 70100000 "CIT ZATCA Company Information" extends "Company Informat
                 field("CIT ZATCA CR No."; Rec."CIT ZATCA CR No.")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the commercial registration number (seller ID, BT-29, scheme CRN). Letters and digits only.';
+                    ToolTip = 'Specifies the commercial registration number of the branch that issues the invoices, if it differs from Registration No. ZATCA uses Registration No. otherwise (seller ID, BT-29, scheme CRN).';
                 }
                 field("CIT ZATCA Building No."; Rec."CIT ZATCA Building No.")
                 {

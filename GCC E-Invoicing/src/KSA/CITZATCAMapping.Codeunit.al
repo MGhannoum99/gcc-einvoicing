@@ -109,7 +109,7 @@ codeunit 70100015 "CIT ZATCA Mapping"
         if Header."Seller Name" = '' then
             Header."Seller Name" := CompanyInformation.Name;
         Header."Seller VAT No." := CompanyInformation."VAT Registration No.";
-        Header."Seller ID" := CompanyInformation."CIT ZATCA CR No.";
+        Header."Seller ID" := CopyStr(CompanyInformation.CITZATCASellerCrNo(), 1, MaxStrLen(Header."Seller ID"));
         Header."Seller Street" := CompanyInformation.Address;
         Header."Seller Building No." := CompanyInformation."CIT ZATCA Building No.";
         Header."Seller Additional No." := CompanyInformation."CIT ZATCA Additional No.";

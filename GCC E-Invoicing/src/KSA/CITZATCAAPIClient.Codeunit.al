@@ -14,6 +14,8 @@ codeunit 70100012 "CIT ZATCA API Client"
     var
         LastStatusCode: Integer;
         LastResponseText: Text;
+        LastRequest: HttpRequestMessage;
+        LastResponse: HttpResponseMessage;
         AcceptVersionTxt: Label 'V2', Locked = true;
         UserAgentTxt: Label 'CloudIT-GCC-EInvoicing/1.0', Locked = true;
         RateLimitedErr: Label 'ZATCA is busy or limiting requests from this Business Central environment (%1, HTTP %2). Wait a few minutes, then try again.', Comment = '%1 = API path, %2 = status code';
@@ -76,6 +78,13 @@ codeunit 70100012 "CIT ZATCA API Client"
         exit(LastResponseText);
     end;
 
+    /// <summary>The last request and response, for the E-Document integration log.</summary>
+    procedure GetLastHttpMessages(var Request: HttpRequestMessage; var Response: HttpResponseMessage)
+    begin
+        Request := LastRequest;
+        Response := LastResponse;
+    end;
+
     local procedure InvoiceBody(InvoiceHash: Text; Uuid: Text; InvoiceXmlBase64: Text): JsonObject
     var
         Body: JsonObject;
@@ -117,7 +126,8 @@ codeunit 70100012 "CIT ZATCA API Client"
         // Business Central online shares its outbound IPs. The limit clears within about two minutes.
         // 502-504 mean the gateway did not answer Cloudflare in time; these also pass on retry.
         for Attempt := 1 to MaxAttempts() do begin
-            SendOnce(Setup, Method, Path, BodyText, Otp, BinarySecurityToken, SetClearanceStatus, ClearanceStatus, Secret, Response);
+            SendOnce(Setup, Method, Path, BodyText, Otp, BinarySecurityToken, SetClearanceStatus, ClearanceStatus, Secret, LastRequest, Response);
+            LastResponse := Response;
             LastStatusCode := Response.HttpStatusCode();
             Response.Content().ReadAs(LastResponseText);
             if (not IsTransient(LastStatusCode)) or (Attempt = MaxAttempts()) then
@@ -134,14 +144,14 @@ codeunit 70100012 "CIT ZATCA API Client"
         exit(Result);
     end;
 
-    local procedure SendOnce(Setup: Record "CIT ZATCA Setup"; Method: Text; Path: Text; BodyText: Text; Otp: Text; BinarySecurityToken: Text; SetClearanceStatus: Boolean; ClearanceStatus: Text; Secret: SecretText; var Response: HttpResponseMessage)
+    local procedure SendOnce(Setup: Record "CIT ZATCA Setup"; Method: Text; Path: Text; BodyText: Text; Otp: Text; BinarySecurityToken: Text; SetClearanceStatus: Boolean; ClearanceStatus: Text; Secret: SecretText; var Request: HttpRequestMessage; var Response: HttpResponseMessage)
     var
         Client: HttpClient;
-        Request: HttpRequestMessage;
         Content: HttpContent;
         ContentHeaders: HttpHeaders;
         Headers: HttpHeaders;
     begin
+        Clear(Request);
         Content.WriteFrom(BodyText);
         Content.GetHeaders(ContentHeaders);
         ContentHeaders.Remove('Content-Type');

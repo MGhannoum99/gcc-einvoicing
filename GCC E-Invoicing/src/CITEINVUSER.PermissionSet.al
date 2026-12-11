@@ -15,6 +15,7 @@ permissionset 70100001 "CIT E-INV USER"
         tabledata "CIT ZATCA Submission" = RIM,
         table "CIT ZATCA Doc. Header" = X,
         table "CIT ZATCA Doc. Line" = X,
+        page "CIT ZATCA Submissions" = X,
         codeunit "CIT Bytes" = X,
         codeunit "CIT DER" = X,
         codeunit "CIT X509 Reader" = X,
