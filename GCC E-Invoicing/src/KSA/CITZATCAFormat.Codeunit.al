@@ -23,7 +23,8 @@ codeunit 70100016 "CIT ZATCA Format" implements "E-Document"
         UnsupportedDocErr: Label 'ZATCA e-invoices support posted sales invoices and credit memos only.';
         NoEgsErr: Label 'Choose a default EGS unit in ZATCA Setup before posting.';
         EgsNotActiveErr: Label 'EGS unit %1 has no production CSID yet. Finish onboarding in the ZATCA setup guide.', Comment = '%1 = EGS unit code';
-        NoteReasonErr: Label 'Enter the credit or debit note reason. ZATCA requires it.';
+        NoteReasonErr: Label 'Enter the ZATCA note reason on the credit memo, for example Goods returned. ZATCA requires it on every credit note.';
+        NoBillingReferenceErr: Label 'Fill in Applies-to Doc. No. with the invoice this credit memo corrects. ZATCA requires the original invoice number on every credit note.';
         BuyerVatInvalidErr: Label 'The customer VAT registration no. %1 is not a valid Saudi VAT number. It must have 15 digits and start and end with 3.', Comment = '%1 = VAT registration number';
         BuyerVatSameErr: Label 'The customer VAT registration no. is the same as your company''s. ZATCA rejects invoices where buyer and seller are the same.';
         StandardRateCategoryErr: Label 'VAT posting setup %1 / %2 charges %3 percent VAT, so its ZATCA VAT category must be S. Change it on the VAT Posting Setup page.', Comment = '%1 = VAT business posting group, %2 = VAT product posting group, %3 = VAT percent';
@@ -51,9 +52,13 @@ codeunit 70100016 "CIT ZATCA Format" implements "E-Document"
         SourceDocumentHeader.SetTable(SalesHeader);
         if SalesHeader."Prices Including VAT" then
             Error(PricesInclVatErr);
-        if SalesHeader."Document Type" in [SalesHeader."Document Type"::"Credit Memo", SalesHeader."Document Type"::"Return Order"] then
+        if SalesHeader."Document Type" in [SalesHeader."Document Type"::"Credit Memo", SalesHeader."Document Type"::"Return Order"] then begin
             if SalesHeader."CIT ZATCA Note Reason" = '' then
                 Error(NoteReasonErr);
+            // ZATCA needs the original invoice number on every credit note (billing reference).
+            if SalesHeader."Applies-to Doc. No." = '' then
+                Error(NoBillingReferenceErr);
+        end;
         if Customer.Get(SalesHeader."Bill-to Customer No.") then
             if not Customer."CIT ZATCA Simplified" then begin
                 // Standard (B2B) invoices need the buyer's address, and a VAT number or another ID.
