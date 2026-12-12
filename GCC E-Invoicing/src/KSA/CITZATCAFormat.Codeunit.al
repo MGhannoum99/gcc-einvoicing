@@ -24,6 +24,8 @@ codeunit 70100016 "CIT ZATCA Format" implements "E-Document"
         NoEgsErr: Label 'Choose a default EGS unit in ZATCA Setup before posting.';
         EgsNotActiveErr: Label 'EGS unit %1 has no production CSID yet. Finish onboarding in the ZATCA setup guide.', Comment = '%1 = EGS unit code';
         NoteReasonErr: Label 'Enter the ZATCA note reason on the credit memo, for example Goods returned. ZATCA requires it on every credit note.';
+        DebitNoteReasonErr: Label 'Enter the ZATCA note reason on the debit note, for example Price increase. ZATCA requires it on every debit note.';
+        DebitNoteNoOrigErr: Label 'Fill in Original invoice no. with the invoice this debit note adds to. ZATCA requires it on every debit note.';
         NoBillingReferenceErr: Label 'Fill in Applies-to Doc. No. with the invoice this credit memo corrects. ZATCA requires the original invoice number on every credit note.';
         BuyerVatInvalidErr: Label 'The customer VAT registration no. %1 is not a valid Saudi VAT number. It must have 15 digits and start and end with 3.', Comment = '%1 = VAT registration number';
         BuyerVatSameErr: Label 'The customer VAT registration no. is the same as your company''s. ZATCA rejects invoices where buyer and seller are the same.';
@@ -58,6 +60,12 @@ codeunit 70100016 "CIT ZATCA Format" implements "E-Document"
             // ZATCA needs the original invoice number on every credit note (billing reference).
             if SalesHeader."Applies-to Doc. No." = '' then
                 Error(NoBillingReferenceErr);
+        end;
+        if SalesHeader."CIT ZATCA Debit Note" then begin
+            if SalesHeader."CIT ZATCA Note Reason" = '' then
+                Error(DebitNoteReasonErr);
+            if SalesHeader."CIT ZATCA Orig. Invoice No." = '' then
+                Error(DebitNoteNoOrigErr);
         end;
         if Customer.Get(SalesHeader."Bill-to Customer No.") then
             if not Customer."CIT ZATCA Simplified" then begin

@@ -16,7 +16,7 @@ codeunit 70100015 "CIT ZATCA Mapping"
     var
         SalesInvoiceLine: Record "Sales Invoice Line";
     begin
-        InitHeader(Header, SalesInvoiceHeader."No.", '388', SalesInvoiceHeader."Posting Date", SalesInvoiceHeader.SystemCreatedAt,
+        InitHeader(Header, SalesInvoiceHeader."No.", InvoiceTypeCode(SalesInvoiceHeader), SalesInvoiceHeader."Posting Date", SalesInvoiceHeader.SystemCreatedAt,
             SalesInvoiceHeader."Currency Code", SalesInvoiceHeader."Currency Factor", SalesInvoiceHeader."Bill-to Customer No.");
         Header."Buyer Name" := SalesInvoiceHeader."Bill-to Name";
         Header."Buyer Street" := SalesInvoiceHeader."Bill-to Address";
@@ -27,6 +27,10 @@ codeunit 70100015 "CIT ZATCA Mapping"
         Header."Supply Date" := SalesInvoiceHeader."Shipment Date";
         if Header."Supply Date" = 0D then
             Header."Supply Date" := SalesInvoiceHeader."Posting Date";
+        if SalesInvoiceHeader."CIT ZATCA Debit Note" then begin
+            Header."Billing Reference No." := SalesInvoiceHeader."CIT ZATCA Orig. Invoice No.";
+            Header."Instruction Note" := SalesInvoiceHeader."CIT ZATCA Note Reason";
+        end;
         Header.Insert();
 
         SalesInvoiceLine.SetRange("Document No.", SalesInvoiceHeader."No.");
@@ -157,5 +161,13 @@ codeunit 70100015 "CIT ZATCA Mapping"
         if CountryCode = '' then
             exit('SA');
         exit(CountryCode);
+    end;
+
+    local procedure InvoiceTypeCode(SalesInvoiceHeader: Record "Sales Invoice Header"): Code[3]
+    begin
+        // 383 = debit note, 388 = tax invoice
+        if SalesInvoiceHeader."CIT ZATCA Debit Note" then
+            exit('383');
+        exit('388');
     end;
 }
