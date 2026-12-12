@@ -37,5 +37,6 @@ permissionset 70100000 "CIT E-INV ADMIN"
         codeunit "CIT ZATCA Integration" = X,
         codeunit "CIT ZATCA Onboarding" = X,
         codeunit "CIT ZATCA Readiness" = X,
+        codeunit "CIT ZATCA Sales Subscribers" = X,
         codeunit "CIT ZATCA Upgrade" = X;
 }
