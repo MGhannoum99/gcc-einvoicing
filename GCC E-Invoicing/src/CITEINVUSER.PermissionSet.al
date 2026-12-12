@@ -27,5 +27,6 @@ permissionset 70100001 "CIT E-INV USER"
         codeunit "CIT ZATCA Format" = X,
         codeunit "CIT ZATCA Integration" = X,
         codeunit "CIT ZATCA Onboarding" = X,
-        codeunit "CIT ZATCA Readiness" = X;
+        codeunit "CIT ZATCA Readiness" = X,
+        codeunit "CIT ZATCA Sales Subscribers" = X;
 }
