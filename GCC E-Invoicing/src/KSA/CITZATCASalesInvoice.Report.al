@@ -83,53 +83,6 @@ report 70100000 "CIT ZATCA Sales Invoice"
         }
     }
 
-    labels
-    {
-        NoLblEn = 'Number', Locked = true;
-        NoLblAr = 'الرقم', Locked = true;
-        IssueDateLblEn = 'Issue date', Locked = true;
-        IssueDateLblAr = 'تاريخ الإصدار', Locked = true;
-        SupplyDateLblEn = 'Supply date', Locked = true;
-        SupplyDateLblAr = 'تاريخ التوريد', Locked = true;
-        SellerLblEn = 'Seller', Locked = true;
-        SellerLblAr = 'البائع', Locked = true;
-        BuyerLblEn = 'Buyer', Locked = true;
-        BuyerLblAr = 'المشتري', Locked = true;
-        VatNoLblEn = 'VAT number', Locked = true;
-        VatNoLblAr = 'الرقم الضريبي', Locked = true;
-        CrNoLblEn = 'CR number', Locked = true;
-        CrNoLblAr = 'رقم السجل التجاري', Locked = true;
-        AddressLblEn = 'Address', Locked = true;
-        AddressLblAr = 'العنوان', Locked = true;
-        DescriptionLblEn = 'Description', Locked = true;
-        DescriptionLblAr = 'الوصف', Locked = true;
-        QuantityLblEn = 'Quantity', Locked = true;
-        QuantityLblAr = 'الكمية', Locked = true;
-        UnitPriceLblEn = 'Unit price', Locked = true;
-        UnitPriceLblAr = 'سعر الوحدة', Locked = true;
-        DiscountLblEn = 'Discount', Locked = true;
-        DiscountLblAr = 'الخصم', Locked = true;
-        VatPctLblEn = 'VAT %', Locked = true;
-        VatPctLblAr = 'نسبة الضريبة', Locked = true;
-        VatAmountLblEn = 'VAT amount', Locked = true;
-        VatAmountLblAr = 'مبلغ الضريبة', Locked = true;
-        LineAmountLblEn = 'Amount excl. VAT', Locked = true;
-        LineAmountLblAr = 'المبلغ غير شامل الضريبة', Locked = true;
-        LineTotalLblEn = 'Amount incl. VAT', Locked = true;
-        LineTotalLblAr = 'المبلغ شامل الضريبة', Locked = true;
-        TotalExclLblEn = 'Total excl. VAT', Locked = true;
-        TotalExclLblAr = 'الإجمالي غير شامل ضريبة القيمة المضافة', Locked = true;
-        TotalVatLblEn = 'Total VAT', Locked = true;
-        TotalVatLblAr = 'إجمالي ضريبة القيمة المضافة', Locked = true;
-        TotalInclLblEn = 'Total incl. VAT', Locked = true;
-        TotalInclLblAr = 'الإجمالي شامل ضريبة القيمة المضافة', Locked = true;
-        OrigInvoiceLblEn = 'Original invoice', Locked = true;
-        OrigInvoiceLblAr = 'الفاتورة الأصلية', Locked = true;
-        ReasonLblEn = 'Reason', Locked = true;
-        ReasonLblAr = 'السبب', Locked = true;
-        CurrencyLblEn = 'Currency', Locked = true;
-        CurrencyLblAr = 'العملة', Locked = true;
-    }
 
     trigger OnPreReport()
     begin
