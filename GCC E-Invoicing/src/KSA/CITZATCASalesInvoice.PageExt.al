@@ -10,6 +10,7 @@ pageextension 70100005 "CIT ZATCA Sales Invoice" extends "Sales Invoice"
         {
             field("CIT ZATCA Debit Note"; Rec."CIT ZATCA Debit Note") { ApplicationArea = All; }
             field("CIT ZATCA Orig. Invoice No."; Rec."CIT ZATCA Orig. Invoice No.") { ApplicationArea = All; Editable = Rec."CIT ZATCA Debit Note"; }
+            field(CITZATCAReasonCode; Rec."Reason Code") { ApplicationArea = All; ToolTip = 'Specifies the reason code for the debit note. Its description fills the ZATCA note reason.'; }
             field("CIT ZATCA Note Reason"; Rec."CIT ZATCA Note Reason")
             {
                 ApplicationArea = All;

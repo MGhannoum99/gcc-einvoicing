@@ -8,6 +8,7 @@ pageextension 70100002 "CIT ZATCA Sales Credit Memo" extends "Sales Credit Memo"
     {
         addafter("External Document No.")
         {
+            field(CITZATCAReasonCode; Rec."Reason Code") { ApplicationArea = All; ToolTip = 'Specifies the reason code for the credit memo. Its description fills the ZATCA note reason.'; }
             field("CIT ZATCA Note Reason"; Rec."CIT ZATCA Note Reason")
             {
                 ApplicationArea = All;
