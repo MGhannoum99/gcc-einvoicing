@@ -4,9 +4,9 @@ One AL app with a shared e-invoicing core and country modules, built on Microsof
 
 - `GCC E-Invoicing/src/Core`: byte and DER helpers, X.509 reader, canonical XML writer, Azure Key Vault client (secp256k1, ES256K)
 - `GCC E-Invoicing/src/KSA`: ZATCA Phase 2: UBL 2.1 builder, signer, QR, CSR, Fatoora API client, onboarding, E-Document format and service integration
-- `GCC E-Invoicing/src/UAE`: PINT AE module and ASP adapters (from January 2027)
+- `GCC E-Invoicing/src/UAE`: PINT AE module: mapping, pre-send validation, PINT AE builder, E-Document format and ASP service integration with one adapter per ASP (a loopback test adapter until the first ASP is chosen). Incoming supplier e-invoices go through Microsoft's UBL reader into draft purchase invoices
 - `GCC E-Invoicing Test`: test app
-- `tools/reference`: Python reference checks for the byte-level pieces
+- `tools/reference`: Python reference checks for the byte-level pieces, and the PINT AE reference builder checked against the official schematron (`README-uae.md`)
 - `tools/spike`: sandbox spike scripts (CSR, signing per the AL design, SDK signature check)
 
 ## Status
