@@ -179,14 +179,13 @@ def build_document(doc, orig_en, orig_ar):
     body.append(doc.table(totals, [2600, 2000, 2600], align='right'))
 
     header_section = ''.join(body)
-    # Repeat everything once per document, with a page break between documents.
+    # Repeat everything once per document. No trailing page break: it added an empty last page.
     wrapped = ('<w:sdt><w:sdtPr><w:id w:val="%d"/><w:alias w:val="Header"/><w:tag w:val="Header"/>'
                '<w15:dataBinding w:prefixMappings="xmlns:ns0=\'%s\'" w:xpath="/ns0:NavWordReportXmlPart[1]/ns0:Header" w:storeItemID="%s"/>'
                '<w15:repeatingSection/></w:sdtPr><w:sdtContent>'
-               '<w:sdt><w:sdtPr><w:id w:val="%d"/><w15:repeatingSectionItem/></w:sdtPr><w:sdtContent>%s%s</w:sdtContent></w:sdt>'
+               '<w:sdt><w:sdtPr><w:id w:val="%d"/><w15:repeatingSectionItem/></w:sdtPr><w:sdtContent>%s</w:sdtContent></w:sdt>'
                '</w:sdtContent></w:sdt>'
-               % (doc._id(), doc.ns, doc.store_id, doc._id(), header_section,
-                  '<w:p><w:r><w:br w:type="page"/></w:r></w:p>'))
+               % (doc._id(), doc.ns, doc.store_id, doc._id(), header_section))
     sect = ('<w:sectPr><w:pgSz w:w="11906" w:h="16838"/>'
             '<w:pgMar w:top="720" w:right="720" w:bottom="720" w:left="720" w:header="360" w:footer="360" w:gutter="0"/></w:sectPr>')
     return ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
@@ -213,6 +212,8 @@ def write_docx(path, report_id, name, orig_en, orig_ar):
             '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
             '<Default Extension="xml" ContentType="application/xml"/>'
             '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>'
+            '<Override PartName="/word/settings.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.settings+xml"/>'
+            '<Override PartName="/customXml/item1.xml" ContentType="application/xml"/>'
             '<Override PartName="/customXml/itemProps1.xml" ContentType="application/vnd.openxmlformats-officedocument.customXmlProperties+xml"/>'
             '</Types>'),
         '_rels/.rels': (
@@ -224,7 +225,19 @@ def write_docx(path, report_id, name, orig_en, orig_ar):
             '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
             '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
             '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/customXml" Target="../customXml/item1.xml"/>'
+            '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/settings" Target="settings.xml"/>'
             '</Relationships>'),
+        # Repeating sections (w15) only work in Word 2013+ compatibility mode. Without this part the
+        # document is treated as Word 2007, the repeaters are dropped, and Business Central printed a blank page.
+        'word/settings.xml': (
+            '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+            '<w:settings xmlns:w="%s"><w:compat>'
+            '<w:compatSetting w:name="compatibilityMode" w:uri="http://schemas.microsoft.com/office/word" w:val="15"/>'
+            '<w:compatSetting w:name="overrideTableStyleFontSizeAndJustification" w:uri="http://schemas.microsoft.com/office/word" w:val="1"/>'
+            '<w:compatSetting w:name="enableOpenTypeFeatures" w:uri="http://schemas.microsoft.com/office/word" w:val="1"/>'
+            '<w:compatSetting w:name="doNotFlipMirrorIndents" w:uri="http://schemas.microsoft.com/office/word" w:val="1"/>'
+            '<w:compatSetting w:name="differentiateMultirowTableHeaders" w:uri="http://schemas.microsoft.com/office/word" w:val="1"/>'
+            '</w:compat></w:settings>' % W),
         'customXml/_rels/item1.xml.rels': (
             '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
             '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
