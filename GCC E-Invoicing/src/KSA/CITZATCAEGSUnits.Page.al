@@ -21,6 +21,7 @@ page 70100001 "CIT ZATCA EGS Units"
                 field("Invoice Types"; Rec."Invoice Types") { ToolTip = 'Specifies which invoice types the unit issues: 1100 = standard and simplified.'; }
                 field(Location; Rec.Location) { ToolTip = 'Specifies the registered address of the unit.'; }
                 field(Status; Rec.Status) { ToolTip = 'Specifies how far onboarding has progressed.'; }
+                field(Environment; Rec.Environment) { ToolTip = 'Specifies the Fatoora environment this EGS unit got its CSIDs from. Its certificates only work there.'; }
                 field("Last ICV"; Rec."Last ICV") { ToolTip = 'Specifies the last invoice counter value used.'; }
                 field("Certificate Expires On"; Rec."Certificate Expires On") { ToolTip = 'Specifies when the production CSID expires.'; }
             }

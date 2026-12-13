@@ -126,6 +126,7 @@ codeunit 70100016 "CIT ZATCA Format" implements "E-Document"
         EGSUnit.Get(Setup."Default EGS Unit");
         if EGSUnit.Status <> EGSUnit.Status::Active then
             Error(EgsNotActiveErr, EGSUnit.Code);
+        EGSUnit.CheckEnvironment();
         TempHeader.ICV := EGSUnit."Last ICV" + 1;
         TempHeader.PIH := EGSUnit."Last Invoice Hash";
         TempHeader.Modify();
