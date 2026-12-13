@@ -56,6 +56,7 @@ report 70100000 "CIT ZATCA Sales Invoice"
                 QrText: Text;
                 Simplified: Boolean;
             begin
+                CalcFields(Amount, "Amount Including VAT");
                 Simplified := Print.IsSimplified("No.", "Bill-to Customer No.");
                 Print.GetTitles(DebitNoteKind(), Simplified, TitleEn, TitleAr);
                 BuyerAddress := Print.JoinAddress('', "Bill-to Address", "Bill-to Address 2", "Bill-to City", "Bill-to Post Code", '');
@@ -76,8 +77,8 @@ report 70100000 "CIT ZATCA Sales Invoice"
     {
         layout(ZATCABilingual)
         {
-            Type = Word;
-            LayoutFile = './src/KSA/Layouts/CITZATCASalesInvoice.docx';
+            Type = RDLC;
+            LayoutFile = './src/KSA/Layouts/CITZATCASalesInvoice.rdlc';
             Caption = 'ZATCA bilingual';
             Summary = 'Arabic and English invoice with the ZATCA QR code.';
         }
