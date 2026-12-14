@@ -40,6 +40,7 @@ codeunit 70100017 "CIT ZATCA Integration" implements IDocumentSender, IDocumentR
             Error(NoSubmissionErr);
         Setup.GetRecordOnce();
         EGSUnit.Get(Submission."EGS Unit Code");
+        EGSUnit.CheckEnvironment();
         TempBlob := SendContext.GetTempBlob();
         TempBlob.CreateInStream(InStr, TextEncoding::UTF8);
         InvoiceXmlBase64 := Base64Convert.ToBase64(InStr);

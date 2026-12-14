@@ -63,6 +63,7 @@ codeunit 70100018 "CIT ZATCA Onboarding"
         EGSUnit."Compliance Request ID" := CopyStr(RequestId, 1, MaxStrLen(EGSUnit."Compliance Request ID"));
         EGSUnit.SetCertificate(false, DecodeToken(Token));
         EGSUnit.SetCsidSecret(false, Secret);
+        EGSUnit.Environment := Setup.Environment;
         EGSUnit.Status := EGSUnit.Status::"Compliance CSID";
         EGSUnit.Modify();
         Message(ComplianceCsidMsg, EGSUnit.Code);
@@ -77,6 +78,7 @@ codeunit 70100018 "CIT ZATCA Onboarding"
         Secret: SecretText;
     begin
         CheckStatus(EGSUnit, EGSUnit.Status::"Compliance Checked");
+        EGSUnit.CheckEnvironment();
         Setup.GetRecordOnce();
         ApiClient.RequestProductionCsid(Setup, EncodeToken(EGSUnit.GetCertificate(false)), EGSUnit.GetCsidSecret(false), EGSUnit."Compliance Request ID", RequestId, Token, Secret);
         EGSUnit.SetCertificate(true, DecodeToken(Token));
@@ -323,6 +325,7 @@ codeunit 70100018 "CIT ZATCA Onboarding"
 
     local procedure CheckComplianceStatus(EGSUnit: Record "CIT ZATCA EGS Unit")
     begin
+        EGSUnit.CheckEnvironment();
         // The compliance checks can run again after they passed, until the production CSID is issued.
         if not (EGSUnit.Status in [EGSUnit.Status::"Compliance CSID", EGSUnit.Status::"Compliance Checked"]) then
             Error(WrongComplianceStatusErr, EGSUnit.Code, EGSUnit.Status::"Compliance CSID", EGSUnit.Status::"Compliance Checked", EGSUnit.Status);
