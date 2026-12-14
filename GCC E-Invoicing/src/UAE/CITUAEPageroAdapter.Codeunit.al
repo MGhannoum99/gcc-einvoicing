@@ -1,5 +1,6 @@
 namespace CloudIT.EInvoicing.UAE;
 
+using System.Text;
 using System.Utilities;
 
 /// <summary>
