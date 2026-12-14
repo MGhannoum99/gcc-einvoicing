@@ -132,6 +132,13 @@ def build(doc):
         w.el("cbc:TaxCurrencyCode", "AED")
     if doc.get("buyer_reference"):
         w.el("cbc:BuyerReference", doc["buyer_reference"])
+    if doc.get("period_start") or doc.get("period_end"):
+        w.open("cac:InvoicePeriod")
+        if doc.get("period_start"):
+            w.el("cbc:StartDate", doc["period_start"])
+        if doc.get("period_end"):
+            w.el("cbc:EndDate", doc["period_end"])
+        w.close("cac:InvoicePeriod")
     if credit and doc.get("credit_reason"):
         w.open("cac:DiscrepancyResponse")
         w.el("cbc:ResponseCode", doc["credit_reason"])
@@ -157,6 +164,15 @@ def build(doc):
     w.open("cac:AccountingCustomerParty")
     party(w, doc["buyer"])
     w.close("cac:AccountingCustomerParty")
+    for tag, key in (("cac:BuyerCustomerParty", "beneficiary_id"), ("cac:SellerSupplierParty", "principal_id")):
+        if doc.get(key):
+            w.open(tag)
+            w.open("cac:Party")
+            w.open("cac:PartyIdentification")
+            w.el("cbc:ID", doc[key])
+            w.close("cac:PartyIdentification")
+            w.close("cac:Party")
+            w.close(tag)
     if doc.get("delivery"):
         d = doc["delivery"]
         w.open("cac:Delivery")
@@ -238,13 +254,20 @@ def build(doc):
         w.open("cac:Item")
         w.el("cbc:Description", ln["description"])
         w.el("cbc:Name", ln["name"])
+        if ln.get("gtin"):
+            w.open("cac:StandardItemIdentification")
+            w.el("cbc:ID", ln["gtin"], ' schemeID="0160"')
+            w.close("cac:StandardItemIdentification")
         if ln.get("sac"):
             w.open("cac:AdditionalItemIdentification")
             w.el("cbc:ID", ln["sac"], ' schemeID="SAC"')
             w.close("cac:AdditionalItemIdentification")
-        if ln.get("item_type"):
+        if ln.get("item_type") or ln.get("rcm_type"):
             w.open("cac:CommodityClassification")
-            w.el("cbc:CommodityCode", ln["item_type"])
+            if ln.get("rcm_type"):
+                w.el("cbc:NatureCode", ln["rcm_type"])
+            if ln.get("item_type"):
+                w.el("cbc:CommodityCode", ln["item_type"])
             if ln.get("hs_code"):
                 w.el("cbc:ItemClassificationCode", ln["hs_code"], ' listID="HS"')
             w.close("cac:CommodityClassification")
@@ -307,6 +330,37 @@ SAMPLES = {
         billing_ref_date="2027-01-15", seller=SELLER, buyer=BUYER,
         lines=[dict(id="10000", qty=1, unit="H87", price="300", net="300", vat="15", cat="S", pct=5,
                     name="Laptop stand", description="Returned laptop stand")]),
+    "invoice-reverse-charge": dict(
+        no="SI-0003", uuid="6f1b8a52-6e2c-4c4f-9e60-1f3a2a7c0004", issue_date="2027-01-15", due_date="2027-02-14",
+        type_code="380", transaction_type="00000000", currency="AED", payment_means="30", iban="AE070331234567890123456",
+        seller=SELLER, buyer=BUYER,
+        lines=[
+            dict(id="10000", qty=5, unit="H87", price="2000", net="10000", vat="0", cat="AE", pct=5,
+                 name="Smartphone", description="Smartphones under domestic reverse charge", item_type="G",
+                 hs_code="851713", rcm_type="DL8.48.8.2", gtin="04012345678901"),
+            dict(id="20000", qty=1, unit="H87", price="100", net="100", vat="5", cat="S", pct=5,
+                 name="Phone case", description="Standard rated accessory", item_type="G", hs_code="420232"),
+        ]),
+    "invoice-ftz-agent-summary": dict(
+        no="SI-0004", uuid="6f1b8a52-6e2c-4c4f-9e60-1f3a2a7c0005", issue_date="2027-01-31", due_date="2027-02-28",
+        type_code="380", transaction_type="10010100", currency="AED", payment_means="30", iban="AE070331234567890123456",
+        period_start="2027-01-01", period_end="2027-01-31", beneficiary_id="100000000300003",
+        principal_id="100000000400003", seller=SELLER, buyer=BUYER,
+        lines=[dict(id="10000", qty=4, unit="H87", price="250", net="1000", vat="50", cat="S", pct=5,
+                    name="Monthly supplies", description="January supplies", item_type="G", hs_code="940320")]),
+    "invoice-ecommerce": dict(
+        no="SI-0005", uuid="6f1b8a52-6e2c-4c4f-9e60-1f3a2a7c0006", issue_date="2027-01-15", due_date="2027-02-14",
+        type_code="380", transaction_type="00000010", currency="AED", payment_means="30", iban="AE070331234567890123456",
+        seller=SELLER, buyer=BUYER,
+        delivery=dict(street="Corniche Road 5", city="Abu Dhabi", subdivision="AUH", country="AE"),
+        lines=[dict(id="10000", qty=1, unit="H87", price="200", net="200", vat="10", cat="S", pct=5,
+                    name="Headphones", description="Online order", item_type="G", hs_code="851830")]),
+    "invoice-deemed-supply": dict(
+        no="SI-0006", uuid="6f1b8a52-6e2c-4c4f-9e60-1f3a2a7c0007", issue_date="2027-01-15",
+        type_code="380", transaction_type="01000000", currency="AED",
+        seller=SELLER, buyer=BUYER,
+        lines=[dict(id="10000", qty=1, unit="H87", price="400", net="400", vat="20", cat="S", pct=5,
+                    name="Gift", description="Business gift without consideration", item_type="G", hs_code="940320")]),
 }
 
 if __name__ == "__main__":

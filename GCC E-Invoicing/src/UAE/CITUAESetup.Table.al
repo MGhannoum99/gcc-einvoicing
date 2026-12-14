@@ -47,6 +47,14 @@ table 70100200 "CIT UAE Setup"
         field(20; ASP; Enum "CIT UAE ASP")
         {
             Caption = 'Accredited Service Provider';
+
+            trigger OnValidate()
+            var
+                PageroAdapter: Codeunit "CIT UAE Pagero Adapter";
+            begin
+                if (ASP = ASP::Pagero) and (xRec.ASP <> ASP::Pagero) then
+                    PageroAdapter.SetDefaults(Rec);
+            end;
         }
         field(21; "ASP Environment"; Enum "CIT UAE ASP Environment")
         {
@@ -65,6 +73,30 @@ table 70100200 "CIT UAE Setup"
         {
             Caption = 'ASP company or participant ID';
             ToolTip = 'Specifies the ID the ASP gave this company, if the ASP uses one in its API.';
+        }
+        field(25; "ASP Authorize URL"; Text[250])
+        {
+            Caption = 'ASP sign-in (authorize) URL';
+            ToolTip = 'Specifies the OAuth authorization URL of the ASP, for ASPs where a user signs in to connect Business Central.';
+            ExtendedDatatype = URL;
+        }
+        field(26; "ASP Token URL"; Text[250])
+        {
+            Caption = 'ASP token URL';
+            ToolTip = 'Specifies the OAuth token URL of the ASP.';
+            ExtendedDatatype = URL;
+        }
+        field(27; "ASP Redirect URL"; Text[250])
+        {
+            Caption = 'ASP redirect URL';
+            ToolTip = 'Specifies the redirect URL registered with the ASP for this client. After sign-in, the browser opens this URL with the authorization code in it.';
+            ExtendedDatatype = URL;
+        }
+        field(28; "ASP Inbound API URL"; Text[250])
+        {
+            Caption = 'ASP inbound document API URL';
+            ToolTip = 'Specifies the base URL of the ASP API that lists and downloads received documents, if it differs from the ASP API URL.';
+            ExtendedDatatype = URL;
         }
         field(30; "Receive Incoming Documents"; Boolean)
         {

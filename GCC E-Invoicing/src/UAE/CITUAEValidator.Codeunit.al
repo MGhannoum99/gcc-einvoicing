@@ -19,7 +19,7 @@ codeunit 70100202 "CIT UAE Validator"
         DocumentTxt: Label 'Sales document';
         VatSetupTxt: Label 'VAT Posting Setup';
         ItemTxt: Label 'Item card';
-        GlSetupTxt: Label 'General Ledger Setup';
+        CurrencyTxt: Label 'Currencies';
         TinFormatErr: Label '%1 must be 10 digits starting with 1 (the TIN).', Comment = '%1 = field description';
         TrnFormatErr: Label '%1 must be 15 digits, start with 1 and end with 03 (the TRN).', Comment = '%1 = field description';
         EmirateErr: Label '%1 must be one of AUH, DXB, SHJ, UAQ, FUJ, AJM, RAK.', Comment = '%1 = field description';
@@ -27,11 +27,19 @@ codeunit 70100202 "CIT UAE Validator"
         ExportFlagErr: Label 'The customer is set up as an export buyer without a Peppol ID, so the export flag (last of the 8 transaction type flags) must be 1.';
         UnsupportedFlagErr: Label 'Transaction type flag "%1" is not supported yet by this connector.', Comment = '%1 = flag name';
         ConsumerErr: Label 'The customer is a consumer, which is out of scope for UAE e-invoicing. Use a document sending profile without e-documents for this customer.';
-        LcyErr: Label 'The local currency must be AED for UAE e-invoices. It is %1.', Comment = '%1 = currency code';
-        RateErr: Label 'The exchange rate to AED is missing for currency %1.', Comment = '%1 = currency code';
+        RateErr: Label 'The exchange rate to AED is missing for currency %1. When the local currency is not AED, set up currency AED with exchange rates for the document date.', Comment = '%1 = currency code';
         NoLinesErr: Label 'The document has no lines with a quantity.';
         CategoryErr: Label 'Set the UAE tax category (S, Z, E or O) for VAT posting setup %1.', Comment = '%1 = VAT bus. / prod. posting group';
-        UnsupportedCategoryErr: Label 'Tax category %1 (VAT posting setup %2) is not supported yet. Reverse charge (AE) and margin scheme (N) come in a later release.', Comment = '%1 = category, %2 = posting groups';
+        UnsupportedCategoryErr: Label 'Tax category %1 (VAT posting setup %2) is not supported. Use S, Z, E, O or AE; the margin scheme (N) and sales tax are not supported yet.', Comment = '%1 = category, %2 = posting groups';
+        RcmGoodsErr: Label 'Reverse charge (AE) lines need the reverse charge goods type DL8.48.8.1, DL8.48.8.2, DL8.48.3.1, DL8.48.3.2 or DL8.48.3.3 (VAT posting setup %1).', Comment = '%1 = posting groups';
+        GtinErr: Label 'Reverse charge (AE) lines need the item GTIN (IBT-157) on the item card.';
+        ReverseChargeBuyerTrnErr: Label 'Reverse charge (AE) lines need the buyer TRN (IBT-048).';
+        BeneficiaryTxt: Label 'Free trade zone beneficiary ID (BTAE-01)';
+        PrincipalTxt: Label 'Principal TRN for disclosed agent billing (BTAE-14)';
+        PrincipalSameErr: Label 'The principal TRN must differ from your own TRN for disclosed agent billing.';
+        PeriodTxt: Label 'Invoice period start and end (IBG-14) for a summary invoice';
+        PeriodOrderErr: Label 'The invoice period end must not be before its start.';
+        EcommerceDeliveryTxt: Label 'Deliver-to street, city and emirate or state for e-commerce supplies (IBT-075, IBT-077, IBT-079)';
         StandardRateErr: Label 'Category S needs a VAT rate above zero (VAT posting setup %1).', Comment = '%1 = posting groups';
         ZeroRateErr: Label 'Category Z needs a VAT rate of zero (VAT posting setup %1).', Comment = '%1 = posting groups';
         ExemptionErr: Label 'Category E needs an exemption reason code DL8.46.1 to DL8.46.4 (VAT posting setup %1).', Comment = '%1 = posting groups';
@@ -67,11 +75,7 @@ codeunit 70100202 "CIT UAE Validator"
         DeliveryTxt: Label 'Deliver-to street, city and state for exports (IBT-075, IBT-077, IBT-079)';
         ItemNameTxt: Label 'Item name (IBT-153)';
         IssueDateTxt: Label 'Invoice date (IBT-002)';
-        AgentBillingTxt: Label 'Disclosed agent billing';
-        SummaryInvoiceTxt: Label 'Summary invoice';
         MarginSchemeTxt: Label 'Margin scheme';
-        DeemedSupplyTxt: Label 'Deemed supply';
-        FreeTradeZoneTxt: Label 'Free trade zone';
 
     /// <summary>Validates a mapped document. Returns true when there are no findings.</summary>
     procedure Validate(var Header: Record "CIT UAE Doc. Header"; var Lines: Record "CIT UAE Doc. Line"; var Issues: Record "CIT UAE Validation Issue"): Boolean
@@ -82,7 +86,7 @@ codeunit 70100202 "CIT UAE Validator"
         CheckDocument(Header, Issues);
         CheckSeller(Header, Issues);
         CheckBuyer(Header, Issues);
-        CheckLines(Lines, Issues);
+        CheckLines(Header, Lines, Issues);
         exit(Issues.IsEmpty());
     end;
 
@@ -92,23 +96,16 @@ codeunit 70100202 "CIT UAE Validator"
     begin
         if Header."Issue Date" = 0D then
             AddRequired(Issues, 'IBT-002', IssueDateTxt, DocumentTxt);
-        if Header."LCY Code" <> 'AED' then
-            Add(Issues, 'IBT-006', StrSubstNo(LcyErr, Header."LCY Code"), 0, GlSetupTxt);
         if Header.IsForeignCurrency() and (Header."AED Rate" <= 0) then
-            Add(Issues, 'ibr-159-ae', StrSubstNo(RateErr, Header."Currency Code"), 0, DocumentTxt);
+            Add(Issues, 'ibr-159-ae', StrSubstNo(RateErr, Header."Currency Code"), 0, CurrencyTxt);
 
         Flags := Header."Transaction Type";
         if (StrLen(Flags) <> 8) or (DelChr(Flags, '=', '01') <> '') then
             Add(Issues, 'ibr-154-ae', TransactionTypeErr, 0, DocumentTxt)
         else begin
-            // Free trade zone, deemed supply, margin scheme, summary invoice and disclosed agent
-            // billing need extra data (beneficiary, principal, invoice period, N category) that
-            // this release does not map yet.
-            CheckFlagSupported(Issues, Flags, 1, FreeTradeZoneTxt);
-            CheckFlagSupported(Issues, Flags, 2, DeemedSupplyTxt);
+            // The margin scheme needs category N with the margin as taxable amount, which this release does not calculate.
             CheckFlagSupported(Issues, Flags, 3, MarginSchemeTxt);
-            CheckFlagSupported(Issues, Flags, 4, SummaryInvoiceTxt);
-            CheckFlagSupported(Issues, Flags, 6, AgentBillingTxt);
+            CheckSpecialSupply(Header, Issues);
         end;
 
         if Header.IsCreditNote() then begin
@@ -116,18 +113,42 @@ codeunit 70100202 "CIT UAE Validator"
                 Add(Issues, 'ibr-158-ae', CreditReasonErr, 0, DocumentTxt);
             if (Header."Billing Reference No." = '') and (Header."Credit Reason" <> 'VD') then
                 AddRequired(Issues, 'ibr-055-ae', BillingRefTxt, DocumentTxt);
-        end else begin
-            if Header."Due Date" = 0D then
-                AddRequired(Issues, 'ibr-127-ae', DueDateTxt, DocumentTxt);
-            if Header."Payment Means Code" = '' then
-                AddRequired(Issues, 'ibr-191-ae', PaymentMeansTxt, SetupTxt);
-        end;
+        end else
+            // A deemed supply has no consideration, so no due date or payment means (ibr-127-ae, ibr-191-ae).
+            if not Header.HasFlag(2) then begin
+                if Header."Due Date" = 0D then
+                    AddRequired(Issues, 'ibr-127-ae', DueDateTxt, DocumentTxt);
+                if Header."Payment Means Code" = '' then
+                    AddRequired(Issues, 'ibr-191-ae', PaymentMeansTxt, SetupTxt);
+            end;
         if (Header."Payment Means Code" = '30') and (Header."Payee IBAN" = '') then
             Add(Issues, 'ibr-192-ae', IbanErr, 0, CompanyTxt);
 
         if Header.IsExport() and (Header."Delivery Country" <> 'AE') then
             if (Header."Delivery Street" = '') or (Header."Delivery City" = '') or (Header."Delivery Subdivision" = '') then
                 AddRequired(Issues, 'ibr-152-ae', DeliveryTxt, DocumentTxt);
+    end;
+
+    local procedure CheckSpecialSupply(var Header: Record "CIT UAE Doc. Header"; var Issues: Record "CIT UAE Validation Issue")
+    begin
+        if Header.HasFlag(1) and (Header."Beneficiary ID" = '') then
+            AddRequired(Issues, 'ibr-007-ae', BeneficiaryTxt, DocumentTxt);
+        if Header.HasFlag(4) and ((Header."Period Start" = 0D) or (Header."Period End" = 0D)) then
+            AddRequired(Issues, 'ibr-138-ae', PeriodTxt, DocumentTxt);
+        if (Header."Period Start" <> 0D) and (Header."Period End" <> 0D) and (Header."Period End" < Header."Period Start") then
+            Add(Issues, 'IBG-14', PeriodOrderErr, 0, DocumentTxt);
+        if Header.HasFlag(6) then
+            if Header."Principal ID" = '' then
+                AddRequired(Issues, 'ibr-137-ae', PrincipalTxt, DocumentTxt)
+            else
+                if not IsTrn(Header."Principal ID") then
+                    Add(Issues, 'ibr-132-ae', StrSubstNo(TrnFormatErr, PrincipalTxt), 0, DocumentTxt)
+                else
+                    if Header."Principal ID" = Header."Seller TRN" then
+                        Add(Issues, 'ibr-176-ae', PrincipalSameErr, 0, DocumentTxt);
+        if Header.HasFlag(7) then
+            if (Header."Delivery Street" = '') or (Header."Delivery City" = '') or (Header."Delivery Subdivision" = '') then
+                AddRequired(Issues, 'ibr-142-ae', EcommerceDeliveryTxt, DocumentTxt);
     end;
 
     local procedure CheckSeller(var Header: Record "CIT UAE Doc. Header"; var Issues: Record "CIT UAE Validation Issue")
@@ -191,9 +212,10 @@ codeunit 70100202 "CIT UAE Validator"
                 AddRequired(Issues, 'ibr-144-ae', BuyerSubdivisionTxt, DocumentTxt);
     end;
 
-    local procedure CheckLines(var Lines: Record "CIT UAE Doc. Line"; var Issues: Record "CIT UAE Validation Issue")
+    local procedure CheckLines(var Header: Record "CIT UAE Doc. Header"; var Lines: Record "CIT UAE Doc. Line"; var Issues: Record "CIT UAE Validation Issue")
     var
         HasTaxableLine: Boolean;
+        HasReverseCharge: Boolean;
     begin
         Lines.Reset();
         if not Lines.FindSet() then begin
@@ -204,7 +226,7 @@ codeunit 70100202 "CIT UAE Validator"
             if Lines.Name = '' then
                 AddLine(Issues, 'IBT-153', StrSubstNo(RequiredErr, ItemNameTxt), Lines."Line No.", DocumentTxt);
             if Lines."Unsupported VAT Type" then
-                AddLine(Issues, 'ibr-139-ae', StrSubstNo(UnsupportedCategoryErr, 'AE', Lines."VAT Setup Key"), Lines."Line No.", VatSetupTxt)
+                AddLine(Issues, 'ibr-139-ae', StrSubstNo(UnsupportedCategoryErr, Lines."Tax Category", Lines."VAT Setup Key"), Lines."Line No.", VatSetupTxt)
             else
                 case Lines."Tax Category" of
                     '':
@@ -220,6 +242,14 @@ codeunit 70100202 "CIT UAE Validator"
                             AddLine(Issues, 'ibr-167-ae', StrSubstNo(ExemptionErr, Lines."VAT Setup Key"), Lines."Line No.", VatSetupTxt);
                     'O':
                         ;
+                    'AE':
+                        begin
+                            HasReverseCharge := true;
+                            if not IsRcmGoodsType(Lines."RCM Goods Type") then
+                                AddLine(Issues, 'ibr-166-ae', StrSubstNo(RcmGoodsErr, Lines."VAT Setup Key"), Lines."Line No.", VatSetupTxt);
+                            if Lines.GTIN = '' then
+                                AddLine(Issues, 'ibr-174-ae', GtinErr, Lines."Line No.", ItemTxt);
+                        end;
                     else
                         AddLine(Issues, 'ibr-139-ae', StrSubstNo(UnsupportedCategoryErr, Lines."Tax Category", Lines."VAT Setup Key"), Lines."Line No.", VatSetupTxt);
                 end;
@@ -232,6 +262,8 @@ codeunit 70100202 "CIT UAE Validator"
         until Lines.Next() = 0;
         if not HasTaxableLine then
             Add(Issues, 'ibr-151-ae', OnlyExemptErr, 0, DocumentTxt);
+        if HasReverseCharge and (Header."Buyer TRN" = '') then
+            Add(Issues, 'ibr-103-ae', ReverseChargeBuyerTrnErr, 0, CustomerTxt);
     end;
 
     local procedure CheckFlagSupported(var Issues: Record "CIT UAE Validation Issue"; Flags: Text; Position: Integer; FlagName: Text)
@@ -258,6 +290,11 @@ codeunit 70100202 "CIT UAE Validator"
     procedure IsCreditReason(Value: Text): Boolean
     begin
         exit(Value in ['DL8.61.1.A', 'DL8.61.1.B', 'DL8.61.1.C', 'DL8.61.1.D', 'DL8.61.1.E', 'VD']);
+    end;
+
+    procedure IsRcmGoodsType(Value: Text): Boolean
+    begin
+        exit(Value in ['DL8.48.8.1', 'DL8.48.8.2', 'DL8.48.3.1', 'DL8.48.3.2', 'DL8.48.3.3']);
     end;
 
     procedure IsExemptionCode(Value: Text): Boolean

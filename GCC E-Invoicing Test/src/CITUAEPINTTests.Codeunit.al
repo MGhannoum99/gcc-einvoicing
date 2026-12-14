@@ -112,6 +112,157 @@ codeunit 70100500 "CIT UAE PINT Tests"
         Assert.IsTrue(Xml.Contains('<cbc:TaxAmount currencyID="AED">165.26</cbc:TaxAmount>'), 'AED VAT total');
     end;
 
+    [Test]
+    procedure ReverseChargeLineNeedsGoodsTypeAndGtin()
+    var
+        TempHeader: Record "CIT UAE Doc. Header" temporary;
+        TempLines: Record "CIT UAE Doc. Line" temporary;
+        TempIssues: Record "CIT UAE Validation Issue" temporary;
+        Validator: Codeunit "CIT UAE Validator";
+        Builder: Codeunit "CIT UAE PINT Builder";
+        Xml: Text;
+    begin
+        CreateStandardInvoice(TempHeader, TempLines);
+        AddLine(TempLines, 20000, 5, 2000, 10000, 0, 'AE', 5);
+        Validator.Validate(TempHeader, TempLines, TempIssues);
+        TempIssues.SetRange("Field Reference", 'IBR-166-AE');
+        Assert.RecordIsNotEmpty(TempIssues);
+        TempIssues.SetRange("Field Reference", 'IBR-174-AE');
+        Assert.RecordIsNotEmpty(TempIssues);
+
+        TempLines.Get(20000);
+        TempLines."RCM Goods Type" := 'DL8.48.8.2';
+        TempLines.GTIN := '04012345678901';
+        TempLines.Modify();
+        Assert.IsTrue(Validator.Validate(TempHeader, TempLines, TempIssues), Validator.Summary(TempIssues));
+        Xml := Builder.Build(TempHeader, TempLines);
+        Assert.IsTrue(Xml.Contains('<cbc:NatureCode>DL8.48.8.2</cbc:NatureCode>'), 'Reverse charge goods type');
+        Assert.IsTrue(Xml.Contains('<cbc:ID schemeID="0160">04012345678901</cbc:ID>'), 'GTIN');
+        Assert.IsTrue(Xml.Contains('<cbc:TaxableAmount currencyID="AED">10000.00</cbc:TaxableAmount><cbc:TaxAmount currencyID="AED">0.00</cbc:TaxAmount><cac:TaxCategory><cbc:ID>AE</cbc:ID><cbc:Percent>5</cbc:Percent>'), 'AE breakdown');
+    end;
+
+    [Test]
+    procedure ReverseChargeNeedsBuyerTrn()
+    var
+        TempHeader: Record "CIT UAE Doc. Header" temporary;
+        TempLines: Record "CIT UAE Doc. Line" temporary;
+        TempIssues: Record "CIT UAE Validation Issue" temporary;
+        Validator: Codeunit "CIT UAE Validator";
+    begin
+        CreateStandardInvoice(TempHeader, TempLines);
+        TempHeader."Buyer TRN" := '';
+        TempHeader.Modify();
+        AddLine(TempLines, 20000, 5, 2000, 10000, 0, 'AE', 5);
+        Validator.Validate(TempHeader, TempLines, TempIssues);
+        TempIssues.SetRange("Field Reference", 'IBR-103-AE');
+        Assert.RecordIsNotEmpty(TempIssues);
+    end;
+
+    [Test]
+    procedure SpecialSupplyFlagsNeedTheirData()
+    var
+        TempHeader: Record "CIT UAE Doc. Header" temporary;
+        TempLines: Record "CIT UAE Doc. Line" temporary;
+        TempIssues: Record "CIT UAE Validation Issue" temporary;
+        Validator: Codeunit "CIT UAE Validator";
+        Builder: Codeunit "CIT UAE PINT Builder";
+        Xml: Text;
+    begin
+        // Free trade zone + summary invoice + disclosed agent billing.
+        CreateStandardInvoice(TempHeader, TempLines);
+        TempHeader."Transaction Type" := '10010100';
+        TempHeader.Modify();
+        Validator.Validate(TempHeader, TempLines, TempIssues);
+        Assert.AreEqual(3, TempIssues.Count(), Validator.Summary(TempIssues));
+        TempIssues.SetRange("Field Reference", 'IBR-007-AE');
+        Assert.RecordIsNotEmpty(TempIssues);
+        TempIssues.SetRange("Field Reference", 'IBR-138-AE');
+        Assert.RecordIsNotEmpty(TempIssues);
+        TempIssues.SetRange("Field Reference", 'IBR-137-AE');
+        Assert.RecordIsNotEmpty(TempIssues);
+
+        TempHeader."Beneficiary ID" := '100000000300003';
+        TempHeader."Period Start" := DMY2Date(1, 1, 2027);
+        TempHeader."Period End" := DMY2Date(31, 1, 2027);
+        TempHeader."Principal ID" := TempHeader."Seller TRN";
+        TempHeader.Modify();
+        Validator.Validate(TempHeader, TempLines, TempIssues);
+        TempIssues.Reset();
+        TempIssues.SetRange("Field Reference", 'IBR-176-AE');
+        Assert.RecordIsNotEmpty(TempIssues);
+
+        TempHeader."Principal ID" := '100000000400003';
+        TempHeader.Modify();
+        Assert.IsTrue(Validator.Validate(TempHeader, TempLines, TempIssues), Validator.Summary(TempIssues));
+        Xml := Builder.Build(TempHeader, TempLines);
+        Assert.IsTrue(Xml.Contains('<cac:InvoicePeriod><cbc:StartDate>2027-01-01</cbc:StartDate><cbc:EndDate>2027-01-31</cbc:EndDate></cac:InvoicePeriod>'), 'Invoice period');
+        Assert.IsTrue(Xml.Contains('<cac:BuyerCustomerParty><cac:Party><cac:PartyIdentification><cbc:ID>100000000300003</cbc:ID>'), 'Beneficiary');
+        Assert.IsTrue(Xml.Contains('<cac:SellerSupplierParty><cac:Party><cac:PartyIdentification><cbc:ID>100000000400003</cbc:ID>'), 'Principal');
+    end;
+
+    [Test]
+    procedure DeemedSupplyNeedsNoPaymentTerms()
+    var
+        TempHeader: Record "CIT UAE Doc. Header" temporary;
+        TempLines: Record "CIT UAE Doc. Line" temporary;
+        TempIssues: Record "CIT UAE Validation Issue" temporary;
+        Validator: Codeunit "CIT UAE Validator";
+    begin
+        CreateStandardInvoice(TempHeader, TempLines);
+        TempHeader."Transaction Type" := '01000000';
+        TempHeader."Due Date" := 0D;
+        TempHeader."Payment Means Code" := '';
+        TempHeader.Modify();
+        Assert.IsTrue(Validator.Validate(TempHeader, TempLines, TempIssues), Validator.Summary(TempIssues));
+    end;
+
+    [Test]
+    procedure EcommerceNeedsDeliveryAddress()
+    var
+        TempHeader: Record "CIT UAE Doc. Header" temporary;
+        TempLines: Record "CIT UAE Doc. Line" temporary;
+        TempIssues: Record "CIT UAE Validation Issue" temporary;
+        Validator: Codeunit "CIT UAE Validator";
+        Builder: Codeunit "CIT UAE PINT Builder";
+    begin
+        CreateStandardInvoice(TempHeader, TempLines);
+        TempHeader."Transaction Type" := '00000010';
+        TempHeader.Modify();
+        Validator.Validate(TempHeader, TempLines, TempIssues);
+        TempIssues.SetRange("Field Reference", 'IBR-142-AE');
+        Assert.RecordIsNotEmpty(TempIssues);
+
+        TempHeader."Delivery Street" := 'Corniche Road 5';
+        TempHeader."Delivery City" := 'Abu Dhabi';
+        TempHeader."Delivery Subdivision" := 'AUH';
+        TempHeader."Delivery Country" := 'AE';
+        TempHeader.Modify();
+        Assert.IsTrue(Validator.Validate(TempHeader, TempLines, TempIssues), Validator.Summary(TempIssues));
+        Assert.IsTrue(Builder.Build(TempHeader, TempLines).Contains('<cac:Delivery>'), 'Delivery address');
+    end;
+
+    [Test]
+    procedure LocalCurrencyOtherThanAedIsAllowed()
+    var
+        TempHeader: Record "CIT UAE Doc. Header" temporary;
+        TempLines: Record "CIT UAE Doc. Line" temporary;
+        TempIssues: Record "CIT UAE Validation Issue" temporary;
+        Validator: Codeunit "CIT UAE Validator";
+    begin
+        CreateStandardInvoice(TempHeader, TempLines);
+        TempHeader."LCY Code" := 'USD';
+        TempHeader."Currency Code" := 'USD';
+        TempHeader."AED Rate" := 0;
+        TempHeader.Modify();
+        Validator.Validate(TempHeader, TempLines, TempIssues);
+        TempIssues.SetRange("Field Reference", 'IBR-159-AE');
+        Assert.RecordIsNotEmpty(TempIssues);
+
+        TempHeader."AED Rate" := 3.6725;
+        TempHeader.Modify();
+        Assert.IsTrue(Validator.Validate(TempHeader, TempLines, TempIssues), Validator.Summary(TempIssues));
+    end;
+
     local procedure CreateStandardInvoice(var TempHeader: Record "CIT UAE Doc. Header" temporary; var TempLines: Record "CIT UAE Doc. Line" temporary)
     begin
         TempHeader.Init();

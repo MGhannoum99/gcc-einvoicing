@@ -29,6 +29,9 @@ table 70100201 "CIT UAE Doc. Header"
         field(14; "Payment Means Code"; Code[10]) { Caption = 'Payment Means Code'; }
         field(15; "Payee IBAN"; Text[50]) { Caption = 'Payee IBAN'; }
         field(16; "Source Is Draft"; Boolean) { Caption = 'Built from an unposted document'; }
+        field(17; "Period Start"; Date) { Caption = 'Invoice period start (IBT-073)'; }
+        field(18; "Period End"; Date) { Caption = 'Invoice period end (IBT-074)'; }
+        field(19; "Principal ID"; Text[20]) { Caption = 'Principal TRN for disclosed agent billing (BTAE-14)'; }
 
         field(20; "Seller Name"; Text[250]) { Caption = 'Seller Name'; }
         field(21; "Seller TIN"; Code[10]) { Caption = 'Seller TIN'; }
@@ -54,6 +57,7 @@ table 70100201 "CIT UAE Doc. Header"
         field(50; "Buyer Post Code"; Code[20]) { Caption = 'Buyer Post Code'; }
         field(51; "Buyer Subdivision"; Code[30]) { Caption = 'Buyer Emirate or State'; }
         field(52; "Buyer Country"; Code[2]) { Caption = 'Buyer Country'; }
+        field(53; "Beneficiary ID"; Text[50]) { Caption = 'Free trade zone beneficiary ID (BTAE-01)'; }
 
         field(60; "Delivery Street"; Text[100]) { Caption = 'Deliver-to Street'; }
         field(61; "Delivery City"; Text[30]) { Caption = 'Deliver-to City'; }
@@ -78,6 +82,12 @@ table 70100201 "CIT UAE Doc. Header"
 
     procedure IsExport(): Boolean
     begin
-        exit(CopyStr("Transaction Type", 8, 1) = '1');
+        exit(HasFlag(8));
+    end;
+
+    /// <summary>True when transaction type flag 1 to 8 (BTAE-02) is set.</summary>
+    procedure HasFlag(Position: Integer): Boolean
+    begin
+        exit(CopyStr("Transaction Type", Position, 1) = '1');
     end;
 }

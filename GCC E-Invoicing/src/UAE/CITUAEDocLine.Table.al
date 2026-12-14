@@ -16,7 +16,7 @@ table 70100202 "CIT UAE Doc. Line"
         field(6; "Unit Price"; Decimal) { Caption = 'Unit price excl. VAT (gross price)'; DecimalPlaces = 0 : 5; }
         field(7; "Line Amount"; Decimal) { Caption = 'Line net amount excl. VAT'; AutoFormatType = 1; }
         field(8; "VAT Amount"; Decimal) { Caption = 'Line VAT amount'; AutoFormatType = 1; }
-        field(9; "Tax Category"; Code[2]) { Caption = 'Tax category (S, Z, E, O)'; }
+        field(9; "Tax Category"; Code[2]) { Caption = 'Tax category (S, Z, E, O, AE)'; }
         field(10; "VAT %"; Decimal) { Caption = 'VAT %'; DecimalPlaces = 0 : 2; }
         field(11; "Exemption Code"; Code[20]) { Caption = 'Exemption reason code'; }
         field(12; "Exemption Reason"; Text[250]) { Caption = 'Exemption reason'; }
@@ -24,7 +24,9 @@ table 70100202 "CIT UAE Doc. Line"
         field(14; "HS Code"; Code[20]) { Caption = 'HS code'; }
         field(15; "Service Accounting Code"; Code[20]) { Caption = 'Service accounting code'; }
         field(16; "VAT Setup Key"; Text[50]) { Caption = 'VAT posting setup (business / product)'; }
-        field(17; "Unsupported VAT Type"; Boolean) { Caption = 'Reverse charge or another unsupported VAT calculation'; }
+        field(17; "Unsupported VAT Type"; Boolean) { Caption = 'Sales tax or another unsupported VAT calculation'; }
+        field(18; "RCM Goods Type"; Code[20]) { Caption = 'Reverse charge goods type (BTAE-09)'; }
+        field(19; GTIN; Code[14]) { Caption = 'Item standard identifier, GTIN (IBT-157)'; }
     }
 
     keys

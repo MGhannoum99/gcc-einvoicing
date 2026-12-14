@@ -15,4 +15,9 @@ enum 70100200 "CIT UAE ASP" implements "CIT UAE ASP Adapter"
         Caption = 'Loopback test adapter (no ASP)';
         Implementation = "CIT UAE ASP Adapter" = "CIT UAE Loopback Adapter";
     }
+    value(2; Pagero)
+    {
+        Caption = 'Pagero';
+        Implementation = "CIT UAE ASP Adapter" = "CIT UAE Pagero Adapter";
+    }
 }

@@ -57,6 +57,15 @@ codeunit 70100201 "CIT UAE PINT Builder"
             Writer.Element('cbc:TaxCurrencyCode', AedTxt);
         if Header."Buyer Reference" <> '' then
             Writer.Element('cbc:BuyerReference', Header."Buyer Reference");
+        // IBG-14, required for summary invoices (ibr-138-ae) and used for continuous supplies.
+        if (Header."Period Start" <> 0D) or (Header."Period End" <> 0D) then begin
+            Writer.StartElement('cac:InvoicePeriod');
+            if Header."Period Start" <> 0D then
+                Writer.Element('cbc:StartDate', Format(Header."Period Start", 0, 9));
+            if Header."Period End" <> 0D then
+                Writer.Element('cbc:EndDate', Format(Header."Period End", 0, 9));
+            Writer.EndElement();
+        end;
         if Credit then
             WriteCreditReferences(Header);
         if Header.IsForeignCurrency() then
@@ -70,8 +79,14 @@ codeunit 70100201 "CIT UAE PINT Builder"
         WriteParty(Header."Buyer Endpoint", Header."Buyer Street", Header."Buyer City", Header."Buyer Post Code", Header."Buyer Subdivision", Header."Buyer Country",
             Header."Buyer TRN", Header."Buyer Name", Header."Buyer Legal Reg. Type", Header."Buyer Legal Reg. ID", Header."Buyer Legal Reg. Authority");
         Writer.EndElement();
+        // BTAE-01 free trade zone beneficiary (ibr-007-ae) and BTAE-14 principal for disclosed agent billing (ibr-137-ae).
+        if Header."Beneficiary ID" <> '' then
+            WritePartyIdentification('cac:BuyerCustomerParty', Header."Beneficiary ID");
+        if Header."Principal ID" <> '' then
+            WritePartyIdentification('cac:SellerSupplierParty', Header."Principal ID");
 
-        if Header.IsExport() then
+        // Exports (ibr-152-ae) and e-commerce supplies (ibr-142-ae) need the deliver-to address.
+        if Header.IsExport() or Header.HasFlag(7) then
             WriteDelivery(Header);
         WritePaymentMeans(Header);
         if Header.IsForeignCurrency() then begin
@@ -154,6 +169,17 @@ codeunit 70100201 "CIT UAE PINT Builder"
             Writer.WriteText(LegalRegId);
             Writer.EndElement();
         end;
+        Writer.EndElement();
+        Writer.EndElement();
+    end;
+
+    local procedure WritePartyIdentification(ElementName: Text; Id: Text)
+    begin
+        Writer.StartElement(ElementName);
+        Writer.StartElement('cac:Party');
+        Writer.StartElement('cac:PartyIdentification');
+        Writer.Element('cbc:ID', Id);
+        Writer.EndElement();
         Writer.EndElement();
         Writer.EndElement();
     end;
@@ -303,14 +329,24 @@ codeunit 70100201 "CIT UAE PINT Builder"
         Writer.StartElement('cac:Item');
         Writer.Element('cbc:Description', Lines.Description);
         Writer.Element('cbc:Name', Lines.Name);
+        // IBT-157 GTIN, required for reverse charge lines (ibr-174-ae).
+        if Lines.GTIN <> '' then begin
+            Writer.StartElement('cac:StandardItemIdentification');
+            Writer.ElementWithAttribute('cbc:ID', 'schemeID', '0160', Lines.GTIN);
+            Writer.EndElement();
+        end;
         if Lines."Service Accounting Code" <> '' then begin
             Writer.StartElement('cac:AdditionalItemIdentification');
             Writer.ElementWithAttribute('cbc:ID', 'schemeID', 'SAC', Lines."Service Accounting Code");
             Writer.EndElement();
         end;
-        if Lines."Item Type" <> Lines."Item Type"::" " then begin
+        if (Lines."Item Type" <> Lines."Item Type"::" ") or (Lines."RCM Goods Type" <> '') then begin
             Writer.StartElement('cac:CommodityClassification');
-            Writer.Element('cbc:CommodityCode', ItemTypeCode(Lines."Item Type"));
+            // BTAE-09 type of goods under reverse charge (ibr-166-ae); UBL order is NatureCode, CommodityCode, ItemClassificationCode.
+            if Lines."RCM Goods Type" <> '' then
+                Writer.Element('cbc:NatureCode', Lines."RCM Goods Type");
+            if Lines."Item Type" <> Lines."Item Type"::" " then
+                Writer.Element('cbc:CommodityCode', ItemTypeCode(Lines."Item Type"));
             if Lines."HS Code" <> '' then
                 Writer.ElementWithAttribute('cbc:ItemClassificationCode', 'listID', 'HS', Lines."HS Code");
             Writer.EndElement();

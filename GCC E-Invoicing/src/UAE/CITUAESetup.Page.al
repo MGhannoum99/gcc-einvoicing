@@ -52,6 +52,10 @@ page 70100200 "CIT UAE Setup"
                     ToolTip = 'Specifies whether an API secret is stored for this company.';
                     Editable = false;
                 }
+                field("ASP Authorize URL"; Rec."ASP Authorize URL") { }
+                field("ASP Token URL"; Rec."ASP Token URL") { }
+                field("ASP Redirect URL"; Rec."ASP Redirect URL") { }
+                field("ASP Inbound API URL"; Rec."ASP Inbound API URL") { }
                 field("Receive Incoming Documents"; Rec."Receive Incoming Documents") { ToolTip = 'Specifies whether supplier e-invoices are received from the ASP and turned into draft purchase invoices.'; }
             }
         }
@@ -69,9 +73,28 @@ page 70100200 "CIT UAE Setup"
                 RunObject = page "CIT UAE Submissions";
             }
         }
+        area(Processing)
+        {
+            action(ConnectAsp)
+            {
+                Caption = 'Connect to ASP';
+                ToolTip = 'Signs in to the ASP and connects this company. For Pagero, a browser tab opens to sign in; then paste the code from the address bar.';
+                Image = LinkWeb;
+
+                trigger OnAction()
+                var
+                    PageroAdapter: Codeunit "CIT UAE Pagero Adapter";
+                begin
+                    if Rec.ASP <> Rec.ASP::Pagero then
+                        Error(NoSignInErr, Rec.ASP);
+                    PageroAdapter.Connect(Rec);
+                end;
+            }
+        }
         area(Promoted)
         {
             actionref(Submissions_Promoted; Submissions) { }
+            actionref(ConnectAsp_Promoted; ConnectAsp) { }
         }
     }
 
@@ -79,6 +102,7 @@ page 70100200 "CIT UAE Setup"
         ApiSecretInput: Text;
         ApiSecretStored: Boolean;
         StoredPlaceholderTxt: Label '********', Locked = true;
+        NoSignInErr: Label 'The ASP %1 does not use a sign-in. Enter its client ID and API secret instead.', Comment = '%1 = ASP';
 
     trigger OnOpenPage()
     begin

@@ -20,5 +20,6 @@ permissionset 70100201 "CIT E-INV UAE USER"
         codeunit "CIT UAE Format" = X,
         codeunit "CIT UAE Integration" = X,
         codeunit "CIT UAE Loopback Adapter" = X,
+        codeunit "CIT UAE Pagero Adapter" = X,
         codeunit "CIT UAE Readiness Check" = X;
 }

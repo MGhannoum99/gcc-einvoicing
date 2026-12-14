@@ -1,5 +1,6 @@
 namespace CloudIT.EInvoicing.UAE;
 
+using Microsoft.Finance.Currency;
 using Microsoft.Finance.GeneralLedger.Setup;
 using Microsoft.Finance.VAT.Setup;
 using Microsoft.Foundation.Address;
@@ -23,6 +24,7 @@ codeunit 70100200 "CIT UAE Mapping"
         NoFlagsTxt: Label '00000000', Locked = true;
         NotOnboardedEndpointTxt: Label '9900000098', Locked = true;
         ExportEndpointTxt: Label '9900000099', Locked = true;
+        AedTxt: Label 'AED', Locked = true;
 
     procedure FromSalesInvoice(SalesInvoiceHeader: Record "Sales Invoice Header"; var Header: Record "CIT UAE Doc. Header"; var Lines: Record "CIT UAE Doc. Line")
     var
@@ -35,6 +37,7 @@ codeunit 70100200 "CIT UAE Mapping"
         SetBuyer(Header, SalesInvoiceHeader."Bill-to Customer No.", SalesInvoiceHeader."Bill-to Name", SalesInvoiceHeader."Bill-to Address", SalesInvoiceHeader."Bill-to City",
             SalesInvoiceHeader."Bill-to Post Code", SalesInvoiceHeader."Bill-to County", SalesInvoiceHeader."Bill-to Country/Region Code", SalesInvoiceHeader."VAT Registration No.");
         SetDelivery(Header, SalesInvoiceHeader."Ship-to Address", SalesInvoiceHeader."Ship-to City", SalesInvoiceHeader."Ship-to County", SalesInvoiceHeader."Ship-to Country/Region Code");
+        SetSpecialSupply(Header, SalesInvoiceHeader."CIT UAE Period Start", SalesInvoiceHeader."CIT UAE Period End", SalesInvoiceHeader."CIT UAE Principal TRN", SalesInvoiceHeader."CIT UAE Beneficiary ID");
         Header.Insert();
 
         SalesInvoiceLine.SetRange("Document No.", SalesInvoiceHeader."No.");
@@ -59,6 +62,7 @@ codeunit 70100200 "CIT UAE Mapping"
         SetBuyer(Header, SalesCrMemoHeader."Bill-to Customer No.", SalesCrMemoHeader."Bill-to Name", SalesCrMemoHeader."Bill-to Address", SalesCrMemoHeader."Bill-to City",
             SalesCrMemoHeader."Bill-to Post Code", SalesCrMemoHeader."Bill-to County", SalesCrMemoHeader."Bill-to Country/Region Code", SalesCrMemoHeader."VAT Registration No.");
         SetDelivery(Header, SalesCrMemoHeader."Ship-to Address", SalesCrMemoHeader."Ship-to City", SalesCrMemoHeader."Ship-to County", SalesCrMemoHeader."Ship-to Country/Region Code");
+        SetSpecialSupply(Header, SalesCrMemoHeader."CIT UAE Period Start", SalesCrMemoHeader."CIT UAE Period End", SalesCrMemoHeader."CIT UAE Principal TRN", SalesCrMemoHeader."CIT UAE Beneficiary ID");
         Header.Insert();
 
         SalesCrMemoLine.SetRange("Document No.", SalesCrMemoHeader."No.");
@@ -92,6 +96,7 @@ codeunit 70100200 "CIT UAE Mapping"
         SetBuyer(Header, SalesHeader."Bill-to Customer No.", SalesHeader."Bill-to Name", SalesHeader."Bill-to Address", SalesHeader."Bill-to City",
             SalesHeader."Bill-to Post Code", SalesHeader."Bill-to County", SalesHeader."Bill-to Country/Region Code", SalesHeader."VAT Registration No.");
         SetDelivery(Header, SalesHeader."Ship-to Address", SalesHeader."Ship-to City", SalesHeader."Ship-to County", SalesHeader."Ship-to Country/Region Code");
+        SetSpecialSupply(Header, SalesHeader."CIT UAE Period Start", SalesHeader."CIT UAE Period End", SalesHeader."CIT UAE Principal TRN", SalesHeader."CIT UAE Beneficiary ID");
         Header.Insert();
 
         SalesLine.SetRange("Document Type", SalesHeader."Document Type");
@@ -121,14 +126,7 @@ codeunit 70100200 "CIT UAE Mapping"
         Header."Type Code" := TypeCode;
         Header."Issue Date" := IssueDate;
         Header."LCY Code" := GeneralLedgerSetup."LCY Code";
-        if (CurrencyCode = '') or (CurrencyCode = GeneralLedgerSetup."LCY Code") or (CurrencyFactor = 0) then begin
-            Header."Currency Code" := CopyStr(GeneralLedgerSetup."LCY Code", 1, MaxStrLen(Header."Currency Code"));
-            Header."AED Rate" := 1;
-        end else begin
-            Header."Currency Code" := CopyStr(CurrencyCode, 1, MaxStrLen(Header."Currency Code"));
-            // Currency Factor is document currency per LCY; PINT AE wants AED per document currency, at most 6 decimals.
-            Header."AED Rate" := Round(1 / CurrencyFactor, 0.000001);
-        end;
+        SetCurrency(Header, GeneralLedgerSetup."LCY Code", CurrencyCode, CurrencyFactor, IssueDate);
         Header."Payment Means Code" := Setup."Payment Means Code";
         Header."Payee IBAN" := CopyStr(DelChr(CompanyInformation.IBAN, '=', ' '), 1, MaxStrLen(Header."Payee IBAN"));
 
@@ -142,6 +140,82 @@ codeunit 70100200 "CIT UAE Mapping"
         Header."Seller City" := CompanyInformation.City;
         Header."Seller Subdivision" := Setup."Seller Emirate";
         Header."Seller Country" := IsoCountry(CompanyInformation."Country/Region Code");
+    end;
+
+    /// <summary>
+    /// Document currency (ISO code) and BTAE-04, the AED value of one unit of it. Currency Factor is
+    /// document currency per LCY. When the local currency is not AED, the AED rate comes from the
+    /// exchange rates of the currency whose code or ISO code is AED.
+    /// </summary>
+    local procedure SetCurrency(var Header: Record "CIT UAE Doc. Header"; LcyCode: Code[10]; CurrencyCode: Code[10]; CurrencyFactor: Decimal; RateDate: Date)
+    var
+        CurrencyExchangeRate: Record "Currency Exchange Rate";
+        LcyIsAed: Boolean;
+        DocIsLcy: Boolean;
+        AedCode: Code[10];
+        AedPerLcy: Decimal;
+    begin
+        LcyIsAed := IsoCurrency(LcyCode) = AedTxt;
+        DocIsLcy := (CurrencyCode = '') or (CurrencyCode = LcyCode) or (CurrencyFactor = 0);
+        if DocIsLcy then
+            Header."Currency Code" := IsoCurrency(LcyCode)
+        else
+            Header."Currency Code" := IsoCurrency(CurrencyCode);
+
+        if Header."Currency Code" = AedTxt then begin
+            Header."AED Rate" := 1;
+            exit;
+        end;
+        if LcyIsAed then begin
+            Header."AED Rate" := Round(1 / CurrencyFactor, 0.000001);
+            exit;
+        end;
+        // Local currency is not AED: AED per LCY from the AED exchange rates.
+        Header."AED Rate" := 0;
+        AedCode := FindAedCurrency();
+        if AedCode = '' then
+            exit;
+        if RateDate = 0D then
+            RateDate := WorkDate();
+        // ExchangeRate stops with an error when no rate exists; the validator reports a missing rate instead.
+        CurrencyExchangeRate.SetRange("Currency Code", AedCode);
+        CurrencyExchangeRate.SetRange("Starting Date", 0D, RateDate);
+        if CurrencyExchangeRate.IsEmpty() then
+            exit;
+        AedPerLcy := CurrencyExchangeRate.ExchangeRate(RateDate, AedCode);
+        if AedPerLcy = 0 then
+            exit;
+        if DocIsLcy then
+            Header."AED Rate" := Round(AedPerLcy, 0.000001)
+        else
+            Header."AED Rate" := Round(AedPerLcy / CurrencyFactor, 0.000001);
+    end;
+
+    local procedure FindAedCurrency(): Code[10]
+    var
+        Currency: Record Currency;
+        CurrencyExchangeRate: Record "Currency Exchange Rate";
+    begin
+        if Currency.Get(AedTxt) then
+            exit(Currency.Code);
+        Currency.SetRange("ISO Code", AedTxt);
+        if Currency.FindFirst() then
+            exit(Currency.Code);
+        CurrencyExchangeRate.SetRange("Currency Code", AedTxt);
+        if not CurrencyExchangeRate.IsEmpty() then
+            exit(AedTxt);
+        exit('');
+    end;
+
+    local procedure IsoCurrency(CurrencyCode: Code[10]): Code[3]
+    var
+        Currency: Record Currency;
+    begin
+        if CurrencyCode <> '' then
+            if Currency.Get(CurrencyCode) then
+                if Currency."ISO Code" <> '' then
+                    exit(CopyStr(Currency."ISO Code", 1, 3));
+        exit(CopyStr(CurrencyCode, 1, 3));
     end;
 
     local procedure SetBuyer(var Header: Record "CIT UAE Doc. Header"; CustomerNo: Code[20]; Name: Text[100]; Street: Text[100]; City: Text[30]; PostCode: Code[20]; County: Text[30]; CountryCode: Code[10]; VatRegistrationNo: Text[20])
@@ -197,6 +271,14 @@ codeunit 70100200 "CIT UAE Mapping"
         Header."Delivery Country" := IsoCountry(CountryCode);
     end;
 
+    local procedure SetSpecialSupply(var Header: Record "CIT UAE Doc. Header"; PeriodStart: Date; PeriodEnd: Date; PrincipalTrn: Text[20]; BeneficiaryId: Text[50])
+    begin
+        Header."Period Start" := PeriodStart;
+        Header."Period End" := PeriodEnd;
+        Header."Principal ID" := CopyStr(DelChr(PrincipalTrn, '=', ' '), 1, MaxStrLen(Header."Principal ID"));
+        Header."Beneficiary ID" := BeneficiaryId;
+    end;
+
     local procedure SetBillingReference(var Header: Record "CIT UAE Doc. Header"; AppliesToDocNo: Code[20]; OriginalInvoiceNo: Code[20])
     var
         SalesInvoiceHeader: Record "Sales Invoice Header";
@@ -213,6 +295,7 @@ codeunit 70100200 "CIT UAE Mapping"
     var
         VATPostingSetup: Record "VAT Posting Setup";
         Item: Record Item;
+        IsReverseCharge: Boolean;
     begin
         Lines.Init();
         Lines."Line No." := LineNo;
@@ -220,20 +303,29 @@ codeunit 70100200 "CIT UAE Mapping"
         Lines.Description := CopyStr(DelChr(Description + ' ' + Description2, '>', ' '), 1, MaxStrLen(Lines.Description));
         Lines.Quantity := Quantity;
         Lines."Unit Code" := UnitCode(UnitOfMeasureCode);
-        if PricesIncludingVat and (VATPercent <> 0) then
+        IsReverseCharge := false;
+        if VATPostingSetup.Get(VATBusPostingGroup, VATProdPostingGroup) then
+            IsReverseCharge := VATPostingSetup."VAT Calculation Type" = VATPostingSetup."VAT Calculation Type"::"Reverse Charge VAT";
+        // Reverse charge lines carry no VAT, so their price never includes any.
+        if PricesIncludingVat and (VATPercent <> 0) and not IsReverseCharge then
             Lines."Unit Price" := Round(UnitPrice / (1 + VATPercent / 100), 0.00001)
         else
             Lines."Unit Price" := UnitPrice;
         Lines."Line Amount" := Amount;
         Lines."VAT Amount" := AmountIncludingVat - Amount;
+        if IsReverseCharge then
+            Lines."VAT Amount" := 0;
         Lines."VAT %" := VATPercent;
         Lines."VAT Setup Key" := CopyStr(VATBusPostingGroup + ' / ' + VATProdPostingGroup, 1, MaxStrLen(Lines."VAT Setup Key"));
         if VATPostingSetup.Get(VATBusPostingGroup, VATProdPostingGroup) then begin
             Lines."Tax Category" := VATPostingSetup."CIT UAE Tax Category";
             Lines."Exemption Code" := VATPostingSetup."CIT UAE Exemption Code";
             Lines."Exemption Reason" := VATPostingSetup."CIT UAE Exemption Reason";
-            Lines."Unsupported VAT Type" := VATPostingSetup."VAT Calculation Type" in [VATPostingSetup."VAT Calculation Type"::"Reverse Charge VAT", VATPostingSetup."VAT Calculation Type"::"Sales Tax"];
+            Lines."RCM Goods Type" := VATPostingSetup."CIT UAE RCM Goods Type";
+            Lines."Unsupported VAT Type" := VATPostingSetup."VAT Calculation Type" = VATPostingSetup."VAT Calculation Type"::"Sales Tax";
         end;
+        if (Lines."Tax Category" = '') and IsReverseCharge then
+            Lines."Tax Category" := 'AE';
         if (Lines."Tax Category" = '') and (VATPercent > 0) then
             Lines."Tax Category" := 'S';
         if IsItem then
@@ -241,6 +333,7 @@ codeunit 70100200 "CIT UAE Mapping"
                 Lines."Item Type" := Item."CIT UAE Item Type";
                 Lines."HS Code" := Item."CIT UAE HS Code";
                 Lines."Service Accounting Code" := Item."CIT UAE Service Acc. Code";
+                Lines.GTIN := Item.GTIN;
             end;
         Lines.Insert();
     end;
