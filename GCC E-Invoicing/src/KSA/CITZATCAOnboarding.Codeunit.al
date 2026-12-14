@@ -33,7 +33,15 @@ codeunit 70100018 "CIT ZATCA Onboarding"
         KeyVault: Codeunit "CIT Key Vault Client";
         KeyId: Text;
         PublicKeyInfo: List of [Integer];
+        KeyInUseErr: Label 'EGS unit %1 already has status %2. A new signing key would no longer match its certificate, so it would have to be onboarded again with a new OTP. To onboard in another environment, create a new EGS unit instead.', Comment = '%1 = code, %2 = status';
+        ReplaceExpiredKeyQst: Label 'EGS unit %1 has expired. Create a new signing key? It must then be onboarded again with a new OTP.', Comment = '%1 = code';
     begin
+        // A new key makes the unit's certificate useless, so only allow it before onboarding or after expiry.
+        if EGSUnit.Status in [EGSUnit.Status::"Compliance CSID", EGSUnit.Status::"Compliance Checked", EGSUnit.Status::Active] then
+            Error(KeyInUseErr, EGSUnit.Code, EGSUnit.Status);
+        if EGSUnit.Status = EGSUnit.Status::Expired then
+            if not Confirm(ReplaceExpiredKeyQst, false, EGSUnit.Code) then
+                exit;
         Setup.GetRecordOnce();
         InitKeyVault(Setup, KeyVault);
         KeyVault.CreateSecp256k1Key(KeyName(EGSUnit), Setup."HSM Protected Keys", KeyId, PublicKeyInfo);
