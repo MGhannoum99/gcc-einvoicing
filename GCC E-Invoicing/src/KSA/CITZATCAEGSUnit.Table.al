@@ -6,7 +6,7 @@ using CloudIT.EInvoicing.Core;
 /// One e-invoice generation solution (EGS) unit registered with ZATCA. Holds the key
 /// reference, the CSIDs and the hash chain state (invoice counter and previous invoice hash).
 /// </summary>
-table 70100001 "CIT ZATCA EGS Unit"
+table 70827576 "CIT ZATCA EGS Unit"
 {
     Caption = 'ZATCA EGS Unit';
     DataClassification = CustomerContent;

@@ -2,7 +2,7 @@ namespace CloudIT.EInvoicing.KSA;
 
 using Microsoft.Sales.Document;
 
-pageextension 70100002 "CIT ZATCA Sales Credit Memo" extends "Sales Credit Memo"
+pageextension 70827577 "CIT ZATCA Sales Credit Memo" extends "Sales Credit Memo"
 {
     layout
     {

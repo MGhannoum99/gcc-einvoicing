@@ -2,7 +2,7 @@ namespace CloudIT.EInvoicing.KSA;
 
 using Microsoft.Foundation.Company;
 
-pageextension 70100000 "CIT ZATCA Company Information" extends "Company Information"
+pageextension 70827575 "CIT ZATCA Company Information" extends "Company Information"
 {
     layout
     {

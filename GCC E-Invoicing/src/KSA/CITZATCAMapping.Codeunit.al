@@ -8,7 +8,7 @@ using Microsoft.Sales.Customer;
 using Microsoft.Sales.History;
 
 /// <summary>Maps posted Business Central sales documents to the ZATCA document buffer.</summary>
-codeunit 70100015 "CIT ZATCA Mapping"
+codeunit 70827590 "CIT ZATCA Mapping"
 {
     Access = Public;
 

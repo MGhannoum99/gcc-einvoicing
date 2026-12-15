@@ -4,7 +4,7 @@ using CloudIT.EInvoicing.KSA;
 using CloudIT.EInvoicing.Core;
 using CloudIT.EInvoicing.UAE;
 
-permissionset 70100001 "CIT E-INV USER"
+permissionset 70827576 "CIT E-INV USER"
 {
     Caption = 'GCC E-Invoicing posting user';
     Assignable = true;

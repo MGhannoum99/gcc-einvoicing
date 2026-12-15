@@ -1,6 +1,6 @@
 namespace CloudIT.EInvoicing.KSA;
 
-enum 70100000 "CIT ZATCA Environment"
+enum 70827575 "CIT ZATCA Environment"
 {
     Extensible = false;
 

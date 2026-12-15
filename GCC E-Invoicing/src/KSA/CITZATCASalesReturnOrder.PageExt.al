@@ -2,7 +2,7 @@ namespace CloudIT.EInvoicing.KSA;
 
 using Microsoft.Sales.Document;
 
-pageextension 70100003 "CIT ZATCA Sales Return Order" extends "Sales Return Order"
+pageextension 70827578 "CIT ZATCA Sales Return Order" extends "Sales Return Order"
 {
     layout
     {

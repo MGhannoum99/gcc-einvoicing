@@ -7,7 +7,7 @@ using CloudIT.EInvoicing.Core;
 /// XAdES signed properties, UBL signature extension and QR code
 /// (technical guideline section 5, steps 1 to 6).
 /// </summary>
-codeunit 70100014 "CIT ZATCA Signer"
+codeunit 70827589 "CIT ZATCA Signer"
 {
     Access = Public;
 

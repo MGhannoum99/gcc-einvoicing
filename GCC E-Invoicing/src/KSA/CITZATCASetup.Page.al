@@ -1,6 +1,6 @@
 namespace CloudIT.EInvoicing.KSA;
 
-page 70100000 "CIT ZATCA Setup"
+page 70827575 "CIT ZATCA Setup"
 {
     Caption = 'ZATCA Setup';
     PageType = Card;

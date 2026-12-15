@@ -3,7 +3,7 @@ namespace CloudIT.EInvoicing.KSA;
 using Microsoft.Sales.History;
 
 /// <summary>Bilingual (Arabic/English) printout with the ZATCA QR code. Choose it in Report Selection - Sales.</summary>
-report 70100000 "CIT ZATCA Sales Invoice"
+report 70827575 "CIT ZATCA Sales Invoice"
 {
     Caption = 'ZATCA Sales Invoice';
     DefaultRenderingLayout = ZATCABilingual;

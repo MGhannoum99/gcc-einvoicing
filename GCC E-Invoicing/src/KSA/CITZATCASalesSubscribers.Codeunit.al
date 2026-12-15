@@ -4,7 +4,7 @@ using Microsoft.Foundation.AuditCodes;
 using Microsoft.Sales.Document;
 
 /// <summary>Defaults on sales documents for ZATCA.</summary>
-codeunit 70100021 "CIT ZATCA Sales Subscribers"
+codeunit 70827596 "CIT ZATCA Sales Subscribers"
 {
     Access = Internal;
 

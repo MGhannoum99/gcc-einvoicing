@@ -3,7 +3,7 @@ namespace CloudIT.EInvoicing.KSA;
 using System.Utilities;
 
 /// <summary>What was sent to ZATCA for each e-document and what ZATCA answered.</summary>
-page 70100003 "CIT ZATCA Submissions"
+page 70827578 "CIT ZATCA Submissions"
 {
     Caption = 'ZATCA Submissions';
     PageType = List;
