@@ -7,7 +7,7 @@ using CloudIT.EInvoicing.Core;
 /// signed by the EGS key in Azure Key Vault. Key Vault's own CSR feature cannot add ZATCA's
 /// template-name extension or the directory-name SAN, so we encode the request ourselves.
 /// </summary>
-codeunit 70100011 "CIT ZATCA CSR"
+codeunit 70827586 "CIT ZATCA CSR"
 {
     Access = Public;
 

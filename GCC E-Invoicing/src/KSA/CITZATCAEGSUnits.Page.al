@@ -1,6 +1,6 @@
 namespace CloudIT.EInvoicing.KSA;
 
-page 70100001 "CIT ZATCA EGS Units"
+page 70827576 "CIT ZATCA EGS Units"
 {
     Caption = 'ZATCA EGS Units';
     PageType = List;

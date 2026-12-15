@@ -4,7 +4,7 @@ namespace CloudIT.EInvoicing.Core;
 /// Reads the fields ZATCA needs from a DER X.509 certificate:
 /// serial number (decimal), issuer name, public key info and the CA's signature.
 /// </summary>
-codeunit 70100002 "CIT X509 Reader"
+codeunit 70827577 "CIT X509 Reader"
 {
     Access = Public;
 

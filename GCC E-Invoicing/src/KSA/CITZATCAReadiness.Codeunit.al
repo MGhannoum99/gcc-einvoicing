@@ -6,7 +6,7 @@ using Microsoft.Foundation.Company;
 /// Master-data readiness check for the seller. ZATCA accepts invoices with these gaps but returns
 /// warnings (BR-KSA-08 seller ID, BR-KSA-37 building number, BR-KSA-09 seller address).
 /// </summary>
-codeunit 70100019 "CIT ZATCA Readiness"
+codeunit 70827594 "CIT ZATCA Readiness"
 {
     Access = Public;
 

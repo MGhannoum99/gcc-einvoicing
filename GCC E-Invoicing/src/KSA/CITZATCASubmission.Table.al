@@ -3,7 +3,7 @@ namespace CloudIT.EInvoicing.KSA;
 using System.Utilities;
 
 /// <summary>ZATCA data per E-Document: chain position, hash, UUID, ZATCA's answer and the cleared XML.</summary>
-table 70100004 "CIT ZATCA Submission"
+table 70827579 "CIT ZATCA Submission"
 {
     Caption = 'ZATCA Submission';
     DataClassification = CustomerContent;

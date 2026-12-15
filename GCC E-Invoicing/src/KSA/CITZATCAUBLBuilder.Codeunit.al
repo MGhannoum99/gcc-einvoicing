@@ -8,7 +8,7 @@ using CloudIT.EInvoicing.Core;
 /// the text ZATCA hashes (UBLExtensions, cac:Signature and the QR reference removed, then C14N),
 /// and once with them, which gives the document we send.
 /// </summary>
-codeunit 70100013 "CIT ZATCA UBL Builder"
+codeunit 70827588 "CIT ZATCA UBL Builder"
 {
     Access = Public;
 

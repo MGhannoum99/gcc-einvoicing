@@ -15,6 +15,6 @@ Spike done 7 December 2026: compliance CSID, the six compliance documents, produ
 
 ## Placeholders to replace before the first deployment
 
-- Object ID range 70100000..70100599: replace with the AppSource range from Partner Center.
+- Object ID range: Cloud IT's PSBC range 70827575..70828574 (account 6667888). Main app 70827575..70828074 (KSA and core from 70827575, UAE from 70827775), test app 70828075..70828174, the rest reserved.
 - Affix `CIT`: confirm it is registered in Partner Center.
 - `privacyStatement`, `EULA`, `help` URLs in app.json.

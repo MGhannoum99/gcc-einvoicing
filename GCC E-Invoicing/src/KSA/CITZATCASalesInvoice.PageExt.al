@@ -2,7 +2,7 @@ namespace CloudIT.EInvoicing.KSA;
 
 using Microsoft.Sales.Document;
 
-pageextension 70100005 "CIT ZATCA Sales Invoice" extends "Sales Invoice"
+pageextension 70827580 "CIT ZATCA Sales Invoice" extends "Sales Invoice"
 {
     layout
     {

@@ -14,7 +14,7 @@ using System.Utilities;
 /// signed invoice XML. The hash chain advances here, inside the transaction that creates
 /// the E-Document, so ICV and PIH follow creation order.
 /// </summary>
-codeunit 70100016 "CIT ZATCA Format" implements "E-Document"
+codeunit 70827591 "CIT ZATCA Format" implements "E-Document"
 {
     Access = Internal;
 

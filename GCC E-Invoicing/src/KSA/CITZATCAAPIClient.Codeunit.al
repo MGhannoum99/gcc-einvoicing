@@ -7,7 +7,7 @@ using System.Text;
 /// check, production CSID, renewal, clearance and reporting. Basic authentication uses
 /// binarySecurityToken:secret; the secret stays SecretText end to end.
 /// </summary>
-codeunit 70100012 "CIT ZATCA API Client"
+codeunit 70827587 "CIT ZATCA API Client"
 {
     Access = Public;
 

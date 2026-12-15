@@ -8,7 +8,7 @@ namespace CloudIT.EInvoicing.Core;
 /// sorted by name, and C14N escaping. Business Central has no canonicalizer, so we never
 /// parse and re-serialize: the text we write is the text we hash.
 /// </summary>
-codeunit 70100003 "CIT Canonical Xml Writer"
+codeunit 70827578 "CIT Canonical Xml Writer"
 {
     Access = Public;
 

@@ -1,7 +1,7 @@
 namespace CloudIT.EInvoicing.KSA;
 
 /// <summary>Asks for the one-time password from the Fatoora portal (123345 in the developer-portal sandbox).</summary>
-page 70100002 "CIT ZATCA OTP Dialog"
+page 70827577 "CIT ZATCA OTP Dialog"
 {
     Caption = 'ZATCA one-time password';
     PageType = StandardDialog;

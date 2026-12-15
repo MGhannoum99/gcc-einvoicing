@@ -1,6 +1,6 @@
 namespace CloudIT.EInvoicing.KSA;
 
-enum 70100001 "CIT ZATCA EGS Status"
+enum 70827576 "CIT ZATCA EGS Status"
 {
     Extensible = false;
 

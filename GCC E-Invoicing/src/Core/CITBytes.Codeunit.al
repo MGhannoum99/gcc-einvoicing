@@ -8,7 +8,7 @@ using System.Security.Encryption;
 /// Byte helpers. A byte sequence is a List of [Integer] with values 0..255,
 /// because AL has no byte array type that works in cloud extensions.
 /// </summary>
-codeunit 70100000 "CIT Bytes"
+codeunit 70827575 "CIT Bytes"
 {
     Access = Public;
 
