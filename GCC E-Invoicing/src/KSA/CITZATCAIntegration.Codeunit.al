@@ -11,7 +11,7 @@ using System.Utilities;
 /// E-Document service integration "ZATCA Fatoora": clears standard invoices and reports
 /// simplified invoices. Both APIs answer synchronously, so no response handler is needed.
 /// </summary>
-codeunit 70100017 "CIT ZATCA Integration" implements IDocumentSender, IDocumentReceiver
+codeunit 70827592 "CIT ZATCA Integration" implements IDocumentSender, IDocumentReceiver
 {
     Access = Internal;
 

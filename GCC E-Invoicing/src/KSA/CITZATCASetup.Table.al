@@ -1,6 +1,6 @@
 namespace CloudIT.EInvoicing.KSA;
 
-table 70100000 "CIT ZATCA Setup"
+table 70827575 "CIT ZATCA Setup"
 {
     Caption = 'ZATCA Setup';
     DataClassification = CustomerContent;

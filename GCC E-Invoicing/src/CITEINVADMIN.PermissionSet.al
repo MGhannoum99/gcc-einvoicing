@@ -3,7 +3,7 @@ namespace CloudIT.EInvoicing;
 using CloudIT.EInvoicing.KSA;
 using CloudIT.EInvoicing.Core;
 
-permissionset 70100000 "CIT E-INV ADMIN"
+permissionset 70827575 "CIT E-INV ADMIN"
 {
     Caption = 'GCC E-Invoicing administration';
     Assignable = true;

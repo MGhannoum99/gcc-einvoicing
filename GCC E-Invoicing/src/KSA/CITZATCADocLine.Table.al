@@ -1,6 +1,6 @@
 namespace CloudIT.EInvoicing.KSA;
 
-table 70100003 "CIT ZATCA Doc. Line"
+table 70827578 "CIT ZATCA Doc. Line"
 {
     Caption = 'ZATCA Document Line Buffer';
     TableType = Temporary;

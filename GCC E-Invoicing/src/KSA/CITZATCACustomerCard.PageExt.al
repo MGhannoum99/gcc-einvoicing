@@ -2,7 +2,7 @@ namespace CloudIT.EInvoicing.KSA;
 
 using Microsoft.Sales.Customer;
 
-pageextension 70100001 "CIT ZATCA Customer Card" extends "Customer Card"
+pageextension 70827576 "CIT ZATCA Customer Card" extends "Customer Card"
 {
     layout
     {

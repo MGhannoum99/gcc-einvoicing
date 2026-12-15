@@ -10,7 +10,7 @@ using System.Utilities;
 /// the taxpayer's OTP for a compliance CSID, pass the compliance checks, then get the
 /// production CSID. Renewal repeats the CSR step against the production endpoint.
 /// </summary>
-codeunit 70100018 "CIT ZATCA Onboarding"
+codeunit 70827593 "CIT ZATCA Onboarding"
 {
     Access = Public;
 

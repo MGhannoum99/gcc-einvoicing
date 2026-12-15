@@ -7,7 +7,7 @@ using CloudIT.EInvoicing.Core;
 /// Tags 1-7 are text; tag 8 (public key) and tag 9 (CA signature, simplified invoices only)
 /// are raw DER bytes. Technical guideline section 6.
 /// </summary>
-codeunit 70100010 "CIT ZATCA QR"
+codeunit 70827585 "CIT ZATCA QR"
 {
     Access = Public;
 

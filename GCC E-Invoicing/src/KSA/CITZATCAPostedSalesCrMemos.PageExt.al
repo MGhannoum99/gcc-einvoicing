@@ -2,7 +2,7 @@ namespace CloudIT.EInvoicing.KSA;
 
 using Microsoft.Sales.History;
 
-pageextension 70100008 "CIT ZATCA Posted Sales CMs" extends "Posted Sales Credit Memos"
+pageextension 70827583 "CIT ZATCA Posted Sales CMs" extends "Posted Sales Credit Memos"
 {
     layout
     {

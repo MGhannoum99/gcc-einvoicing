@@ -1,7 +1,7 @@
 namespace CloudIT.EInvoicing.KSA;
 
 /// <summary>Fills data that earlier versions left empty.</summary>
-codeunit 70100020 "CIT ZATCA Upgrade"
+codeunit 70827595 "CIT ZATCA Upgrade"
 {
     Subtype = Upgrade;
     Access = Internal;

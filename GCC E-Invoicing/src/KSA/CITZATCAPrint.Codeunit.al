@@ -8,7 +8,7 @@ using System.Text;
 /// Data for the printed ZATCA invoice: the QR code (ZATCA's cleared QR for standard invoices,
 /// our own for simplified ones), the bilingual document title and the seller block.
 /// </summary>
-codeunit 70100022 "CIT ZATCA Print"
+codeunit 70827597 "CIT ZATCA Print"
 {
     Access = Public;
 

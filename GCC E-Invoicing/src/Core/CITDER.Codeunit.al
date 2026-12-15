@@ -4,7 +4,7 @@ namespace CloudIT.EInvoicing.Core;
 /// Minimal ASN.1 DER encoder and reader: enough for a PKCS#10 certificate request,
 /// an EC public key, an ECDSA signature and reading fields from an X.509 certificate.
 /// </summary>
-codeunit 70100001 "CIT DER"
+codeunit 70827576 "CIT DER"
 {
     Access = Public;
 

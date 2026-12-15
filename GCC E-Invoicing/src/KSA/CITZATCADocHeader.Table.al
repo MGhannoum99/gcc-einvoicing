@@ -5,7 +5,7 @@ namespace CloudIT.EInvoicing.KSA;
 /// Central documents fills this buffer; the builder never reads base-app tables, which keeps
 /// the XML logic testable with plain test data.
 /// </summary>
-table 70100002 "CIT ZATCA Doc. Header"
+table 70827577 "CIT ZATCA Doc. Header"
 {
     Caption = 'ZATCA Document Header Buffer';
     TableType = Temporary;

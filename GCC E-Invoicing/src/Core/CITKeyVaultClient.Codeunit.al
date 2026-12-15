@@ -7,7 +7,7 @@ namespace CloudIT.EInvoicing.Core;
 /// Authentication: Microsoft Entra client credentials; the client secret is kept in
 /// Isolated Storage and handled as SecretText.
 /// </summary>
-codeunit 70100004 "CIT Key Vault Client"
+codeunit 70827579 "CIT Key Vault Client"
 {
     Access = Public;
 
