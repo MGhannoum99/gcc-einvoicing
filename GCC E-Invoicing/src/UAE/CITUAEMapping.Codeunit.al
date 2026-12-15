@@ -15,7 +15,7 @@ using Microsoft.Sales.History;
 /// Maps Business Central sales documents to the PINT AE buffer. Posted invoices and credit
 /// memos are what gets sent; unposted documents are mapped the same way for the readiness check.
 /// </summary>
-codeunit 70100200 "CIT UAE Mapping"
+codeunit 70827775 "CIT UAE Mapping"
 {
     Access = Public;
 

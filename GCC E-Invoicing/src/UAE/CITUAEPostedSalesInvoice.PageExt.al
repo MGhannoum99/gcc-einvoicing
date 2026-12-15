@@ -2,7 +2,7 @@ namespace CloudIT.EInvoicing.UAE;
 
 using Microsoft.Sales.History;
 
-pageextension 70100206 "CIT UAE Posted Sales Invoice" extends "Posted Sales Invoice"
+pageextension 70827781 "CIT UAE Posted Sales Invoice" extends "Posted Sales Invoice"
 {
     actions
     {

@@ -1,6 +1,6 @@
 namespace CloudIT.EInvoicing.UAE;
 
-enum 70100204 "CIT UAE ASP Environment"
+enum 70827779 "CIT UAE ASP Environment"
 {
     Extensible = false;
 

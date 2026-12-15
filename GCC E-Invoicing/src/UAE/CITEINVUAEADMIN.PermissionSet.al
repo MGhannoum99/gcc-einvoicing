@@ -1,6 +1,6 @@
 namespace CloudIT.EInvoicing.UAE;
 
-permissionset 70100200 "CIT E-INV UAE ADMIN"
+permissionset 70827775 "CIT E-INV UAE ADMIN"
 {
     Caption = 'GCC E-Invoicing UAE administration';
     Assignable = false;

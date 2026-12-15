@@ -1,7 +1,7 @@
 namespace CloudIT.EInvoicing.UAE;
 
 /// <summary>One finding of the pre-send validation, with the PINT AE field or rule it comes from.</summary>
-table 70100204 "CIT UAE Validation Issue"
+table 70827779 "CIT UAE Validation Issue"
 {
     Caption = 'UAE E-Invoice Validation Issue';
     TableType = Temporary;

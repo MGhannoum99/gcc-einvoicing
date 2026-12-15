@@ -2,7 +2,7 @@ namespace CloudIT.EInvoicing.UAE;
 
 using Microsoft.Sales.History;
 
-pageextension 70100207 "CIT UAE Posted Sales Cr. Memo" extends "Posted Sales Credit Memo"
+pageextension 70827782 "CIT UAE Posted Sales Cr. Memo" extends "Posted Sales Credit Memo"
 {
     actions
     {

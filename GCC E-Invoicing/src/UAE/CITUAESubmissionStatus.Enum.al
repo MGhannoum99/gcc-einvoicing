@@ -1,6 +1,6 @@
 namespace CloudIT.EInvoicing.UAE;
 
-enum 70100203 "CIT UAE Submission Status"
+enum 70827778 "CIT UAE Submission Status"
 {
     Extensible = false;
 

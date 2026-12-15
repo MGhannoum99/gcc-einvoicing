@@ -1,6 +1,6 @@
 namespace CloudIT.EInvoicing.UAE;
 
-page 70100201 "CIT UAE Submissions"
+page 70827776 "CIT UAE Submissions"
 {
     Caption = 'UAE E-Invoice Submissions';
     PageType = List;

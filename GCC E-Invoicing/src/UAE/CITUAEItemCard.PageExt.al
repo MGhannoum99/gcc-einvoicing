@@ -2,7 +2,7 @@ namespace CloudIT.EInvoicing.UAE;
 
 using Microsoft.Inventory.Item;
 
-pageextension 70100202 "CIT UAE Item Card" extends "Item Card"
+pageextension 70827777 "CIT UAE Item Card" extends "Item Card"
 {
     layout
     {

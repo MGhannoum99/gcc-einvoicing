@@ -7,7 +7,7 @@ using CloudIT.EInvoicing.Core;
 /// buffer. Element order follows the UBL 2.1 schema. tools/reference/pint_ae_reference.py mirrors
 /// this codeunit and its output passes the official PINT AE schematron; change both together.
 /// </summary>
-codeunit 70100201 "CIT UAE PINT Builder"
+codeunit 70827776 "CIT UAE PINT Builder"
 {
     Access = Public;
 

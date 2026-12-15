@@ -1,7 +1,7 @@
 namespace CloudIT.EInvoicing.UAE;
 
 /// <summary>One row per E-Document sent through or received from the ASP: ASP document ID, status and the last response.</summary>
-table 70100203 "CIT UAE Submission"
+table 70827778 "CIT UAE Submission"
 {
     Caption = 'UAE E-Invoice Submission';
     DataClassification = CustomerContent;

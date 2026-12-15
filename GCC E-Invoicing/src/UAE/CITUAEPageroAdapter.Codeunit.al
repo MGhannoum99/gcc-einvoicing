@@ -10,7 +10,7 @@ using System.Utilities;
 /// rolling refresh token. Receiving supplier documents goes through Pagero's Document API, which is
 /// not wired yet: ListIncomingDocuments returns nothing until it is tested in a Pagero test account.
 /// </summary>
-codeunit 70100207 "CIT UAE Pagero Adapter" implements "CIT UAE ASP Adapter"
+codeunit 70827782 "CIT UAE Pagero Adapter" implements "CIT UAE ASP Adapter"
 {
     Access = Internal;
 

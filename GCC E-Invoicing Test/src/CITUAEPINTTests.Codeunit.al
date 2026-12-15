@@ -7,7 +7,7 @@ using System.TestLibraries.Utilities;
 /// PINT AE builder and pre-send validation, on buffer data only. The same documents, built by
 /// tools/reference/pint_ae_reference.py, pass the official PINT AE schematron.
 /// </summary>
-codeunit 70100500 "CIT UAE PINT Tests"
+codeunit 70828075 "CIT UAE PINT Tests"
 {
     Subtype = Test;
     TestPermissions = Disabled;

@@ -2,7 +2,7 @@ namespace CloudIT.EInvoicing.UAE;
 
 using Microsoft.Sales.Customer;
 
-pageextension 70100200 "CIT UAE Customer Card" extends "Customer Card"
+pageextension 70827775 "CIT UAE Customer Card" extends "Customer Card"
 {
     layout
     {

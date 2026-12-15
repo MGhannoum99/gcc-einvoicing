@@ -1,7 +1,7 @@
 namespace CloudIT.EInvoicing.UAE;
 
 /// <summary>Legal registration identifier type (BTAE-15, BTAE-16). The XML value is the schemeAgencyID.</summary>
-enum 70100201 "CIT UAE Legal Reg. Type"
+enum 70827776 "CIT UAE Legal Reg. Type"
 {
     Extensible = false;
 

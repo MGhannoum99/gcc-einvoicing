@@ -1,7 +1,7 @@
 namespace CloudIT.EInvoicing.UAE;
 
 /// <summary>Item type (BTAE-13). G needs an HS code, S a service accounting code, B both.</summary>
-enum 70100205 "CIT UAE Item Type"
+enum 70827780 "CIT UAE Item Type"
 {
     Extensible = false;
 

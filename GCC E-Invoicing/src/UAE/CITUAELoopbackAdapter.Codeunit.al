@@ -7,7 +7,7 @@ using System.Utilities;
 /// marks it accepted, then delivered and reported, so the whole E-Document flow can be tried
 /// in a sandbox before an ASP contract exists. Never use it in production.
 /// </summary>
-codeunit 70100205 "CIT UAE Loopback Adapter" implements "CIT UAE ASP Adapter"
+codeunit 70827780 "CIT UAE Loopback Adapter" implements "CIT UAE ASP Adapter"
 {
     Access = Internal;
 

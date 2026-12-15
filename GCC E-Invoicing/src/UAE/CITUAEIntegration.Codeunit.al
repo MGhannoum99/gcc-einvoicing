@@ -11,7 +11,7 @@ using System.Utilities;
 /// UAE E-Invoicing Setup, polls their status, and receives supplier e-invoices. All ASP-specific
 /// work is in the adapter behind "CIT UAE ASP Adapter".
 /// </summary>
-codeunit 70100204 "CIT UAE Integration" implements IDocumentSender, IDocumentResponseHandler, IDocumentReceiver
+codeunit 70827779 "CIT UAE Integration" implements IDocumentSender, IDocumentResponseHandler, IDocumentReceiver
 {
     Access = Internal;
 

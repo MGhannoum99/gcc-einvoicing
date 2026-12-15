@@ -1,6 +1,6 @@
 namespace CloudIT.EInvoicing.UAE;
 
-table 70100202 "CIT UAE Doc. Line"
+table 70827777 "CIT UAE Doc. Line"
 {
     Caption = 'UAE Document Line Buffer';
     TableType = Temporary;

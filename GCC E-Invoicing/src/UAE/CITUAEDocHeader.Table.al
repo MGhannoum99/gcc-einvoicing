@@ -5,7 +5,7 @@ namespace CloudIT.EInvoicing.UAE;
 /// Business Central documents fills this buffer; neither the builder nor the validator reads
 /// base-app tables.
 /// </summary>
-table 70100201 "CIT UAE Doc. Header"
+table 70827776 "CIT UAE Doc. Header"
 {
     Caption = 'UAE Document Header Buffer';
     TableType = Temporary;

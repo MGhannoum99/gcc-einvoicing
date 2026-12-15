@@ -13,7 +13,7 @@ using System.Utilities;
 /// UBL 2.1, so incoming documents go through Microsoft's UBL reader ("EDoc Import PEPPOL BIS 3.0"),
 /// which finds the vendor by TRN or by its 0235 participant ID and drafts a purchase invoice.
 /// </summary>
-codeunit 70100203 "CIT UAE Format" implements "E-Document"
+codeunit 70827778 "CIT UAE Format" implements "E-Document"
 {
     Access = Internal;
 

@@ -1,7 +1,7 @@
 namespace CloudIT.EInvoicing.UAE;
 
 /// <summary>Asks for the authorization code that the ASP adds to the redirect URL after sign-in.</summary>
-page 70100203 "CIT UAE ASP Auth Code"
+page 70827778 "CIT UAE ASP Auth Code"
 {
     Caption = 'Connect to ASP';
     PageType = StandardDialog;

@@ -1,7 +1,7 @@
 namespace CloudIT.EInvoicing.UAE;
 
 /// <summary>How a customer takes part in UAE e-invoicing. It decides the buyer electronic address (IBT-049).</summary>
-enum 70100202 "CIT UAE Buyer Status"
+enum 70827777 "CIT UAE Buyer Status"
 {
     Extensible = false;
 

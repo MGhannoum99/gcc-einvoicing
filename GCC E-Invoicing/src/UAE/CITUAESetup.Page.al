@@ -1,6 +1,6 @@
 namespace CloudIT.EInvoicing.UAE;
 
-page 70100200 "CIT UAE Setup"
+page 70827775 "CIT UAE Setup"
 {
     Caption = 'UAE E-Invoicing Setup';
     PageType = Card;

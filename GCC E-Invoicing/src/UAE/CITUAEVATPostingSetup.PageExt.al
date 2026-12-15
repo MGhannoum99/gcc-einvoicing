@@ -2,7 +2,7 @@ namespace CloudIT.EInvoicing.UAE;
 
 using Microsoft.Finance.VAT.Setup;
 
-pageextension 70100201 "CIT UAE VAT Posting Setup" extends "VAT Posting Setup"
+pageextension 70827776 "CIT UAE VAT Posting Setup" extends "VAT Posting Setup"
 {
     layout
     {

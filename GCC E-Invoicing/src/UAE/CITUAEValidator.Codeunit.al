@@ -6,7 +6,7 @@ namespace CloudIT.EInvoicing.UAE;
 /// at the first, so the user can fix a document in one pass. References are PINT AE field
 /// IDs (IBT, BTAE) or rule IDs (ibr-...-ae) from the official schematron.
 /// </summary>
-codeunit 70100202 "CIT UAE Validator"
+codeunit 70827777 "CIT UAE Validator"
 {
     Access = Public;
 

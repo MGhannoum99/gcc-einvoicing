@@ -2,7 +2,7 @@ namespace CloudIT.EInvoicing.UAE;
 
 using Microsoft.Sales.Document;
 
-pageextension 70100203 "CIT UAE Sales Invoice" extends "Sales Invoice"
+pageextension 70827778 "CIT UAE Sales Invoice" extends "Sales Invoice"
 {
     layout
     {

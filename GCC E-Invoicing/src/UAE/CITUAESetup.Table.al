@@ -1,7 +1,7 @@
 namespace CloudIT.EInvoicing.UAE;
 
 /// <summary>Per-company UAE e-invoicing setup: seller identity and the ASP connection.</summary>
-table 70100200 "CIT UAE Setup"
+table 70827775 "CIT UAE Setup"
 {
     Caption = 'UAE E-Invoicing Setup';
     DataClassification = CustomerContent;

@@ -1,6 +1,6 @@
 namespace CloudIT.EInvoicing.UAE;
 
-page 70100202 "CIT UAE Validation Issues"
+page 70827777 "CIT UAE Validation Issues"
 {
     Caption = 'UAE E-Invoice Check';
     PageType = List;

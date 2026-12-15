@@ -5,7 +5,7 @@ using Microsoft.Sales.Document;
 using Microsoft.Sales.History;
 
 /// <summary>"Check UAE e-invoice" on sales documents, and the defaults copied from the customer.</summary>
-codeunit 70100206 "CIT UAE Readiness Check"
+codeunit 70827781 "CIT UAE Readiness Check"
 {
     Access = Internal;
 
