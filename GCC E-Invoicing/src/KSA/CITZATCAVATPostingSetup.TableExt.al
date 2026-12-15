@@ -11,6 +11,14 @@ tableextension 70827577 "CIT ZATCA VAT Posting Setup" extends "VAT Posting Setup
             Caption = 'ZATCA VAT category';
             ToolTip = 'S = standard rate, Z = zero rated, E = exempt, O = out of scope.';
             DataClassification = CustomerContent;
+
+            trigger OnValidate()
+            var
+                InvalidCategoryErr: Label 'The ZATCA VAT category must be S, Z, E or O.';
+            begin
+                if not ("CIT ZATCA VAT Category" in ['', 'S', 'Z', 'E', 'O']) then
+                    Error(InvalidCategoryErr);
+            end;
         }
         field(70827576; "CIT ZATCA Exemption Code"; Code[20])
         {
