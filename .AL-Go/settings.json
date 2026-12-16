@@ -17,12 +17,18 @@
   ],
   "bcptTestFolders": [],
   "environments": [
-    "CloudIT-Dev"
+    "CloudIT-Dev",
+    "CloudIT-UAE"
   ],
   "DeployToCloudIT-Dev": {
     "EnvironmentType": "SaaS",
     "EnvironmentName": "CloudIT-Dev",
     "Branches": [ "main" ],
     "continuousDeployment": true
+  },
+  "DeployToCloudIT-UAE": {
+    "EnvironmentType": "SaaS",
+    "EnvironmentName": "CloudIT-UAE",
+    "continuousDeployment": false
   }
 }
