@@ -1,8 +1,8 @@
 """
 ZATCA developer-portal sandbox spike.
 
-Builds and signs documents exactly as the AL design does ("CIT ZATCA UBL Builder",
-"CIT ZATCA Signer", "CIT ZATCA QR", "CIT X509 Reader") and submits them to
+Builds and signs documents exactly as the AL design does ("CIS ZATCA UBL Builder",
+"CIS ZATCA Signer", "CIS ZATCA QR", "CIS X509 Reader") and submits them to
 /compliance/invoices with a compliance CSID.
 
 Usage:
@@ -37,7 +37,7 @@ XPATH_ALG = "http://www.w3.org/TR/1999/REC-xpath-19991116"
 INITIAL_PIH = "NWZlY2ViNjZmZmM4NmYzOGQ5NTI3ODZjNmQ2OTZjNzljMmRiYzIzOWRkNGU5MWI0NjcyOWQ3M2EyN2ZiNTdlOQ=="
 
 
-# ---------- "CIT Canonical Xml Writer" ----------
+# ---------- "CIS Canonical Xml Writer" ----------
 
 def esc_text(v):
     return v.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\r", "&#xD;")
@@ -92,7 +92,7 @@ class W:
         return "".join(self.out)
 
 
-# ---------- "CIT ZATCA UBL Builder" ----------
+# ---------- "CIS ZATCA UBL Builder" ----------
 
 def amt(v):
     return "%.2f" % round(v + 0.0, 2)
@@ -214,7 +214,7 @@ def tax_category(w, cat, pct):
     w.end()
 
 
-# ---------- "CIT X509 Reader" ----------
+# ---------- "CIS X509 Reader" ----------
 
 NAMES = {"2.5.4.3": "CN", "2.5.4.10": "O", "2.5.4.11": "OU", "2.5.4.6": "C", "0.9.2342.19200300.100.1.25": "DC"}
 
@@ -227,7 +227,7 @@ def issuer_name(cert):
     return ", ".join(reversed(parts))
 
 
-# ---------- "CIT ZATCA Signer" ----------
+# ---------- "CIS ZATCA Signer" ----------
 
 def hex_b64_sha256(text):
     return base64.b64encode(hashlib.sha256(text.encode()).hexdigest().encode()).decode()
