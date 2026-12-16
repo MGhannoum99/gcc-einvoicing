@@ -23,7 +23,7 @@ def check(name, ok, detail=""):
         FAILURES.append(name)
 
 
-# ---------- DER helpers: a line-by-line port of "CIT DER" ----------
+# ---------- DER helpers: a line-by-line port of "CIS DER" ----------
 
 def tlv(tag, content):
     n = len(content)
@@ -96,7 +96,7 @@ def check_signature():
     return key
 
 
-# ---------- 2. ZATCA CSR built like "CIT ZATCA CSR" ----------
+# ---------- 2. ZATCA CSR built like "CIS ZATCA CSR" ----------
 
 def check_csr(key):
     nums = key.public_key().public_numbers()

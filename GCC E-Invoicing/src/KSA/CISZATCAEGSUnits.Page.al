@@ -1,0 +1,105 @@
+namespace CloudIT.EInvoicing.KSA;
+
+page 70827576 "CIS ZATCA EGS Units"
+{
+    Caption = 'ZATCA EGS Units';
+    PageType = List;
+    SourceTable = "CIS ZATCA EGS Unit";
+    ApplicationArea = All;
+    UsageCategory = Lists;
+
+    layout
+    {
+        area(Content)
+        {
+            repeater(Units)
+            {
+                field("Code"; Rec."Code") { ToolTip = 'Specifies the EGS unit code.'; }
+                field(Description; Rec.Description) { ToolTip = 'Specifies a description of the EGS unit.'; }
+                field("Serial Number"; Rec."Serial Number") { ToolTip = 'Specifies the EGS serial number sent to ZATCA.'; }
+                field("Organization Unit"; Rec."Organization Unit") { ToolTip = 'Specifies the branch name, or the 10-digit TIN for VAT groups.'; }
+                field("Invoice Types"; Rec."Invoice Types") { ToolTip = 'Specifies which invoice types the unit issues: 1100 = standard and simplified.'; }
+                field(Location; Rec.Location) { ToolTip = 'Specifies the registered address of the unit.'; }
+                field(Status; Rec.Status) { ToolTip = 'Specifies how far onboarding has progressed.'; }
+                field(Environment; Rec.Environment) { ToolTip = 'Specifies the Fatoora environment this EGS unit got its CSIDs from. Its certificates only work there.'; }
+                field("Last ICV"; Rec."Last ICV") { ToolTip = 'Specifies the last invoice counter value used.'; }
+                field("Certificate Expires On"; Rec."Certificate Expires On") { ToolTip = 'Specifies when the production CSID expires.'; }
+            }
+        }
+    }
+
+    actions
+    {
+        area(Processing)
+        {
+            action(CreateKey)
+            {
+                Caption = 'Create signing key';
+                ToolTip = 'Create the secp256k1 signing key for this unit in Azure Key Vault.';
+                Image = EncryptionKeys;
+
+                trigger OnAction()
+                var
+                    Onboarding: Codeunit "CIS ZATCA Onboarding";
+                begin
+                    Onboarding.CreateKey(Rec);
+                end;
+            }
+            action(ComplianceCsid)
+            {
+                Caption = 'Request compliance CSID';
+                ToolTip = 'Send the CSR with the OTP from the Fatoora portal to get the compliance CSID.';
+                Image = Certificate;
+
+                trigger OnAction()
+                var
+                    Onboarding: Codeunit "CIS ZATCA Onboarding";
+                    OtpDialog: Page "CIS ZATCA OTP Dialog";
+                begin
+                    if OtpDialog.RunModal() <> Action::OK then
+                        exit;
+                    Onboarding.RequestComplianceCsid(Rec, OtpDialog.GetOtp());
+                end;
+            }
+            action(ComplianceChecks)
+            {
+                Caption = 'Run compliance checks';
+                ToolTip = 'Send the sample invoice, credit note and debit note ZATCA requires before the production CSID.';
+                Image = TestReport;
+
+                trigger OnAction()
+                var
+                    Onboarding: Codeunit "CIS ZATCA Onboarding";
+                begin
+                    Onboarding.RunComplianceChecks(Rec);
+                end;
+            }
+            action(DownloadComplianceRequest)
+            {
+                Caption = 'Download compliance test request';
+                ToolTip = 'Download the request the compliance checks send for the first document, without credentials, for troubleshooting. Nothing is sent to ZATCA.';
+                Image = ExportFile;
+
+                trigger OnAction()
+                var
+                    Onboarding: Codeunit "CIS ZATCA Onboarding";
+                begin
+                    Onboarding.DownloadComplianceRequest(Rec);
+                end;
+            }
+            action(ProductionCsid)
+            {
+                Caption = 'Get production CSID';
+                ToolTip = 'Request the production CSID after the compliance checks have passed.';
+                Image = Approve;
+
+                trigger OnAction()
+                var
+                    Onboarding: Codeunit "CIS ZATCA Onboarding";
+                begin
+                    Onboarding.RequestProductionCsid(Rec);
+                end;
+            }
+        }
+    }
+}
