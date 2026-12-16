@@ -1,6 +1,6 @@
 # PINT AE reference checks (UAE)
 
-`pint_ae_reference.py` mirrors the AL codeunit `CIT UAE PINT Builder` element by element.
+`pint_ae_reference.py` mirrors the AL codeunit `CIS UAE PINT Builder` element by element.
 `check_pint_ae.py` runs the official PINT AE schematron (from `pint-ae-resources-dev.zip`, project files) on its output.
 
 ```

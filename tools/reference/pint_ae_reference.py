@@ -1,4 +1,4 @@
-"""Reference PINT AE builder that mirrors "CIT UAE PINT Builder" (AL) element by element.
+"""Reference PINT AE builder that mirrors "CIS UAE PINT Builder" (AL) element by element.
 
 Run it to write sample documents, then validate them with the official PINT AE schematron
 (see tools/reference/README-uae.md). Keep this file in step with the AL builder: when the AL
