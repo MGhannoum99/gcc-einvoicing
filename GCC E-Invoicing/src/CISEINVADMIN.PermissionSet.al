@@ -32,6 +32,7 @@ permissionset 70827575 "CIS E-INV ADMIN"
         codeunit "CIS ZATCA Signer" = X,
         codeunit "CIS ZATCA Mapping" = X,
         codeunit "CIS ZATCA Format" = X,
+        codeunit "CIS ZATCA VAT Exemptions" = X,
         codeunit "CIS ZATCA Integration" = X,
         codeunit "CIS ZATCA Onboarding" = X,
         codeunit "CIS ZATCA Readiness" = X,
