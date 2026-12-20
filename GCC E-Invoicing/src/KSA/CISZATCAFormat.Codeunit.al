@@ -31,6 +31,11 @@ codeunit 70827591 "CIS ZATCA Format" implements "E-Document"
         BuyerVatSameErr: Label 'The customer VAT registration no. is the same as your company''s. ZATCA rejects invoices where buyer and seller are the same.';
         StandardRateCategoryErr: Label 'VAT posting setup %1 / %2 charges %3 percent VAT, so its ZATCA VAT category must be S. Change it on the VAT Posting Setup page.', Comment = '%1 = VAT business posting group, %2 = VAT product posting group, %3 = VAT percent';
         ZeroRateCategoryErr: Label 'VAT posting setup %1 / %2 charges 0 percent VAT, so its ZATCA VAT category must be Z, E or O, with an exemption code. Change it on the VAT Posting Setup page.', Comment = '%1 = VAT business posting group, %2 = VAT product posting group';
+        ExemptionCodeMissingErr: Label 'VAT posting setup %1 / %2 has ZATCA VAT category %3, so it needs an exemption reason code (%4) and reason. Fill them in on the VAT Posting Setup page.', Comment = '%1 = VAT business posting group, %2 = VAT product posting group, %3 = VAT category, %4 = allowed codes';
+        ExemptionCodeWrongErr: Label 'VAT posting setup %1 / %2 has ZATCA VAT category %3, but exemption code %4 is not one of: %5. Change it on the VAT Posting Setup page.', Comment = '%1 = VAT business posting group, %2 = VAT product posting group, %3 = VAT category, %4 = exemption code, %5 = allowed codes';
+        ExemptionTextErr: Label 'VAT posting setup %1 / %2: the exemption reason for %3 must be ZATCA''s standard text "%4". Re-enter the exemption code on the VAT Posting Setup page to fill it in.', Comment = '%1 = VAT business posting group, %2 = VAT product posting group, %3 = exemption code, %4 = standard text';
+        ExemptionReasonMissingErr: Label 'VAT posting setup %1 / %2: enter the reason the supply is out of scope of VAT in ZATCA exemption reason. ZATCA requires it with VATEX-SA-OOS.', Comment = '%1 = VAT business posting group, %2 = VAT product posting group';
+        BuyerNationalIdErr: Label 'Exemption %1 (private education or healthcare to citizens) needs the buyer''s national ID. On customer %2, set Buyer ID scheme to NAT and fill in Buyer ID.', Comment = '%1 = exemption code, %2 = customer number';
         PricesInclVatErr: Label 'Prices including VAT are not supported yet for ZATCA e-invoices.';
 
     procedure Check(var SourceDocumentHeader: RecordRef; EDocumentService: Record "E-Document Service"; EDocumentProcessingPhase: Enum "E-Document Processing Phase")
@@ -208,7 +213,35 @@ codeunit 70827591 "CIS ZATCA Format" implements "E-Document"
                         Error(StandardRateCategoryErr, VATPostingSetup."VAT Bus. Posting Group", VATPostingSetup."VAT Prod. Posting Group", SalesLine."VAT %");
                     if (SalesLine."VAT %" = 0) and (Category = 'S') then
                         Error(ZeroRateCategoryErr, VATPostingSetup."VAT Bus. Posting Group", VATPostingSetup."VAT Prod. Posting Group");
+                    if Category <> 'S' then
+                        CheckExemption(VATPostingSetup, Category, SalesHeader."Bill-to Customer No.");
                 end;
             until SalesLine.Next() = 0;
+    end;
+
+    /// <summary>
+    /// Z, E and O need a VATEX-SA code of that category (BR-KSA-69) with ZATCA's standard text (BR-KSA-83);
+    /// VATEX-SA-EDU and VATEX-SA-HEA also need the buyer's national ID (BR-KSA-49).
+    /// </summary>
+    local procedure CheckExemption(VATPostingSetup: Record "VAT Posting Setup"; Category: Code[2]; CustomerNo: Code[20])
+    var
+        Customer: Record Customer;
+        VATExemptions: Codeunit "CIS ZATCA VAT Exemptions";
+        ExemptionCode: Code[20];
+    begin
+        ExemptionCode := VATPostingSetup."CIS ZATCA Exemption Code";
+        if ExemptionCode = '' then
+            Error(ExemptionCodeMissingErr, VATPostingSetup."VAT Bus. Posting Group", VATPostingSetup."VAT Prod. Posting Group", Category, VATExemptions.CodesFor(Category));
+        if VATExemptions.CategoryOf(ExemptionCode) <> Category then
+            Error(ExemptionCodeWrongErr, VATPostingSetup."VAT Bus. Posting Group", VATPostingSetup."VAT Prod. Posting Group", Category, ExemptionCode, VATExemptions.CodesFor(Category));
+        if VATExemptions.HasFreeText(ExemptionCode) then begin
+            if VATPostingSetup."CIS ZATCA Exemption Reason" = '' then
+                Error(ExemptionReasonMissingErr, VATPostingSetup."VAT Bus. Posting Group", VATPostingSetup."VAT Prod. Posting Group");
+        end else
+            if VATPostingSetup."CIS ZATCA Exemption Reason" <> VATExemptions.StandardTextOf(ExemptionCode) then
+                Error(ExemptionTextErr, VATPostingSetup."VAT Bus. Posting Group", VATPostingSetup."VAT Prod. Posting Group", ExemptionCode, VATExemptions.StandardTextOf(ExemptionCode));
+        if VATExemptions.NeedsBuyerNationalId(ExemptionCode) then
+            if not Customer.Get(CustomerNo) or (Customer."CIS ZATCA Buyer ID Scheme" <> 'NAT') or (Customer."CIS ZATCA Buyer ID" = '') then
+                Error(BuyerNationalIdErr, ExemptionCode, CustomerNo);
     end;
 }
