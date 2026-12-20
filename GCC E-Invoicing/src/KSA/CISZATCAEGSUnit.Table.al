@@ -170,7 +170,11 @@ table 70827576 "CIS ZATCA EGS Unit"
     var
         Setup: Record "CIS ZATCA Setup";
         WrongEnvironmentErr: Label 'EGS unit %1 was onboarded in the %2 environment, but ZATCA Setup now uses %3. Onboard a new EGS unit for %3 and make it the default, or switch ZATCA Setup back to %2.', Comment = '%1 = EGS unit code, %2 = environment of the unit, %3 = environment in ZATCA Setup';
+        NotOnboardedErr: Label 'EGS unit %1 is not onboarded yet (status: %2). Run Create signing key and Request compliance CSID first.', Comment = '%1 = EGS unit code, %2 = status';
     begin
+        // Onboarded in is only set with the compliance CSID; before that it shows the enum default.
+        if Status in [Status::New, Status::"Key Created"] then
+            Error(NotOnboardedErr, Code, Status);
         Setup.GetRecordOnce();
         if Environment <> Setup.Environment then
             Error(WrongEnvironmentErr, Code, Environment, Setup.Environment);
