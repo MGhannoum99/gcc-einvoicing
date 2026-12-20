@@ -37,4 +37,4 @@ ZATCA SDK 3.0.8 (`com.zatca.sdk.service.validation.signature.SignatureValidator`
    Our compact form differed only by `></ds:DigestMethod>`. Fixed in `BuildSignedProperties`. The indented
    wes4m/zatca-xml-js template also passes this check, so both are valid; we keep the compact one.
 3. Issuer name: Java `getIssuerDN().getName()` form, for example `CN=PRZEINVOICESCA4-CA, DC=extgazt, DC=gov, DC=local`,
-   which `CIT X509 Reader.IssuerName` already produces.
+   which `CIS X509 Reader.IssuerName` already produces.

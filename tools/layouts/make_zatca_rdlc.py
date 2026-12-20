@@ -19,7 +19,7 @@ HEADER_COLUMNS = ['TitleEn', 'TitleAr', 'No', 'IssueDate', 'IssueTime', 'SupplyD
 LINE_COLUMNS = ['LineDescription', 'LineQuantity', 'LineUnit', 'LineUnitPrice', 'LineDiscount',
                 'LineVatPct', 'LineAmount', 'LineVatAmount', 'LineTotal']
 
-REPORTS = ['CITZATCASalesInvoice.rdlc', 'CITZATCASalesCreditMemo.rdlc']
+REPORTS = ['CISZATCASalesInvoice.rdlc', 'CISZATCASalesCreditMemo.rdlc']
 
 FONT = 'Arial'
 QR_FONT = 'IDAutomation2D'
