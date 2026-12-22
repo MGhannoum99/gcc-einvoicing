@@ -1,0 +1,1459 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:oasis:names:tc:xliff:document:1.2 xliff-core-1.2-transitional.xsd">
+  <file datatype="xml" source-language="en-US" target-language="en-US" original="GCC E-Invoicing">
+    <body>
+      <group id="body">
+        <trans-unit id="Codeunit 3670789439 - NamedType 438848862" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Attributes and namespaces can only be added right after StartElement.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS Canonical Xml Writer - NamedType NoOpenStartTagErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1949867030 - NamedType 1292750225" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The certificate data is not valid DER at position %1.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = byte position</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS DER - NamedType InvalidDerErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3426590631 - NamedType 2511936004" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Azure Key Vault returned an error (HTTP %1): %2</source>
+          <note from="Developer" annotates="general" priority="2">%1 = status code, %2 = response body</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS Key Vault Client - NamedType KeyVaultErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3426590631 - NamedType 2706800192" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The Key Vault connection is not set up. Open ZATCA Setup and complete the Key Vault fields.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS Key Vault Client - NamedType NotInitializedErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3426590631 - NamedType 2127484482" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Could not sign in to Microsoft Entra for Key Vault (HTTP %1).</source>
+          <note from="Developer" annotates="general" priority="2">%1 = status code</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS Key Vault Client - NamedType TokenErr</note>
+        </trans-unit>
+        <trans-unit id="Table 4149884871 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>ZATCA Document Header Buffer</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Doc. Header - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4149884871 - Field 2197962970 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Allowance VAT %</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Doc. Header - Field Allowance VAT % - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4149884871 - Field 2518286949 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Allowance VAT Category</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Doc. Header - Field Allowance VAT Category - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4149884871 - Field 2440066921 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Billing Reference (original invoice)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Doc. Header - Field Billing Reference No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4149884871 - Field 2651861145 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Buyer Additional No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Doc. Header - Field Buyer Additional No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4149884871 - Field 3260512556 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Buyer Building No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Doc. Header - Field Buyer Building No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4149884871 - Field 3026956266 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Buyer City</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Doc. Header - Field Buyer City - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4149884871 - Field 3758136779 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Buyer Country</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Doc. Header - Field Buyer Country - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4149884871 - Field 1836451449 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Buyer District</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Doc. Header - Field Buyer District - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4149884871 - Field 1830068672 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Buyer ID</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Doc. Header - Field Buyer ID - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4149884871 - Field 973510483 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Buyer ID Scheme</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Doc. Header - Field Buyer ID Scheme - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4149884871 - Field 311528218 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Buyer Name</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Doc. Header - Field Buyer Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4149884871 - Field 3751199827 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Buyer Postal Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Doc. Header - Field Buyer Postal Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4149884871 - Field 846867364 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Buyer Street</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Doc. Header - Field Buyer Street - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4149884871 - Field 1836608239 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Buyer VAT No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Doc. Header - Field Buyer VAT No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4149884871 - Field 4198939294 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Currency Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Doc. Header - Field Currency Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4149884871 - Field 2324056710 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Currency Factor (document currency per SAR)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Doc. Header - Field Currency Factor - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4149884871 - Field 369422921 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Document-level allowance (excl. VAT)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Doc. Header - Field Document Allowance - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4149884871 - Field 486908828 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Document No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Doc. Header - Field Document No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4149884871 - Field 874300694 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Document UUID</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Doc. Header - Field Document UUID - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4149884871 - Field 2973923320 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Invoice Counter Value</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Doc. Header - Field ICV - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4149884871 - Field 3735013468 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reason for credit or debit note</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Doc. Header - Field Instruction Note - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4149884871 - Field 219695063 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Issue Date</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Doc. Header - Field Issue Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4149884871 - Field 3237322216 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Issue Time</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Doc. Header - Field Issue Time - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4149884871 - Field 1352397933 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Payment Means Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Doc. Header - Field Payment Means Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4149884871 - Field 2555367067 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Previous Invoice Hash</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Doc. Header - Field PIH - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4149884871 - Field 2588717929 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Prepaid Amount</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Doc. Header - Field Prepaid Amount - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4149884871 - Field 1523726009 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Seller Additional No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Doc. Header - Field Seller Additional No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4149884871 - Field 638976972 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Seller Building No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Doc. Header - Field Seller Building No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4149884871 - Field 3414299850 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Seller City</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Doc. Header - Field Seller City - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4149884871 - Field 2188799723 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Seller Country</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Doc. Header - Field Seller Country - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4149884871 - Field 3545098841 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Seller District</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Doc. Header - Field Seller District - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4149884871 - Field 891166688 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Seller ID</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Doc. Header - Field Seller ID - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4149884871 - Field 1191709171 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Seller ID Scheme</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Doc. Header - Field Seller ID Scheme - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4149884871 - Field 3551524602 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Seller Name</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Doc. Header - Field Seller Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4149884871 - Field 1982625715 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Seller Postal Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Doc. Header - Field Seller Postal Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4149884871 - Field 1957896580 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Seller Street</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Doc. Header - Field Seller Street - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4149884871 - Field 1713244239 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Seller VAT No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Doc. Header - Field Seller VAT No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4149884871 - Field 2722437232 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Simplified (B2C)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Doc. Header - Field Simplified - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4149884871 - Field 1238569201 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Supply Date</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Doc. Header - Field Supply Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4149884871 - Field 354794055 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Type Code (388 invoice, 381 credit note, 383 debit note)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Doc. Header - Field Type Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1056508512 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>ZATCA Document Line Buffer</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Doc. Line - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1056508512 - Field 3461834954 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Description</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Doc. Line - Field Description - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1056508512 - Field 397453056 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Exemption reason code (VATEX-SA-...)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Doc. Line - Field Exemption Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1056508512 - Field 1021143079 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Exemption reason</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Doc. Line - Field Exemption Reason - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1056508512 - Field 2602302098 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Line Allowance</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Doc. Line - Field Line Allowance - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1056508512 - Field 3582421358 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Line extension amount (excl. VAT)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Doc. Line - Field Line Amount - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1056508512 - Field 3320823955 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Line No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Doc. Line - Field Line No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1056508512 - Field 2704404533 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Quantity</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Doc. Line - Field Quantity - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1056508512 - Field 2951275221 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>UN/ECE unit code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Doc. Line - Field Unit Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1056508512 - Field 2937233469 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Unit Price (net)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Doc. Line - Field Unit Price - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1056508512 - Field 1246077090 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>VAT %</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Doc. Line - Field VAT % - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1056508512 - Field 1108276017 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>VAT Amount</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Doc. Line - Field VAT Amount - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1056508512 - Field 3610323373 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>VAT Category (S, Z, E, O)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Doc. Line - Field VAT Category - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4024522165 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>ZATCA EGS Unit</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA EGS Unit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4024522165 - Method 951961053 - NamedType 3750776645" size-unit="char" translate="yes" xml:space="preserve">
+          <source>EGS unit %1 was onboarded in the %2 environment, but ZATCA Setup now uses %3. Onboard a new EGS unit for %3 and make it the default, or switch ZATCA Setup back to %2.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = EGS unit code, %2 = environment of the unit, %3 = environment in ZATCA Setup</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA EGS Unit - Method CheckEnvironment - NamedType WrongEnvironmentErr</note>
+        </trans-unit>
+        <trans-unit id="Table 4024522165 - Method 951961053 - NamedType 1043023790" size-unit="char" translate="yes" xml:space="preserve">
+          <source>EGS unit %1 is not onboarded yet (status: %2). Run Create signing key and Request compliance CSID first.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = EGS unit code, %2 = status</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA EGS Unit - Method CheckEnvironment - NamedType NotOnboardedErr</note>
+        </trans-unit>
+        <trans-unit id="Table 4024522165 - Field 4097038416 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Certificate expires on</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA EGS Unit - Field Certificate Expires On - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4024522165 - Field 3004954119 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA EGS Unit - Field Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4024522165 - Field 3924847196 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Compliance CSID certificate</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA EGS Unit - Field Compliance Certificate - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4024522165 - Field 3528926755 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Compliance request ID</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA EGS Unit - Field Compliance Request ID - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4024522165 - Field 3461834954 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Description</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA EGS Unit - Field Description - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4024522165 - Field 1317552199 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Onboarded in</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA EGS Unit - Field Environment - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4024522165 - Field 1824848374 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Four digits: standard, simplified, then two reserved digits. 1100 = standard and simplified.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA EGS Unit - Field Invoice Types - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 4024522165 - Field 1824848374 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Invoice types</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA EGS Unit - Field Invoice Types - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4024522165 - Field 1771843830 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Key Vault key ID</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA EGS Unit - Field Key ID - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4024522165 - Field 2400449010 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Last invoice counter value</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA EGS Unit - Field Last ICV - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4024522165 - Field 3290171779 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Last invoice hash</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA EGS Unit - Field Last Invoice Hash - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4024522165 - Field 3891454143 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Location (registered address)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA EGS Unit - Field Location - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4024522165 - Field 3639362503 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Organization unit (branch name, or the 10-digit TIN for VAT groups)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA EGS Unit - Field Organization Unit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4024522165 - Field 3550433114 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Production CSID certificate</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA EGS Unit - Field Production Certificate - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4024522165 - Field 87640997 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Format 1-&lt;solution name&gt;|2-&lt;model or version&gt;|3-&lt;serial&gt;, for example 1-CIS|2-BC|3-&lt;unique id&gt;.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA EGS Unit - Field Serial Number - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 4024522165 - Field 87640997 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>EGS serial number</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA EGS Unit - Field Serial Number - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4024522165 - Field 513339096 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Status</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA EGS Unit - Field Status - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2548313341 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>ZATCA Setup</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2548313341 - Field 895652496 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Default EGS unit</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Setup - Field Default EGS Unit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2548313341 - Field 3165024868 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Microsoft Entra client ID</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Setup - Field Entra Client ID - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2548313341 - Field 2421816247 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Microsoft Entra tenant ID</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Setup - Field Entra Tenant ID - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2548313341 - Field 1317552199 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Environment</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Setup - Field Environment - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2548313341 - Field 645544708 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>HSM-protected keys</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Setup - Field HSM Protected Keys - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2548313341 - Field 3331965390 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Industry (business category)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Setup - Field Industry - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2548313341 - Field 1230298458 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Key Vault URL</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Setup - Field Key Vault URL - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2548313341 - Field 1663593181 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Primary Key</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Setup - Field Primary Key - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2548313341 - Field 3551524602 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Seller name (as registered with ZATCA)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Setup - Field Seller Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2548313341 - Field 2192586544 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Seller name in Arabic</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Setup - Field Seller Name Arabic - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1269207408 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>ZATCA Submission</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Submission - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1269207408 - Field 1891840331 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cleared XML</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Submission - Field Cleared XML - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1269207408 - Field 486908828 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Document No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Submission - Field Document No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1269207408 - Field 874300694 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Document UUID</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Submission - Field Document UUID - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1269207408 - Field 310582248 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>E-Document Entry No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Submission - Field E-Document Entry No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1269207408 - Field 4197696950 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>EGS Unit</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Submission - Field EGS Unit Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1269207408 - Field 320896088 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>HTTP Status</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Submission - Field HTTP Status - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1269207408 - Field 2973923320 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Invoice Counter Value</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Submission - Field ICV - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1269207408 - Field 1839049933 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Invoice Hash</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Submission - Field Invoice Hash - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1269207408 - Field 1175426187 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Last Response</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Submission - Field Last Response - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1269207408 - Field 2476671029 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Signed XML</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Submission - Field Signed XML - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1269207408 - Field 2722437232 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Simplified (reporting)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Submission - Field Simplified - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1269207408 - Field 2147549896 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Submitted At</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Submission - Field Submitted At - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1269207408 - Field 2983437059 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>ZATCA Status</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Submission - Field ZATCA Status - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 900839903 - NamedType 47891919" size-unit="char" translate="yes" xml:space="preserve">
+          <source>ZATCA returned HTTP %1 for %2: %3</source>
+          <note from="Developer" annotates="general" priority="2">%1 = status code, %2 = API name, %3 = response</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS ZATCA API Client - NamedType ApiErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 900839903 - NamedType 3556660053" size-unit="char" translate="yes" xml:space="preserve">
+          <source>ZATCA is busy or limiting requests from this Business Central environment (%1, HTTP %2). Wait a few minutes, then try again.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = API path, %2 = status code</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS ZATCA API Client - NamedType RateLimitedErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2646497017 - NamedType 3642874105" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Exemption %1 (private education or healthcare to citizens) needs the buyer's national ID. On customer %2, set Buyer ID scheme to NAT and fill in Buyer ID.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = exemption code, %2 = customer number</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS ZATCA Format - NamedType BuyerNationalIdErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2646497017 - NamedType 319048002" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The customer VAT registration no. %1 is not a valid Saudi VAT number. It must have 15 digits and start and end with 3.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = VAT registration number</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS ZATCA Format - NamedType BuyerVatInvalidErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2646497017 - NamedType 204560783" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The customer VAT registration no. is the same as your company's. ZATCA rejects invoices where buyer and seller are the same.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS ZATCA Format - NamedType BuyerVatSameErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2646497017 - NamedType 4011274259" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fill in Original invoice no. with the invoice this debit note adds to. ZATCA requires it on every debit note.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS ZATCA Format - NamedType DebitNoteNoOrigErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2646497017 - NamedType 215885345" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Enter the ZATCA note reason on the debit note, for example Price increase. ZATCA requires it on every debit note.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS ZATCA Format - NamedType DebitNoteReasonErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2646497017 - NamedType 3502508103" size-unit="char" translate="yes" xml:space="preserve">
+          <source>EGS unit %1 has no production CSID yet. Finish onboarding in the ZATCA setup guide.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = EGS unit code</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS ZATCA Format - NamedType EgsNotActiveErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2646497017 - NamedType 3963805735" size-unit="char" translate="yes" xml:space="preserve">
+          <source>VAT posting setup %1 / %2 has ZATCA VAT category %3, so it needs an exemption reason code (%4) and reason. Fill them in on the VAT Posting Setup page.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = VAT business posting group, %2 = VAT product posting group, %3 = VAT category, %4 = allowed codes</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS ZATCA Format - NamedType ExemptionCodeMissingErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2646497017 - NamedType 2259068398" size-unit="char" translate="yes" xml:space="preserve">
+          <source>VAT posting setup %1 / %2 has ZATCA VAT category %3, but exemption code %4 is not one of: %5. Change it on the VAT Posting Setup page.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = VAT business posting group, %2 = VAT product posting group, %3 = VAT category, %4 = exemption code, %5 = allowed codes</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS ZATCA Format - NamedType ExemptionCodeWrongErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2646497017 - NamedType 2623921168" size-unit="char" translate="yes" xml:space="preserve">
+          <source>VAT posting setup %1 / %2: enter the reason the supply is out of scope of VAT in ZATCA exemption reason. ZATCA requires it with VATEX-SA-OOS.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = VAT business posting group, %2 = VAT product posting group</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS ZATCA Format - NamedType ExemptionReasonMissingErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2646497017 - NamedType 2270916283" size-unit="char" translate="yes" xml:space="preserve">
+          <source>VAT posting setup %1 / %2: the exemption reason for %3 must be ZATCA's standard text "%4". Re-enter the exemption code on the VAT Posting Setup page to fill it in.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = VAT business posting group, %2 = VAT product posting group, %3 = exemption code, %4 = standard text</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS ZATCA Format - NamedType ExemptionTextErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2646497017 - NamedType 2128685181" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 is required for ZATCA e-invoices. Fill it in on %2.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = field caption, %2 = table caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS ZATCA Format - NamedType MissingFieldErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2646497017 - NamedType 3916095520" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fill in Applies-to Doc. No. with the invoice this credit memo corrects. ZATCA requires the original invoice number on every credit note.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS ZATCA Format - NamedType NoBillingReferenceErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2646497017 - NamedType 1825945447" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Choose a default EGS unit in ZATCA Setup before posting.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS ZATCA Format - NamedType NoEgsErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2646497017 - NamedType 4144746627" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Enter the ZATCA note reason on the credit memo, for example Goods returned. ZATCA requires it on every credit note.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS ZATCA Format - NamedType NoteReasonErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2646497017 - NamedType 58866916" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Prices including VAT are not supported yet for ZATCA e-invoices.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS ZATCA Format - NamedType PricesInclVatErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2646497017 - NamedType 4261660904" size-unit="char" translate="yes" xml:space="preserve">
+          <source>VAT posting setup %1 / %2 charges %3 percent VAT, so its ZATCA VAT category must be S. Change it on the VAT Posting Setup page.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = VAT business posting group, %2 = VAT product posting group, %3 = VAT percent</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS ZATCA Format - NamedType StandardRateCategoryErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2646497017 - NamedType 1175504364" size-unit="char" translate="yes" xml:space="preserve">
+          <source>ZATCA e-invoices support posted sales invoices and credit memos only.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS ZATCA Format - NamedType UnsupportedDocErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2646497017 - NamedType 619760495" size-unit="char" translate="yes" xml:space="preserve">
+          <source>VAT posting setup %1 / %2 charges 0 percent VAT, so its ZATCA VAT category must be Z, E or O, with an exemption code. Change it on the VAT Posting Setup page.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = VAT business posting group, %2 = VAT product posting group</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS ZATCA Format - NamedType ZeroRateCategoryErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 731189742 - NamedType 1153743048" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No ZATCA data was found for this e-document. Re-create the e-document.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS ZATCA Integration - NamedType NoSubmissionErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 731189742 - NamedType 2183601981" size-unit="char" translate="yes" xml:space="preserve">
+          <source>ZATCA rejected the document (HTTP %1): %2</source>
+          <note from="Developer" annotates="general" priority="2">%1 = status code, %2 = ZATCA validation messages</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS ZATCA Integration - NamedType RejectedErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3508046761 - NamedType 3817491587" size-unit="char" translate="yes" xml:space="preserve">
+          <source>EGS unit %1 received its compliance CSID. Next, run the compliance checks.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = EGS unit code</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS ZATCA Onboarding - NamedType ComplianceCsidMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3508046761 - NamedType 2035785725" size-unit="char" translate="yes" xml:space="preserve">
+          <source>ZATCA did not accept all compliance documents:\%1</source>
+          <note from="Developer" annotates="general" priority="2">%1 = one line per document</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS ZATCA Onboarding - NamedType ComplianceFailedErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3508046761 - NamedType 3526371400" size-unit="char" translate="yes" xml:space="preserve">
+          <source>All compliance documents passed. You can now get the production CSID.\%1</source>
+          <note from="Developer" annotates="general" priority="2">%1 = one line per document</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS ZATCA Onboarding - NamedType CompliancePassedMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3508046761 - NamedType 3165709345" size-unit="char" translate="yes" xml:space="preserve">
+          <source>ZATCA did not answer or is limiting requests right now, so the compliance checks stopped. Nothing was lost: wait a few minutes and run the compliance checks again.\%1</source>
+          <note from="Developer" annotates="general" priority="2">%1 = one line per document sent</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS ZATCA Onboarding - NamedType GatewayDownErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3508046761 - NamedType 3455104753" size-unit="char" translate="yes" xml:space="preserve">
+          <source>EGS unit %1 received its production CSID and is now active. You can send invoices to ZATCA.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = EGS unit code</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS ZATCA Onboarding - NamedType ProductionCsidMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3508046761 - NamedType 4257224495" size-unit="char" translate="yes" xml:space="preserve">
+          <source>ZATCA will return warnings for this seller data:\%1\Run the compliance checks anyway?</source>
+          <note from="Developer" annotates="general" priority="2">%1 = list of issues</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS ZATCA Onboarding - NamedType SellerIssuesQst</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3508046761 - NamedType 3234317657" size-unit="char" translate="yes" xml:space="preserve">
+          <source>EGS unit %1 must have status %2 or %3 for this step. Current status: %4.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = code, %2 and %3 = allowed statuses, %4 = current status</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS ZATCA Onboarding - NamedType WrongComplianceStatusErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3508046761 - NamedType 2221508774" size-unit="char" translate="yes" xml:space="preserve">
+          <source>EGS unit %1 must have status %2 for this step. Current status: %3.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = code, %2 = expected status, %3 = current status</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS ZATCA Onboarding - NamedType WrongStatusErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3508046761 - Method 1866700221 - NamedType 3584218154" size-unit="char" translate="yes" xml:space="preserve">
+          <source>EGS unit %1 already has status %2. A new signing key would no longer match its certificate, so it would have to be onboarded again with a new OTP. To onboard in another environment, create a new EGS unit instead.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = code, %2 = status</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS ZATCA Onboarding - Method CreateKey - NamedType KeyInUseErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3508046761 - Method 1866700221 - NamedType 420173606" size-unit="char" translate="yes" xml:space="preserve">
+          <source>EGS unit %1 has expired. Create a new signing key? It must then be onboarded again with a new OTP.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = code</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS ZATCA Onboarding - Method CreateKey - NamedType ReplaceExpiredKeyQst</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2614307209 - NamedType 1410247531" size-unit="char" translate="yes" xml:space="preserve">
+          <source>QR code field %1 is longer than 255 bytes.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = tag number</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS ZATCA QR - NamedType FieldTooLongErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1711390928 - NamedType 1679302249" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Company Information: Building no. must be exactly 4 digits.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS ZATCA Readiness - NamedType BuildingNoTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1711390928 - NamedType 1593622988" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Company Information: Registration No. (commercial registration, seller ID BT-29) is missing or has characters other than letters and digits.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS ZATCA Readiness - NamedType CrNoTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1711390928 - NamedType 3705736005" size-unit="char" translate="yes" xml:space="preserve">
+          <source>ZATCA will accept invoices but return warnings until these are fixed:\%1</source>
+          <note from="Developer" annotates="general" priority="2">%1 = list of issues</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS ZATCA Readiness - NamedType IssuesMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1711390928 - NamedType 2133956506" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Company Information: %1 is missing.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = field caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS ZATCA Readiness - NamedType MissingFieldTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1711390928 - NamedType 2897736799" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Company Information: Post Code must be 5 digits.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS ZATCA Readiness - NamedType PostCodeTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1711390928 - NamedType 3595261486" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The seller master data is ready for ZATCA.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS ZATCA Readiness - NamedType ReadyMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1711390928 - NamedType 2631368902" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Company Information: VAT Registration No. must be 15 digits, starting and ending with 3.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS ZATCA Readiness - NamedType VatNoTxt</note>
+        </trans-unit>
+        <trans-unit id="Page 2950041548 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>ZATCA EGS Units</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA EGS Units - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2950041548 - Control 4097038416 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies when the production CSID expires.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA EGS Units - Control Certificate Expires On - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2950041548 - Control 3004954119 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the EGS unit code.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA EGS Units - Control Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2950041548 - Control 3461834954 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies a description of the EGS unit.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA EGS Units - Control Description - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2950041548 - Control 1317552199 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Fatoora environment this EGS unit got its CSIDs from. Its certificates only work there. It is filled in when the compliance CSID is requested.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA EGS Units - Control Environment - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2950041548 - Control 1824848374 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies which invoice types the unit issues: 1100 = standard and simplified.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA EGS Units - Control Invoice Types - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2950041548 - Control 2400449010 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the last invoice counter value used.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA EGS Units - Control Last ICV - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2950041548 - Control 3891454143 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the registered address of the unit.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA EGS Units - Control Location - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2950041548 - Control 3639362503 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the branch name, or the 10-digit TIN for VAT groups.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA EGS Units - Control Organization Unit - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2950041548 - Control 87640997 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the EGS serial number sent to ZATCA.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA EGS Units - Control Serial Number - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2950041548 - Control 513339096 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies how far onboarding has progressed.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA EGS Units - Control Status - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2950041548 - Action 982730868 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Send the sample invoice, credit note and debit note ZATCA requires before the production CSID.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA EGS Units - Action ComplianceChecks - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2950041548 - Action 982730868 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Run compliance checks</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA EGS Units - Action ComplianceChecks - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2950041548 - Action 3028376308 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Send the CSR with the OTP from the Fatoora portal to get the compliance CSID.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA EGS Units - Action ComplianceCsid - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2950041548 - Action 3028376308 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Request compliance CSID</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA EGS Units - Action ComplianceCsid - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2950041548 - Action 1866700221 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create the secp256k1 signing key for this unit in Azure Key Vault.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA EGS Units - Action CreateKey - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2950041548 - Action 1866700221 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create signing key</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA EGS Units - Action CreateKey - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2950041548 - Action 475645972 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Download the request the compliance checks send for the first document, without credentials, for troubleshooting. Nothing is sent to ZATCA.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA EGS Units - Action DownloadComplianceRequest - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2950041548 - Action 475645972 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Download compliance test request</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA EGS Units - Action DownloadComplianceRequest - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2950041548 - Action 3328301458 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Request the production CSID after the compliance checks have passed.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA EGS Units - Action ProductionCsid - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2950041548 - Action 3328301458 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Get production CSID</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA EGS Units - Action ProductionCsid - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2536286297 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>ZATCA one-time password</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA OTP Dialog - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2536286297 - Control 2408504755 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the OTP generated in the Fatoora portal for this EGS unit. In the developer-portal sandbox, use 123345.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA OTP Dialog - Control OtpField - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2536286297 - Control 2408504755 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>OTP</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA OTP Dialog - Control OtpField - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2548313341 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>ZATCA Setup</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2548313341 - Control 2445482498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>General</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA Setup - Control General - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2548313341 - Control 895652496 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the EGS unit that signs invoices from this company.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA Setup - Control Default EGS Unit - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2548313341 - Control 1317552199 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies which Fatoora environment to use: developer portal sandbox, simulation or production.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA Setup - Control Environment - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2548313341 - Control 3331965390 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the industry sent in the certificate request.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA Setup - Control Industry - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2548313341 - Control 3551524602 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the seller name exactly as registered with ZATCA.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA Setup - Control Seller Name - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2548313341 - Control 2192586544 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the seller name in Arabic for the invoice layouts.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA Setup - Control Seller Name Arabic - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2548313341 - Control 3493541367 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Azure Key Vault</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA Setup - Control KeyVault - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2548313341 - Control 4069789961 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the client secret Value (not the Secret ID) of the app registration. It is stored in isolated storage; the field shows dots once a secret is stored.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA Setup - Control ClientSecret - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2548313341 - Control 4069789961 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Client secret</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA Setup - Control ClientSecret - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2548313341 - Control 408778816 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies whether a client secret is stored for this company.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA Setup - Control ClientSecretStored - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2548313341 - Control 408778816 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Client secret stored</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA Setup - Control ClientSecretStored - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2548313341 - Control 3165024868 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the app registration that may sign with the keys.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA Setup - Control Entra Client ID - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2548313341 - Control 2421816247 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Microsoft Entra tenant of the Key Vault.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA Setup - Control Entra Tenant ID - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2548313341 - Control 645544708 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies whether new keys are HSM-protected (Key Vault Premium).</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA Setup - Control HSM Protected Keys - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2548313341 - Control 1230298458 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Key Vault that holds the signing keys, for example https://myvault.vault.azure.net.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA Setup - Control Key Vault URL - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2548313341 - Action 779585360 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Open the EGS units registered with ZATCA.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA Setup - Action EGSUnits - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2548313341 - Action 779585360 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>EGS Units</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA Setup - Action EGSUnits - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2548313341 - Action 3739116934 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Check the seller data ZATCA needs: VAT number, commercial registration number and national address.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA Setup - Action CheckMasterData - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2548313341 - Action 3739116934 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Check master data</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA Setup - Action CheckMasterData - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3597692369 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>ZATCA Submissions</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA Submissions - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3597692369 - NamedType 1510708801" size-unit="char" translate="yes" xml:space="preserve">
+          <source>There is nothing to download for this submission.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA Submissions - NamedType NothingToDownloadErr</note>
+        </trans-unit>
+        <trans-unit id="Page 3597692369 - Control 486908828 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the posted document number.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA Submissions - Control Document No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3597692369 - Control 310582248 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the e-document this submission belongs to.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA Submissions - Control E-Document Entry No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3597692369 - Control 4197696950 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the EGS unit that signed the document.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA Submissions - Control EGS Unit Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3597692369 - Control 320896088 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the HTTP status ZATCA returned: 200 accepted, 202 accepted with warnings, 400 rejected.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA Submissions - Control HTTP Status - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3597692369 - Control 2973923320 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the invoice counter value of the document.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA Submissions - Control ICV - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3597692369 - Control 1839049933 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the invoice hash; the next document carries it as its previous invoice hash.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA Submissions - Control Invoice Hash - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3597692369 - Control 2722437232 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies whether the document is simplified (reported) rather than standard (cleared).</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA Submissions - Control Simplified - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3597692369 - Control 2147549896 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies when the document was last sent to ZATCA.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA Submissions - Control Submitted At - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3597692369 - Control 2983437059 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies ZATCA's answer, such as CLEARED, REPORTED or NOT_CLEARED.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA Submissions - Control ZATCA Status - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3597692369 - Action 3833822240 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Download the XML stamped by ZATCA at clearance. For standard invoices this is the legal invoice.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA Submissions - Action DownloadCleared - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3597692369 - Action 3833822240 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Download cleared XML</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA Submissions - Action DownloadCleared - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3597692369 - Action 4227853498 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Download the signed invoice XML that was sent to ZATCA.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA Submissions - Action DownloadSigned - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3597692369 - Action 4227853498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Download signed XML</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA Submissions - Action DownloadSigned - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3597692369 - Action 4103248860 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Show the full answer ZATCA returned, including validation warnings and errors.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA Submissions - Action ShowResponse - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3597692369 - Action 4103248860 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Show ZATCA response</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA Submissions - Action ShowResponse - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 3324222837 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>ZATCA Sales Credit Memo</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report CIS ZATCA Sales Credit Memo - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 3324222837 - ReportLayout 3475801774 - Property 2166945456" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Arabic and English invoice with the ZATCA QR code.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report CIS ZATCA Sales Credit Memo - ReportLayout ZATCABilingual - Property Summary</note>
+        </trans-unit>
+        <trans-unit id="Report 3324222837 - ReportLayout 3475801774 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>ZATCA bilingual</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report CIS ZATCA Sales Credit Memo - ReportLayout ZATCABilingual - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 3933670687 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>ZATCA Sales Invoice</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report CIS ZATCA Sales Invoice - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 3933670687 - ReportLayout 3475801774 - Property 2166945456" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Arabic and English invoice with the ZATCA QR code.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report CIS ZATCA Sales Invoice - ReportLayout ZATCABilingual - Property Summary</note>
+        </trans-unit>
+        <trans-unit id="Report 3933670687 - ReportLayout 3475801774 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>ZATCA bilingual</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report CIS ZATCA Sales Invoice - ReportLayout ZATCABilingual - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2327011729 - Control 1874219248 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3469146285">
+          <source>ZATCA e-invoicing (Saudi Arabia)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension CIS ZATCA Company Information - Control CISZATCA - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2327011729 - Control 3905819150 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3469146285">
+          <source>Specifies the 4-digit additional number of the national address.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension CIS ZATCA Company Information - Control CIS ZATCA Additional No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2327011729 - Control 4204394679 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3469146285">
+          <source>Specifies the 4-digit building number of the national address.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension CIS ZATCA Company Information - Control CIS ZATCA Building No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2327011729 - Control 3079631862 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3469146285">
+          <source>Specifies the commercial registration number of the branch that issues the invoices, if it differs from Registration No. ZATCA uses Registration No. otherwise (seller ID, BT-29, scheme CRN).</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension CIS ZATCA Company Information - Control CIS ZATCA CR No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2327011729 - Control 916257662 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3469146285">
+          <source>Specifies the district of the national address.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension CIS ZATCA Company Information - Control CIS ZATCA District - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2779564264 - Control 1874219248 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 523354100">
+          <source>ZATCA e-invoicing (Saudi Arabia)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension CIS ZATCA Customer Card - Control CISZATCA - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2779564264 - Control 3905819150 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 523354100">
+          <source>Specifies the additional number of the customer's national address.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension CIS ZATCA Customer Card - Control CIS ZATCA Additional No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2779564264 - Control 4204394679 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 523354100">
+          <source>Specifies the 4-digit building number of the customer's national address.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension CIS ZATCA Customer Card - Control CIS ZATCA Building No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2779564264 - Control 279556732 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 523354100">
+          <source>Specifies the buyer ID, for example the commercial registration number.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension CIS ZATCA Customer Card - Control CIS ZATCA Buyer ID - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2779564264 - Control 2208040583 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 523354100">
+          <source>Specifies the scheme of the buyer ID, for example CRN, NAT or TIN.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension CIS ZATCA Customer Card - Control CIS ZATCA Buyer ID Scheme - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2779564264 - Control 916257662 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 523354100">
+          <source>Specifies the district of the customer's national address.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension CIS ZATCA Customer Card - Control CIS ZATCA District - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2779564264 - Control 281321276 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 523354100">
+          <source>Specifies whether invoices to this customer are simplified (B2C, reported) instead of standard (B2B, cleared).</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension CIS ZATCA Customer Card - Control CIS ZATCA Simplified - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2606947276 - Control 588223444 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2557560783">
+          <source>Specifies ZATCA's answer for this document: CLEARED, REPORTED, NOT_CLEARED or NOT_REPORTED. Blank means it has not been sent.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension CIS ZATCA Posted Sales CMs - Control CIS ZATCA Status - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3916842636 - Control 2579852884 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2716593954">
+          <source>Specifies the reason sent to ZATCA for this credit note.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension CIS ZATCA Posted Sales Cr.Memo - Control CIS ZATCA Note Reason - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3916842636 - Control 2579852884 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2716593954">
+          <source>ZATCA note reason</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension CIS ZATCA Posted Sales Cr.Memo - Control CIS ZATCA Note Reason - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3916842636 - Control 588223444 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2716593954">
+          <source>Specifies ZATCA's answer for this document: CLEARED, REPORTED, NOT_CLEARED or NOT_REPORTED. Blank means it has not been sent.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension CIS ZATCA Posted Sales Cr.Memo - Control CIS ZATCA Status - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 462151976 - Control 1168058806 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2420212404">
+          <source>Specifies that this invoice was sent to ZATCA as a debit note.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension CIS ZATCA Posted Sales Invoice - Control CIS ZATCA Debit Note - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 462151976 - Control 2579852884 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2420212404">
+          <source>Specifies the reason sent to ZATCA for this debit note.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension CIS ZATCA Posted Sales Invoice - Control CIS ZATCA Note Reason - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 462151976 - Control 2579852884 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2420212404">
+          <source>ZATCA note reason</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension CIS ZATCA Posted Sales Invoice - Control CIS ZATCA Note Reason - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 462151976 - Control 827258681 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2420212404">
+          <source>Specifies the invoice this debit note adds to.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension CIS ZATCA Posted Sales Invoice - Control CIS ZATCA Orig. Invoice No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 462151976 - Control 588223444 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2420212404">
+          <source>Specifies ZATCA's answer for this document: CLEARED, REPORTED, NOT_CLEARED or NOT_REPORTED. Blank means it has not been sent.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension CIS ZATCA Posted Sales Invoice - Control CIS ZATCA Status - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2156518451 - Control 588223444 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3434938165">
+          <source>Specifies ZATCA's answer for this document: CLEARED, REPORTED, NOT_CLEARED or NOT_REPORTED. Blank means it has not been sent.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension CIS ZATCA Posted Sales Invs. - Control CIS ZATCA Status - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3324222837 - Control 2579852884 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1708100201">
+          <source>Specifies why the credit note is issued, for example Goods returned or Price correction. ZATCA requires it on every credit note.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension CIS ZATCA Sales Credit Memo - Control CIS ZATCA Note Reason - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3324222837 - Control 2579852884 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1708100201">
+          <source>ZATCA note reason</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension CIS ZATCA Sales Credit Memo - Control CIS ZATCA Note Reason - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3324222837 - Control 4820487 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1708100201">
+          <source>Specifies the reason code for the credit memo. Its description fills the ZATCA note reason.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension CIS ZATCA Sales Credit Memo - Control CISZATCAReasonCode - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3933670687 - Control 2579852884 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4034894651">
+          <source>Specifies why the debit note is issued, for example Price increase. ZATCA requires it on every debit note.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension CIS ZATCA Sales Invoice - Control CIS ZATCA Note Reason - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3933670687 - Control 2579852884 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4034894651">
+          <source>ZATCA note reason</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension CIS ZATCA Sales Invoice - Control CIS ZATCA Note Reason - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3933670687 - Control 4820487 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4034894651">
+          <source>Specifies the reason code for the debit note. Its description fills the ZATCA note reason.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension CIS ZATCA Sales Invoice - Control CISZATCAReasonCode - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3162132716 - Control 2579852884 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1598289728">
+          <source>Specifies why the credit note is issued, for example Goods returned or Price correction. ZATCA requires it on every credit note.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension CIS ZATCA Sales Return Order - Control CIS ZATCA Note Reason - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3162132716 - Control 2579852884 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1598289728">
+          <source>ZATCA note reason</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension CIS ZATCA Sales Return Order - Control CIS ZATCA Note Reason - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3106481788 - Control 2017747836 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4132487568">
+          <source>Specifies the VATEX-SA exemption reason code, required for categories Z, E and O. E: VATEX-SA-29, VATEX-SA-29-7, VATEX-SA-30. Z: VATEX-SA-32, VATEX-SA-33, VATEX-SA-34-1 to VATEX-SA-34-5, VATEX-SA-35, VATEX-SA-36, VATEX-SA-EDU, VATEX-SA-HEA, VATEX-SA-MLTRY. O: VATEX-SA-OOS. The reason text fills in automatically.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension CIS ZATCA VAT Posting Setup - Control CIS ZATCA Exemption Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3106481788 - Control 717018003 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4132487568">
+          <source>Specifies the exemption reason sent to ZATCA. It is ZATCA's standard text for the code; only VATEX-SA-OOS (out of scope) takes your own reason.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension CIS ZATCA VAT Posting Setup - Control CIS ZATCA Exemption Reason - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3106481788 - Control 3431386753 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4132487568">
+          <source>Specifies the ZATCA VAT category: S = standard rate, Z = zero rated, E = exempt, O = out of scope. Blank is sent as S.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension CIS ZATCA VAT Posting Setup - Control CIS ZATCA VAT Category - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 146129261 - Field 3905819150 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3469146285">
+          <source>Additional no.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS ZATCA Company Info. - Field CIS ZATCA Additional No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 146129261 - Field 4204394679 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3469146285">
+          <source>Building no.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS ZATCA Company Info. - Field CIS ZATCA Building No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 146129261 - Field 3079631862 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3469146285">
+          <source>Branch CR no. (if different)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS ZATCA Company Info. - Field CIS ZATCA CR No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 146129261 - Field 916257662 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3469146285">
+          <source>District</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS ZATCA Company Info. - Field CIS ZATCA District - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 879745884 - Field 3905819150 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1994964448">
+          <source>Additional no.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS ZATCA Customer - Field CIS ZATCA Additional No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 879745884 - Field 4204394679 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1994964448">
+          <source>Building no.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS ZATCA Customer - Field CIS ZATCA Building No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 879745884 - Field 279556732 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1994964448">
+          <source>Buyer ID</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS ZATCA Customer - Field CIS ZATCA Buyer ID - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 879745884 - Field 2208040583 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1994964448">
+          <source>TIN, CRN, MOM, MLS, 700, SAG, NAT, GCC, IQA, PAS or OTH. Needed when the buyer has no VAT number.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS ZATCA Customer - Field CIS ZATCA Buyer ID Scheme - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 879745884 - Field 2208040583 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1994964448">
+          <source>Buyer ID scheme</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS ZATCA Customer - Field CIS ZATCA Buyer ID Scheme - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 879745884 - Field 916257662 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1994964448">
+          <source>District</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS ZATCA Customer - Field CIS ZATCA District - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 879745884 - Field 281321276 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1994964448">
+          <source>Specifies that invoices to this customer are simplified tax invoices, reported to ZATCA instead of cleared.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS ZATCA Customer - Field CIS ZATCA Simplified - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 879745884 - Field 281321276 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1994964448">
+          <source>Simplified invoices (B2C)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS ZATCA Customer - Field CIS ZATCA Simplified - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2446522915 - Field 2579852884 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 552782286">
+          <source>Credit or debit note reason</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS ZATCA Sales Cr.Memo Hdr. - Field CIS ZATCA Note Reason - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2446522915 - Field 588223444 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 552782286">
+          <source>ZATCA status</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS ZATCA Sales Cr.Memo Hdr. - Field CIS ZATCA Status - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2219479909 - Field 1168058806 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1192395785">
+          <source>Specifies that this sales invoice is a debit note that adds to an invoice already sent to ZATCA, for example for a price increase.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS ZATCA Sales Header - Field CIS ZATCA Debit Note - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2219479909 - Field 1168058806 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1192395785">
+          <source>ZATCA debit note</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS ZATCA Sales Header - Field CIS ZATCA Debit Note - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2219479909 - Field 2579852884 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1192395785">
+          <source>Specifies why the credit or debit note is issued. ZATCA requires it on every credit and debit note.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS ZATCA Sales Header - Field CIS ZATCA Note Reason - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2219479909 - Field 2579852884 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1192395785">
+          <source>Credit or debit note reason</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS ZATCA Sales Header - Field CIS ZATCA Note Reason - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2219479909 - Field 827258681 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1192395785">
+          <source>Specifies the posted sales invoice that this debit note adds to. ZATCA requires it on every debit note.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS ZATCA Sales Header - Field CIS ZATCA Orig. Invoice No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2219479909 - Field 827258681 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1192395785">
+          <source>Original invoice no.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS ZATCA Sales Header - Field CIS ZATCA Orig. Invoice No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3159172760 - Field 1168058806 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 809936682">
+          <source>ZATCA debit note</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS ZATCA Sales Inv. Header - Field CIS ZATCA Debit Note - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3159172760 - Field 2579852884 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 809936682">
+          <source>Credit or debit note reason</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS ZATCA Sales Inv. Header - Field CIS ZATCA Note Reason - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3159172760 - Field 827258681 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 809936682">
+          <source>Original invoice no.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS ZATCA Sales Inv. Header - Field CIS ZATCA Orig. Invoice No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3159172760 - Field 588223444 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 809936682">
+          <source>ZATCA status</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS ZATCA Sales Inv. Header - Field CIS ZATCA Status - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3106481788 - Field 2017747836 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4132487568">
+          <source>VATEX-SA code, required for categories Z, E and O.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS ZATCA VAT Posting Setup - Field CIS ZATCA Exemption Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3106481788 - Field 2017747836 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4132487568">
+          <source>ZATCA exemption reason code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS ZATCA VAT Posting Setup - Field CIS ZATCA Exemption Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3106481788 - Field 2017747836 - Method 2126772001 - NamedType 3170130204" size-unit="char" translate="yes" xml:space="preserve" al-object-target="TableExtension 3106481788">
+          <source>%1 is not a ZATCA exemption reason code. Use one of: E: %2. Z: %3. O: %4.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = entered code, %2/%3/%4 = codes for categories E, Z and O</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS ZATCA VAT Posting Setup - Field CIS ZATCA Exemption Code - Method OnValidate - NamedType UnknownCodeErr</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3106481788 - Field 2017747836 - Method 2126772001 - NamedType 1326211946" size-unit="char" translate="yes" xml:space="preserve" al-object-target="TableExtension 3106481788">
+          <source>%1 belongs to ZATCA VAT category %2, but this setup has category %3. Use one of: %4.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = exemption code, %2 = category of the code, %3 = category on the setup, %4 = codes for the setup category</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS ZATCA VAT Posting Setup - Field CIS ZATCA Exemption Code - Method OnValidate - NamedType WrongCategoryErr</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3106481788 - Field 717018003 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4132487568">
+          <source>ZATCA exemption reason</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS ZATCA VAT Posting Setup - Field CIS ZATCA Exemption Reason - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3106481788 - Field 717018003 - Method 2126772001 - NamedType 3762758130" size-unit="char" translate="yes" xml:space="preserve" al-object-target="TableExtension 3106481788">
+          <source>The reason for %1 must be ZATCA's standard text: %2</source>
+          <note from="Developer" annotates="general" priority="2">%1 = exemption code, %2 = standard text</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS ZATCA VAT Posting Setup - Field CIS ZATCA Exemption Reason - Method OnValidate - NamedType FixedTextErr</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3106481788 - Field 3431386753 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4132487568">
+          <source>S = standard rate, Z = zero rated, E = exempt, O = out of scope.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS ZATCA VAT Posting Setup - Field CIS ZATCA VAT Category - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3106481788 - Field 3431386753 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4132487568">
+          <source>ZATCA VAT category</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS ZATCA VAT Posting Setup - Field CIS ZATCA VAT Category - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3106481788 - Field 3431386753 - Method 2126772001 - NamedType 2580600744" size-unit="char" translate="yes" xml:space="preserve" al-object-target="TableExtension 3106481788">
+          <source>The ZATCA VAT category must be S, Z, E or O.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS ZATCA VAT Posting Setup - Field CIS ZATCA VAT Category - Method OnValidate - NamedType InvalidCategoryErr</note>
+        </trans-unit>
+        <trans-unit id="Enum 1771362587 - EnumValue 1090351696 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Active (production CSID)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum CIS ZATCA EGS Status - EnumValue Active - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1771362587 - EnumValue 2908127950 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Compliance checks passed</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum CIS ZATCA EGS Status - EnumValue Compliance Checked - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1771362587 - EnumValue 62252276 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Compliance CSID received</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum CIS ZATCA EGS Status - EnumValue Compliance CSID - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1771362587 - EnumValue 1481297009 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Expired</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum CIS ZATCA EGS Status - EnumValue Expired - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1771362587 - EnumValue 3691714121 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Key created</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum CIS ZATCA EGS Status - EnumValue Key Created - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1771362587 - EnumValue 4137051400 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>New</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum CIS ZATCA EGS Status - EnumValue New - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2162110883 - EnumValue 1065337893 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Production</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum CIS ZATCA Environment - EnumValue Production - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2162110883 - EnumValue 3957778759 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Developer portal sandbox</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum CIS ZATCA Environment - EnumValue Sandbox - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2162110883 - EnumValue 2341049317 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Simulation</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum CIS ZATCA Environment - EnumValue Simulation - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="EnumExtension 2646497017 - EnumValue 612082438 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 397551968">
+          <source>ZATCA UBL 2.1 (Saudi Arabia)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">EnumExtension CIS ZATCA Format - EnumValue CIS ZATCA UBL 2.1 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="EnumExtension 2033643193 - EnumValue 1008906048 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 1694972421">
+          <source>ZATCA Fatoora (Saudi Arabia)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">EnumExtension CIS ZATCA Service Integration - EnumValue CIS ZATCA Fatoora - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2929895761 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>GCC E-Invoicing administration</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet CIS E-INV ADMIN - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2020469547 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>GCC E-Invoicing posting user</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet CIS E-INV USER - Property Caption</note>
+        </trans-unit>
+      </group>
+    </body>
+  </file>
+</xliff>
