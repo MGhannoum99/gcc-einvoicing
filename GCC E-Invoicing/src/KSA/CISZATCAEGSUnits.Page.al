@@ -74,6 +74,23 @@ page 70827576 "CIS ZATCA EGS Units"
                     Onboarding.RunComplianceChecks(Rec);
                 end;
             }
+            action(RenewCsid)
+            {
+                Caption = 'Renew production CSID';
+                ToolTip = 'Renew the production CSID before it expires, with a new OTP from the Fatoora portal. The current CSID keeps working until ZATCA issues the new one.';
+                Image = Refresh;
+
+                trigger OnAction()
+                var
+                    Onboarding: Codeunit "CIS ZATCA Onboarding";
+                    OtpDialog: Page "CIS ZATCA OTP Dialog";
+                begin
+                    if OtpDialog.RunModal() <> Action::OK then
+                        exit;
+                    Onboarding.RenewProductionCsid(Rec, OtpDialog.GetOtp());
+                    CurrPage.Update(false);
+                end;
+            }
             action(DownloadComplianceRequest)
             {
                 Caption = 'Download compliance test request';
@@ -105,6 +122,18 @@ page 70827576 "CIS ZATCA EGS Units"
 
     var
         NotOnboarded: Boolean;
+
+    trigger OnOpenPage()
+    var
+        EGSUnit: Record "CIS ZATCA EGS Unit";
+    begin
+        // Units whose production certificate has passed its end date show as Expired.
+        EGSUnit.SetRange(Status, EGSUnit.Status::Active);
+        if EGSUnit.FindSet(true) then
+            repeat
+                EGSUnit.MarkExpiredIfNeeded();
+            until EGSUnit.Next() = 0;
+    end;
 
     trigger OnAfterGetRecord()
     begin

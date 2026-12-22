@@ -23,6 +23,7 @@ codeunit 70827591 "CIS ZATCA Format" implements "E-Document"
         UnsupportedDocErr: Label 'ZATCA e-invoices support posted sales invoices and credit memos only.';
         NoEgsErr: Label 'Choose a default EGS unit in ZATCA Setup before posting.';
         EgsNotActiveErr: Label 'EGS unit %1 has no production CSID yet. Finish onboarding in the ZATCA setup guide.', Comment = '%1 = EGS unit code';
+        EgsExpiredErr: Label 'The production CSID of EGS unit %1 expired on %2. Create a new signing key and onboard the unit again with a new OTP, or choose another default EGS unit.', Comment = '%1 = EGS unit code, %2 = expiry date and time';
         NoteReasonErr: Label 'Enter the ZATCA note reason on the credit memo, for example Goods returned. ZATCA requires it on every credit note.';
         DebitNoteReasonErr: Label 'Enter the ZATCA note reason on the debit note, for example Price increase. ZATCA requires it on every debit note.';
         DebitNoteNoOrigErr: Label 'Fill in Original invoice no. with the invoice this debit note adds to. ZATCA requires it on every debit note.';
@@ -131,6 +132,8 @@ codeunit 70827591 "CIS ZATCA Format" implements "E-Document"
         EGSUnit.Get(Setup."Default EGS Unit");
         if EGSUnit.Status <> EGSUnit.Status::Active then
             Error(EgsNotActiveErr, EGSUnit.Code);
+        if EGSUnit.IsCertificateExpired() then
+            Error(EgsExpiredErr, EGSUnit.Code, EGSUnit."Certificate Expires On");
         EGSUnit.CheckEnvironment();
         TempHeader.ICV := EGSUnit."Last ICV" + 1;
         TempHeader.PIH := EGSUnit."Last Invoice Hash";
