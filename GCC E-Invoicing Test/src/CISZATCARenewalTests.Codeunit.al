@@ -35,7 +35,7 @@ codeunit 70828075 "CIS ZATCA Renewal Tests"
         Assert.AreEqual(CertificateATxt, EGSUnit.GetCertificate(true), 'Setup: certificate A should be stored.');
 
         // [WHEN] ZATCA's new certificate B is stored
-        Secret := 'test-secret-b';
+        Secret := SecretStrSubstNo('test-secret-b');
         Onboarding.StoreProductionCsid(EGSUnit, CertificateBTxt, Secret);
 
         // [THEN] the database holds certificate B with its issue date and serial number
