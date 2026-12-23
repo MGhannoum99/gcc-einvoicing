@@ -91,11 +91,8 @@ codeunit 70827593 "CIS ZATCA Onboarding"
         EGSUnit.CheckEnvironment();
         Setup.GetRecordOnce();
         ApiClient.RequestProductionCsid(Setup, EncodeToken(EGSUnit.GetCertificate(false)), EGSUnit.GetCsidSecret(false), EGSUnit."Compliance Request ID", RequestId, Token, Secret);
-        EGSUnit.SetCertificate(true, DecodeToken(Token));
-        EGSUnit.SetCsidSecret(true, Secret);
-        EGSUnit.UpdateCertificateExpiry(DecodeToken(Token));
         EGSUnit.Status := EGSUnit.Status::Active;
-        EGSUnit.Modify();
+        StoreProductionCsid(EGSUnit, DecodeToken(Token), Secret);
         Message(ProductionCsidMsg, EGSUnit.Code);
     end;
 
@@ -168,13 +165,30 @@ codeunit 70827593 "CIS ZATCA Onboarding"
 
     local procedure ReplaceProductionCsid(var EGSUnit: Record "CIS ZATCA EGS Unit"; Token: Text; Secret: SecretText)
     begin
-        // Only now replace the certificate and secret: ZATCA has issued the new production CSID.
-        EGSUnit.SetCertificate(true, DecodeToken(Token));
-        EGSUnit.SetCsidSecret(true, Secret);
-        EGSUnit.UpdateCertificateExpiry(DecodeToken(Token));
-        EGSUnit."Renewal Pending" := false;
-        EGSUnit.Modify();
+        StoreProductionCsid(EGSUnit, DecodeToken(Token), Secret);
         Message(RenewedMsg, EGSUnit.Code, EGSUnit."Certificate Expires On");
+    end;
+
+    /// <summary>
+    /// Stores a production CSID that ZATCA has just issued, and checks it was stored. The certificate goes in
+    /// first and is read back from the database; only then is the secret replaced. If the certificate did not
+    /// stick, the error rolls back and the unit keeps its previous certificate and secret, which still match.
+    /// (The EGS02 renewal of 23 Dec stored the new secret next to the old certificate: a CalcFields on the
+    /// certificate between SetCertificate and Modify brought the old value back, and ZATCA answered 401.)
+    /// </summary>
+    procedure StoreProductionCsid(var EGSUnit: Record "CIS ZATCA EGS Unit"; CertificateBase64: Text; Secret: SecretText)
+    var
+        CertificateNotStoredErr: Label 'The new production certificate of EGS unit %1 could not be stored, so nothing was changed and the unit keeps its current CSID. Contact your partner before you request it again.', Comment = '%1 = EGS unit code';
+    begin
+        EGSUnit.UpdateCertificateExpiry(CertificateBase64);
+        EGSUnit."Renewal Pending" := false;
+        // Write the BLOB right before Modify: a CalcFields on it in between would bring back the stored value.
+        EGSUnit.SetCertificate(true, CertificateBase64);
+        EGSUnit.Modify();
+        EGSUnit.Get(EGSUnit.Code);
+        if EGSUnit.GetCertificate(true) <> CertificateBase64 then
+            Error(CertificateNotStoredErr, EGSUnit.Code);
+        EGSUnit.SetCsidSecret(true, Secret);
     end;
 
     /// <summary>Called by the compliance-check step once ZATCA accepts every required test document.</summary>
