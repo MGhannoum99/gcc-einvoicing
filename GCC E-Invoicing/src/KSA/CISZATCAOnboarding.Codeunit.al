@@ -25,6 +25,7 @@ codeunit 70827593 "CIS ZATCA Onboarding"
         ComplianceCsidMsg: Label 'EGS unit %1 received its compliance CSID. Next, run the compliance checks.', Comment = '%1 = EGS unit code';
         ProductionCsidMsg: Label 'EGS unit %1 received its production CSID and is now active. You can send invoices to ZATCA.', Comment = '%1 = EGS unit code';
         WrongComplianceStatusErr: Label 'EGS unit %1 must have status %2 or %3 for this step. Current status: %4.', Comment = '%1 = code, %2 and %3 = allowed statuses, %4 = current status';
+        RenewedMsg: Label 'EGS unit %1 has a renewed production CSID, valid until %2. Invoicing continues with the same invoice counter.', Comment = '%1 = EGS unit code, %2 = new expiry date and time';
         WrongStatusErr: Label 'EGS unit %1 must have status %2 for this step. Current status: %3.', Comment = '%1 = code, %2 = expected status, %3 = current status';
 
     procedure CreateKey(var EGSUnit: Record "CIS ZATCA EGS Unit")
@@ -36,6 +37,7 @@ codeunit 70827593 "CIS ZATCA Onboarding"
         KeyInUseErr: Label 'EGS unit %1 already has status %2. A new signing key would no longer match its certificate, so it would have to be onboarded again with a new OTP. To onboard in another environment, create a new EGS unit instead.', Comment = '%1 = code, %2 = status';
         ReplaceExpiredKeyQst: Label 'EGS unit %1 has expired. Create a new signing key? It must then be onboarded again with a new OTP.', Comment = '%1 = code';
     begin
+        EGSUnit.MarkExpiredIfNeeded();
         // A new key makes the unit's certificate useless, so only allow it before onboarding or after expiry.
         if EGSUnit.Status in [EGSUnit.Status::"Compliance CSID", EGSUnit.Status::"Compliance Checked", EGSUnit.Status::Active] then
             Error(KeyInUseErr, EGSUnit.Code, EGSUnit.Status);
@@ -95,6 +97,48 @@ codeunit 70827593 "CIS ZATCA Onboarding"
         EGSUnit.Status := EGSUnit.Status::Active;
         EGSUnit.Modify();
         Message(ProductionCsidMsg, EGSUnit.Code);
+    end;
+
+    /// <summary>
+    /// Renews the production CSID of an active unit before it expires: a new CSR (same signing key) goes to
+    /// PATCH /production/csids with the taxpayer's OTP, authenticated with the current production CSID.
+    /// The current certificate and secret stay in place until ZATCA returns the new ones, so a failed
+    /// renewal does not stop invoicing. The ICV and PIH chain continue unchanged.
+    /// </summary>
+    procedure RenewProductionCsid(var EGSUnit: Record "CIS ZATCA EGS Unit"; Otp: Text)
+    var
+        Setup: Record "CIS ZATCA Setup";
+        CompanyInformation: Record "Company Information";
+        KeyVault: Codeunit "CIS Key Vault Client";
+        Csr: Codeunit "CIS ZATCA CSR";
+        ApiClient: Codeunit "CIS ZATCA API Client";
+        RequestId: Text;
+        Token: Text;
+        Secret: SecretText;
+        ExpiredErr: Label 'The production CSID of EGS unit %1 has expired, and ZATCA only renews a CSID that is still valid. Create a new signing key and onboard the unit again with a new OTP.', Comment = '%1 = EGS unit code';
+        NoOtpErr: Label 'Enter the OTP from the Fatoora portal to renew the CSID.';
+    begin
+        if EGSUnit.MarkExpiredIfNeeded() then begin
+            Commit();
+            Error(ExpiredErr, EGSUnit.Code);
+        end;
+        CheckStatus(EGSUnit, EGSUnit.Status::Active);
+        EGSUnit.CheckEnvironment();
+        if DelChr(Otp, '=', ' ') = '' then
+            Error(NoOtpErr);
+        Setup.GetRecordOnce();
+        CompanyInformation.Get();
+        InitKeyVault(Setup, KeyVault);
+        ApiClient.RenewProductionCsid(Setup, Otp,
+            Csr.BuildForApi(EGSUnit, CompanyInformation."VAT Registration No.", Setup."Seller Name", EGSUnit.Code, KeyVault),
+            EncodeToken(EGSUnit.GetCertificate(true)), EGSUnit.GetCsidSecret(true),
+            RequestId, Token, Secret);
+        // Only now replace the certificate and secret: ZATCA has issued the new ones.
+        EGSUnit.SetCertificate(true, DecodeToken(Token));
+        EGSUnit.SetCsidSecret(true, Secret);
+        EGSUnit.UpdateCertificateExpiry();
+        EGSUnit.Modify();
+        Message(RenewedMsg, EGSUnit.Code, EGSUnit."Certificate Expires On");
     end;
 
     /// <summary>Called by the compliance-check step once ZATCA accepts every required test document.</summary>

@@ -16,6 +16,7 @@ codeunit 70827592 "CIS ZATCA Integration" implements IDocumentSender, IDocumentR
     Access = Internal;
 
     var
+        EgsExpiredErr: Label 'The production CSID of EGS unit %1 expired on %2, so ZATCA will not accept this document. Onboard a new EGS unit, make it the default and create the e-document again.', Comment = '%1 = EGS unit code, %2 = expiry date and time';
         NoSubmissionErr: Label 'No ZATCA data was found for this e-document. Re-create the e-document.';
         RejectedErr: Label 'ZATCA rejected the document (HTTP %1): %2', Comment = '%1 = status code, %2 = ZATCA validation messages';
 
@@ -41,6 +42,8 @@ codeunit 70827592 "CIS ZATCA Integration" implements IDocumentSender, IDocumentR
         Setup.GetRecordOnce();
         EGSUnit.Get(Submission."EGS Unit Code");
         EGSUnit.CheckEnvironment();
+        if EGSUnit.IsCertificateExpired() then
+            Error(EgsExpiredErr, EGSUnit.Code, EGSUnit."Certificate Expires On");
         TempBlob := SendContext.GetTempBlob();
         TempBlob.CreateInStream(InStr, TextEncoding::UTF8);
         InvoiceXmlBase64 := Base64Convert.ToBase64(InStr);
