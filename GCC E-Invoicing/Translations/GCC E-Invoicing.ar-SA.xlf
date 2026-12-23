@@ -459,6 +459,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA EGS Unit - Field Production Certificate - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 4024522165 - Field 3220527931 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Renewal in progress</source>
+          <target state="translated">التجديد قيد التنفيذ</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA EGS Unit - Field Renewal Pending - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 4024522165 - Field 87640997 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Format 1-&lt;solution name&gt;|2-&lt;model or version&gt;|3-&lt;serial&gt;, for example 1-CIS|2-BC|3-&lt;unique id&gt;.</source>
           <target state="translated">الصيغة 1-&lt;اسم الحل&gt;|2-&lt;الطراز أو الإصدار&gt;|3-&lt;الرقم التسلسلي&gt;، مثل 1-CIS|2-BC|3-&lt;معرّف فريد&gt;.</target>
@@ -849,6 +855,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS ZATCA Onboarding - Method RenewProductionCsid - NamedType NoOtpErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 3508046761 - Method 3541609495 - NamedType 283050919" size-unit="char" translate="yes" xml:space="preserve">
+          <source>ZATCA did not accept all compliance documents for the renewal. EGS unit %1 keeps its current production CSID, so invoicing continues. Run Renew production CSID again to retry the checks without a new OTP.\%2</source>
+          <target state="translated">لم تقبل الهيئة جميع مستندات الامتثال الخاصة بالتجديد. تحتفظ وحدة EGS %1 بشهادة CSID الحالية للإنتاج، لذا تستمر الفوترة. شغّل تجديد شهادة CSID للإنتاج مرة أخرى لإعادة الفحوصات دون رمز OTP جديد.\%2</target>
+          <note from="Developer" annotates="general" priority="2">%1 = EGS unit code, %2 = one line per document</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS ZATCA Onboarding - Method RenewProductionCsid - NamedType RenewalChecksFailedErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 2614307209 - NamedType 1410247531" size-unit="char" translate="yes" xml:space="preserve">
           <source>QR code field %1 is longer than 255 bytes.</source>
           <target state="translated">حقل رمز الاستجابة السريعة %1 أطول من 255 بايت.</target>
@@ -951,6 +963,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA EGS Units - Control Organization Unit - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 2950041548 - Control 3220527931 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies that ZATCA has issued a compliance CSID for a renewal and the unit still has to pass the compliance checks and get the new production CSID. The current production CSID stays in use until then. Run Renew production CSID again to continue without a new OTP.</source>
+          <target state="translated">يحدد أن الهيئة أصدرت شهادة CSID للامتثال لأجل التجديد، وأن الوحدة ما زال عليها اجتياز فحوصات الامتثال والحصول على شهادة CSID الجديدة للإنتاج. تبقى شهادة CSID الحالية للإنتاج مستخدمة حتى ذلك الحين. شغّل تجديد شهادة CSID للإنتاج مرة أخرى للمتابعة دون رمز OTP جديد.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA EGS Units - Control Renewal Pending - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 2950041548 - Control 87640997 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the EGS serial number sent to ZATCA.</source>
           <target state="translated">يحدد الرقم التسلسلي لوحدة EGS المرسل إلى الهيئة.</target>
@@ -1024,8 +1042,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA EGS Units - Action ProductionCsid - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2950041548 - Action 2671694618 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Renew the production CSID before it expires, with a new OTP from the Fatoora portal. The current CSID keeps working until ZATCA issues the new one.</source>
-          <target state="translated">جدّد شهادة CSID للإنتاج قبل انتهاء صلاحيتها برمز OTP جديد من بوابة فاتورة. تبقى الشهادة الحالية صالحة حتى تصدر الهيئة الشهادة الجديدة.</target>
+          <source>Renew the production CSID before it expires, with a new OTP from the Fatoora portal. ZATCA first issues a compliance CSID, so the compliance checks run again before the new production CSID is stored. The current CSID keeps working until then.</source>
+          <target state="translated">جدّد شهادة CSID للإنتاج قبل انتهاء صلاحيتها برمز OTP جديد من بوابة فاتورة. تصدر الهيئة أولاً شهادة CSID للامتثال، لذا تُشغَّل فحوصات الامتثال مجدداً قبل حفظ شهادة CSID الجديدة للإنتاج. تبقى الشهادة الحالية صالحة حتى ذلك الحين.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA EGS Units - Action RenewCsid - Property ToolTip</note>
         </trans-unit>
