@@ -100,10 +100,13 @@ codeunit 70827593 "CIS ZATCA Onboarding"
     end;
 
     /// <summary>
-    /// Renews the production CSID of an active unit before it expires: a new CSR (same signing key) goes to
-    /// PATCH /production/csids with the taxpayer's OTP, authenticated with the current production CSID.
-    /// The current certificate and secret stay in place until ZATCA returns the new ones, so a failed
-    /// renewal does not stop invoicing. The ICV and PIH chain continue unchanged.
+    /// Renews the production CSID of an active unit before it expires (guideline 3.2.2): a new CSR (same
+    /// signing key) goes to PATCH /production/csids with the taxpayer's OTP, authenticated with the current
+    /// production CSID. ZATCA answers HTTP 428 NOT_COMPLIANT with a compliance CSID, so the unit then passes
+    /// the compliance checks with it and requests the production CSID, as in first onboarding.
+    /// The unit stays Active on its current certificate the whole time, so invoicing continues, and the ICV
+    /// and PIH chain continue unchanged. The compliance CSID is kept with "Renewal Pending", so if a later
+    /// step fails, running the action again resumes without a new OTP.
     /// </summary>
     procedure RenewProductionCsid(var EGSUnit: Record "CIS ZATCA EGS Unit"; Otp: Text)
     var
@@ -112,11 +115,15 @@ codeunit 70827593 "CIS ZATCA Onboarding"
         KeyVault: Codeunit "CIS Key Vault Client";
         Csr: Codeunit "CIS ZATCA CSR";
         ApiClient: Codeunit "CIS ZATCA API Client";
+        Summary: TextBuilder;
         RequestId: Text;
         Token: Text;
         Secret: SecretText;
+        NeedsComplianceChecks: Boolean;
+        GatewayDown: Boolean;
         ExpiredErr: Label 'The production CSID of EGS unit %1 has expired, and ZATCA only renews a CSID that is still valid. Create a new signing key and onboard the unit again with a new OTP.', Comment = '%1 = EGS unit code';
         NoOtpErr: Label 'Enter the OTP from the Fatoora portal to renew the CSID.';
+        RenewalChecksFailedErr: Label 'ZATCA did not accept all compliance documents for the renewal. EGS unit %1 keeps its current production CSID, so invoicing continues. Run Renew production CSID again to retry the checks without a new OTP.\%2', Comment = '%1 = EGS unit code, %2 = one line per document';
     begin
         if EGSUnit.MarkExpiredIfNeeded() then begin
             Commit();
@@ -124,19 +131,48 @@ codeunit 70827593 "CIS ZATCA Onboarding"
         end;
         CheckStatus(EGSUnit, EGSUnit.Status::Active);
         EGSUnit.CheckEnvironment();
-        if DelChr(Otp, '=', ' ') = '' then
-            Error(NoOtpErr);
         Setup.GetRecordOnce();
-        CompanyInformation.Get();
         InitKeyVault(Setup, KeyVault);
-        ApiClient.RenewProductionCsid(Setup, Otp,
-            Csr.BuildForApi(EGSUnit, CompanyInformation."VAT Registration No.", Setup."Seller Name", EGSUnit.Code, KeyVault),
-            EncodeToken(EGSUnit.GetCertificate(true)), EGSUnit.GetCsidSecret(true),
-            RequestId, Token, Secret);
-        // Only now replace the certificate and secret: ZATCA has issued the new ones.
+
+        if not EGSUnit."Renewal Pending" then begin
+            if DelChr(Otp, '=', ' ') = '' then
+                Error(NoOtpErr);
+            CompanyInformation.Get();
+            ApiClient.RenewProductionCsid(Setup, Otp,
+                Csr.BuildForApi(EGSUnit, CompanyInformation."VAT Registration No.", Setup."Seller Name", EGSUnit.Code, KeyVault),
+                EncodeToken(EGSUnit.GetCertificate(true)), EGSUnit.GetCsidSecret(true),
+                RequestId, Token, Secret, NeedsComplianceChecks);
+            if not NeedsComplianceChecks then begin
+                ReplaceProductionCsid(EGSUnit, Token, Secret);
+                exit;
+            end;
+            // A compliance CSID for the renewal. Keep it (the OTP is used up) and leave the production slot alone.
+            EGSUnit."Compliance Request ID" := CopyStr(RequestId, 1, MaxStrLen(EGSUnit."Compliance Request ID"));
+            EGSUnit.SetCertificate(false, DecodeToken(Token));
+            EGSUnit.SetCsidSecret(false, Secret);
+            EGSUnit."Renewal Pending" := true;
+            EGSUnit.Modify();
+            Commit();
+        end;
+
+        if not SendComplianceDocuments(Setup, EGSUnit, KeyVault, Summary, GatewayDown) then
+            if GatewayDown then
+                Error(GatewayDownErr, Summary.ToText())
+            else
+                Error(RenewalChecksFailedErr, EGSUnit.Code, Summary.ToText());
+
+        Clear(ApiClient);
+        ApiClient.RequestProductionCsid(Setup, EncodeToken(EGSUnit.GetCertificate(false)), EGSUnit.GetCsidSecret(false), EGSUnit."Compliance Request ID", RequestId, Token, Secret);
+        ReplaceProductionCsid(EGSUnit, Token, Secret);
+    end;
+
+    local procedure ReplaceProductionCsid(var EGSUnit: Record "CIS ZATCA EGS Unit"; Token: Text; Secret: SecretText)
+    begin
+        // Only now replace the certificate and secret: ZATCA has issued the new production CSID.
         EGSUnit.SetCertificate(true, DecodeToken(Token));
         EGSUnit.SetCsidSecret(true, Secret);
         EGSUnit.UpdateCertificateExpiry();
+        EGSUnit."Renewal Pending" := false;
         EGSUnit.Modify();
         Message(RenewedMsg, EGSUnit.Code, EGSUnit."Certificate Expires On");
     end;
@@ -163,10 +199,6 @@ codeunit 70827593 "CIS ZATCA Onboarding"
         Readiness: Codeunit "CIS ZATCA Readiness";
         Summary: TextBuilder;
         Issues: List of [Text];
-        Pih: Text;
-        Icv: Integer;
-        TypeIndex: Integer;
-        TypePosition: Integer;
         AllPassed: Boolean;
         GatewayDown: Boolean;
     begin
@@ -177,6 +209,26 @@ codeunit 70827593 "CIS ZATCA Onboarding"
                 exit;
         Setup.GetRecordOnce();
         InitKeyVault(Setup, KeyVault);
+        AllPassed := SendComplianceDocuments(Setup, EGSUnit, KeyVault, Summary, GatewayDown);
+        if GatewayDown then
+            Error(GatewayDownErr, Summary.ToText());
+        if not AllPassed then
+            Error(ComplianceFailedErr, Summary.ToText());
+        MarkComplianceChecked(EGSUnit);
+        Message(CompliancePassedMsg, Summary.ToText());
+    end;
+
+    /// <summary>
+    /// Sends the sample documents (invoice, credit note, debit note for each invoice type the unit issues)
+    /// signed with the unit's compliance CSID. They use their own ICV and PIH chain. Returns true if all passed.
+    /// </summary>
+    local procedure SendComplianceDocuments(Setup: Record "CIS ZATCA Setup"; EGSUnit: Record "CIS ZATCA EGS Unit"; KeyVault: Codeunit "CIS Key Vault Client"; var Summary: TextBuilder; var GatewayDown: Boolean) AllPassed: Boolean
+    var
+        Pih: Text;
+        Icv: Integer;
+        TypeIndex: Integer;
+        TypePosition: Integer;
+    begin
         AllPassed := true;
         Pih := InitialPihTxt;
         // Invoice Types: first digit standard, second digit simplified.
@@ -191,11 +243,7 @@ codeunit 70827593 "CIS ZATCA Onboarding"
                             AllPassed := false;
                     end;
         if GatewayDown then
-            Error(GatewayDownErr, Summary.ToText());
-        if not AllPassed then
-            Error(ComplianceFailedErr, Summary.ToText());
-        MarkComplianceChecked(EGSUnit);
-        Message(CompliancePassedMsg, Summary.ToText());
+            AllPassed := false;
     end;
 
     local procedure SendComplianceDocument(Setup: Record "CIS ZATCA Setup"; EGSUnit: Record "CIS ZATCA EGS Unit"; KeyVault: Codeunit "CIS Key Vault Client"; Simplified: Boolean; TypeIndex: Integer; Icv: Integer; var Pih: Text; var Summary: TextBuilder; var GatewayDown: Boolean): Boolean

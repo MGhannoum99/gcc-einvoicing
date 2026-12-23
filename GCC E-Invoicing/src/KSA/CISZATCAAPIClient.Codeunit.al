@@ -46,13 +46,27 @@ codeunit 70827587 "CIS ZATCA API Client"
         ReadCsidResponse(Response, RequestId, BinarySecurityToken, Secret);
     end;
 
-    procedure RenewProductionCsid(Setup: Record "CIS ZATCA Setup"; Otp: Text; CsrForApi: Text; ProductionToken: Text; ProductionSecret: SecretText; var RequestId: Text; var BinarySecurityToken: Text; var Secret: SecretText)
+    /// <summary>
+    /// PATCH /production/csids. ZATCA answers HTTP 428 with dispositionMessage NOT_COMPLIANT and a new
+    /// CSID that is only a compliance CSID: the unit must pass the compliance checks with it and then
+    /// request the production CSID with its requestID, as in first onboarding. NeedsComplianceChecks
+    /// tells the caller which case it got; HTTP 200 means the production CSID was issued directly.
+    /// </summary>
+    procedure RenewProductionCsid(Setup: Record "CIS ZATCA Setup"; Otp: Text; CsrForApi: Text; ProductionToken: Text; ProductionSecret: SecretText; var RequestId: Text; var BinarySecurityToken: Text; var Secret: SecretText; var NeedsComplianceChecks: Boolean)
     var
         Body: JsonObject;
         Response: JsonObject;
+        Path: Text;
     begin
+        Path := '/production/csids';
         Body.Add('csr', CsrForApi);
-        Response := Send(Setup, 'PATCH', '/production/csids', Body, Otp, ProductionToken, false, '', true, ProductionSecret);
+        Response := Send(Setup, 'PATCH', Path, Body, Otp, ProductionToken, false, '', false, ProductionSecret);
+        if not (LastStatusCode in [200, 428]) or not Response.Contains('secret') then
+            if IsTransient(LastStatusCode) then
+                Error(RateLimitedErr, Path, LastStatusCode)
+            else
+                Error(ApiErr, LastStatusCode, Path, RedactCredentials(LastResponseText));
+        NeedsComplianceChecks := (LastStatusCode = 428) or (TextValue(Response, 'dispositionMessage') = 'NOT_COMPLIANT');
         ReadCsidResponse(Response, RequestId, BinarySecurityToken, Secret);
     end;
 
@@ -93,6 +107,37 @@ codeunit 70827587 "CIS ZATCA API Client"
         Body.Add('uuid', Uuid);
         Body.Add('invoice', InvoiceXmlBase64);
         exit(Body);
+    end;
+
+    local procedure TextValue(Response: JsonObject; Name: Text): Text
+    var
+        Token: JsonToken;
+    begin
+        if Response.Get(Name, Token) then
+            if Token.IsValue() then
+                if not Token.AsValue().IsNull() then
+                    exit(Token.AsValue().AsText());
+    end;
+
+    /// <summary>
+    /// CSID answers carry the CSID secret and token. Error messages are shown on screen and can reach
+    /// telemetry, so both are masked before a response is put into an error.
+    /// </summary>
+    procedure RedactCredentials(ResponseText: Text): Text
+    var
+        Response: JsonObject;
+        Mask: JsonValue;
+        Name: Text;
+        Masked: Text;
+    begin
+        if not Response.ReadFrom(ResponseText) then
+            exit(ResponseText);
+        Mask.SetValue('***');
+        foreach Name in Response.Keys() do
+            if LowerCase(Name) in ['secret', 'binarysecuritytoken'] then
+                Response.Replace(Name, Mask);
+        Response.WriteTo(Masked);
+        exit(Masked);
     end;
 
     local procedure ReadCsidResponse(Response: JsonObject; var RequestId: Text; var BinarySecurityToken: Text; var Secret: SecretText)
@@ -138,7 +183,7 @@ codeunit 70827587 "CIS ZATCA API Client"
             if IsTransient(LastStatusCode) then
                 Error(RateLimitedErr, Path, LastStatusCode)
             else
-                Error(ApiErr, LastStatusCode, Path, LastResponseText);
+                Error(ApiErr, LastStatusCode, Path, RedactCredentials(LastResponseText));
         if LastResponseText <> '' then
             if Result.ReadFrom(LastResponseText) then;
         exit(Result);
