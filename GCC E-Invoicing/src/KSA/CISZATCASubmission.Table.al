@@ -55,7 +55,8 @@ table 70827579 "CIS ZATCA Submission"
     /// Lets a document that ZATCA never accepted be signed again by the current default EGS unit, for example when
     /// its unit can no longer sign in (HTTP 401). The earlier signed XML is kept in Earlier Signed XML for audit; the
     /// next export (Recreate Document on the e-document) signs it with the default unit's next counter value.
-    /// A document ZATCA cleared or reported can never be released.
+    /// A document ZATCA cleared or reported can never be released, nor one whose outcome is unknown (timeout,
+    /// outage, no answer), because ZATCA may have accepted it without the app getting the reply.
     /// </summary>
     procedure ReleaseForDefaultUnit()
     var
@@ -65,12 +66,16 @@ table 70827579 "CIS ZATCA Submission"
         OutStr: OutStream;
         AcceptedErr: Label 'ZATCA already accepted document %1 (%2, HTTP %3). An accepted document must never be signed again.', Comment = '%1 = document no., %2 = ZATCA status, %3 = HTTP status';
         SameUnitErr: Label 'Document %1 was signed by EGS unit %2, which is still the default EGS unit. Make a working EGS unit the default in ZATCA Setup first.', Comment = '%1 = document no., %2 = EGS unit code';
+        UnknownOutcomeErr: Label 'ZATCA''s answer for document %1 does not prove it was refused (HTTP %2). After a timeout, an outage or no answer, ZATCA may still have accepted it, and signing it again could submit the invoice twice. Send it again with its own EGS unit first; only a rejection (HTTP 400) or a sign-in failure (HTTP 401 or 403) allows signing it again.', Comment = '%1 = document no., %2 = HTTP status';
         NotSignedErr: Label 'Document %1 has not been signed yet, so there is nothing to release.', Comment = '%1 = document no.';
         ReleaseQst: Label 'Document %1 was signed by EGS unit %2 with counter %3 and was not accepted by ZATCA (HTTP %4). Sign it again with EGS unit %5? The earlier signed XML is kept for audit. Then run Recreate Document and Send Document on the e-document.', Comment = '%1 = document no., %2 = old unit, %3 = old counter, %4 = HTTP status, %5 = default unit';
         EarlierTxt: Label '%1 counter %2, HTTP %3, released %4 by %5', Comment = '%1 = EGS unit, %2 = counter, %3 = HTTP status, %4 = date and time, %5 = user', Locked = true;
     begin
         if (UpperCase("ZATCA Status") in ['CLEARED', 'REPORTED']) or ("HTTP Status" in [200, 202]) then
             Error(AcceptedErr, "Document No.", "ZATCA Status", "HTTP Status");
+        // Only answers that prove ZATCA did not accept the document: a rejection or a failed sign-in.
+        if not ("HTTP Status" in [400, 401, 403]) then
+            Error(UnknownOutcomeErr, "Document No.", "HTTP Status");
         CalcFields("Signed XML");
         if not "Signed XML".HasValue() then
             Error(NotSignedErr, "Document No.");

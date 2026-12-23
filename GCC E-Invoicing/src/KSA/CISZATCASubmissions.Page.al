@@ -62,7 +62,7 @@ page 70827578 "CIS ZATCA Submissions"
             action(SignAgain)
             {
                 Caption = 'Sign again with default EGS unit';
-                ToolTip = 'For a document ZATCA did not accept because its EGS unit cannot sign in or send, let the current default EGS unit sign it again. Afterwards, run Recreate Document and Send Document on the e-document. Documents ZATCA accepted cannot be signed again.';
+                ToolTip = 'For a document ZATCA refused (HTTP 400) or whose EGS unit could not sign in (HTTP 401 or 403), let the current default EGS unit sign it again. Afterwards, run Recreate Document and Send Document on the e-document. Documents ZATCA accepted, or whose outcome is unknown, cannot be signed again.';
                 Image = Signature;
 
                 trigger OnAction()

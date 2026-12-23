@@ -70,6 +70,24 @@ codeunit 70828076 "CIS ZATCA Resign Tests"
         Assert.ExpectedError('still the default EGS unit');
     end;
 
+    [Test]
+    procedure UnknownOutcomeIsNotReleased()
+    var
+        Submission: Record "CIS ZATCA Submission";
+    begin
+        // [GIVEN] a document whose send timed out or hit an outage (no answer, or 503)
+        CreateSubmission(Submission, -4, '', 0);
+        SetDefaultUnit(NewUnitTxt);
+
+        // [WHEN] it is released [THEN] it is refused: ZATCA may have accepted it
+        asserterror Submission.ReleaseForDefaultUnit();
+        Assert.ExpectedError('does not prove it was refused');
+
+        CreateSubmission(Submission, -5, '', 503);
+        asserterror Submission.ReleaseForDefaultUnit();
+        Assert.ExpectedError('does not prove it was refused');
+    end;
+
     local procedure CreateSubmission(var Submission: Record "CIS ZATCA Submission"; EntryNo: Integer; ZatcaStatus: Text; HttpStatus: Integer)
     var
         OutStr: OutStream;
