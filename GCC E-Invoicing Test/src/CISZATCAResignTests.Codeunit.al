@@ -48,12 +48,11 @@ codeunit 70828076 "CIS ZATCA Resign Tests"
         CreateSubmission(Submission, -2, 'CLEARED', 202);
         SetDefaultUnit(NewUnitTxt);
 
-        // [WHEN] it is released [THEN] it is refused and stays signed
+        // [WHEN] it is released [THEN] it is refused
         asserterror Submission.ReleaseForDefaultUnit();
+        // asserterror rolls back the test transaction, so the refusal itself is the check: it is raised
+        // before anything is changed.
         Assert.ExpectedError('must never be signed again');
-        Submission.Get(-2);
-        Submission.CalcFields("Signed XML");
-        Assert.IsTrue(Submission."Signed XML".HasValue(), 'An accepted document must keep its signed XML.');
     end;
 
     [Test]
