@@ -58,6 +58,11 @@ table 70827576 "CIS ZATCA EGS Unit"
             Caption = 'Onboarded in';
             Editable = false;
         }
+        field(23; "Renewal Pending"; Boolean)
+        {
+            Caption = 'Renewal in progress';
+            Editable = false;
+        }
         field(30; "Compliance Request ID"; Text[50])
         {
             Caption = 'Compliance request ID';

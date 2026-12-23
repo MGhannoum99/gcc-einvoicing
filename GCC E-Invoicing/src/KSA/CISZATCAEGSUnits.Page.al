@@ -24,6 +24,7 @@ page 70827576 "CIS ZATCA EGS Units"
                 field(Environment; Rec.Environment) { ToolTip = 'Specifies the Fatoora environment this EGS unit got its CSIDs from. Its certificates only work there. It is filled in when the compliance CSID is requested.'; HideValue = NotOnboarded; }
                 field("Last ICV"; Rec."Last ICV") { ToolTip = 'Specifies the last invoice counter value used.'; }
                 field("Certificate Expires On"; Rec."Certificate Expires On") { ToolTip = 'Specifies when the production CSID expires.'; }
+                field("Renewal Pending"; Rec."Renewal Pending") { ToolTip = 'Specifies that ZATCA has issued a compliance CSID for a renewal and the unit still has to pass the compliance checks and get the new production CSID. The current production CSID stays in use until then. Run Renew production CSID again to continue without a new OTP.'; }
             }
         }
     }
@@ -77,7 +78,7 @@ page 70827576 "CIS ZATCA EGS Units"
             action(RenewCsid)
             {
                 Caption = 'Renew production CSID';
-                ToolTip = 'Renew the production CSID before it expires, with a new OTP from the Fatoora portal. The current CSID keeps working until ZATCA issues the new one.';
+                ToolTip = 'Renew the production CSID before it expires, with a new OTP from the Fatoora portal. ZATCA first issues a compliance CSID, so the compliance checks run again before the new production CSID is stored. The current CSID keeps working until then.';
                 Image = Refresh;
 
                 trigger OnAction()
@@ -85,8 +86,10 @@ page 70827576 "CIS ZATCA EGS Units"
                     Onboarding: Codeunit "CIS ZATCA Onboarding";
                     OtpDialog: Page "CIS ZATCA OTP Dialog";
                 begin
-                    if OtpDialog.RunModal() <> Action::OK then
-                        exit;
+                    // A renewal that already has its compliance CSID resumes without a new OTP.
+                    if not Rec."Renewal Pending" then
+                        if OtpDialog.RunModal() <> Action::OK then
+                            exit;
                     Onboarding.RenewProductionCsid(Rec, OtpDialog.GetOtp());
                     CurrPage.Update(false);
                 end;
