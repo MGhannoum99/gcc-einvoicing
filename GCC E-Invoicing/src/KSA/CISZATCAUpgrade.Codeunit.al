@@ -15,12 +15,12 @@ codeunit 70827595 "CIS ZATCA Upgrade"
     var
         EGSUnit: Record "CIS ZATCA EGS Unit";
     begin
-        // Earlier versions did not read the expiry date from the production certificate.
-        EGSUnit.SetRange("Certificate Expires On", 0DT);
+        // Earlier versions did not read the expiry date, issue date or serial number from the production certificate.
+        EGSUnit.SetRange("Certificate Issued On", 0DT);
         if EGSUnit.FindSet(true) then
             repeat
                 EGSUnit.UpdateCertificateExpiry();
-                if EGSUnit."Certificate Expires On" <> 0DT then
+                if EGSUnit."Certificate Issued On" <> 0DT then
                     EGSUnit.Modify();
             until EGSUnit.Next() = 0;
     end;
