@@ -82,21 +82,34 @@ codeunit 70827577 "CIS X509 Reader"
         exit(Result.ToText());
     end;
 
+    /// <summary>The certificate's notBefore date and time (UTC): when it was issued.</summary>
+    procedure ValidFrom(): DateTime
+    begin
+        exit(ValidityTime(false));
+    end;
+
     /// <summary>The certificate's notAfter date and time (UTC).</summary>
     procedure ValidTo(): DateTime
+    begin
+        exit(ValidityTime(true));
+    end;
+
+    local procedure ValidityTime(NotAfter: Boolean): DateTime
     var
         TimeBytes: List of [Integer];
         Tag: Integer;
         ContentStart: Integer;
         ContentLength: Integer;
-        NotAfterPosition: Integer;
+        TimePosition: Integer;
         Value: Text;
         Result: DateTime;
     begin
         Der.ReadHeader(CertDer, ValidityPosition, Tag, ContentStart, ContentLength); // Validity SEQUENCE
-        NotAfterPosition := Der.NextPosition(CertDer, ContentStart);
-        Der.ReadHeader(CertDer, NotAfterPosition, Tag, ContentStart, ContentLength);
-        Der.ContentAt(CertDer, NotAfterPosition, TimeBytes);
+        TimePosition := ContentStart; // notBefore
+        if NotAfter then
+            TimePosition := Der.NextPosition(CertDer, ContentStart);
+        Der.ReadHeader(CertDer, TimePosition, Tag, ContentStart, ContentLength);
+        Der.ContentAt(CertDer, TimePosition, TimeBytes);
         Value := AsciiText(TimeBytes);
         if Tag = 23 then // UTCTime YYMMDDHHMMSSZ: years 50-99 are 19xx
             if CopyStr(Value, 1, 2) >= '50' then

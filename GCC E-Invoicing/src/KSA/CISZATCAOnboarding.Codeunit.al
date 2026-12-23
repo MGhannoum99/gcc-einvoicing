@@ -93,7 +93,7 @@ codeunit 70827593 "CIS ZATCA Onboarding"
         ApiClient.RequestProductionCsid(Setup, EncodeToken(EGSUnit.GetCertificate(false)), EGSUnit.GetCsidSecret(false), EGSUnit."Compliance Request ID", RequestId, Token, Secret);
         EGSUnit.SetCertificate(true, DecodeToken(Token));
         EGSUnit.SetCsidSecret(true, Secret);
-        EGSUnit.UpdateCertificateExpiry();
+        EGSUnit.UpdateCertificateExpiry(DecodeToken(Token));
         EGSUnit.Status := EGSUnit.Status::Active;
         EGSUnit.Modify();
         Message(ProductionCsidMsg, EGSUnit.Code);
@@ -171,7 +171,7 @@ codeunit 70827593 "CIS ZATCA Onboarding"
         // Only now replace the certificate and secret: ZATCA has issued the new production CSID.
         EGSUnit.SetCertificate(true, DecodeToken(Token));
         EGSUnit.SetCsidSecret(true, Secret);
-        EGSUnit.UpdateCertificateExpiry();
+        EGSUnit.UpdateCertificateExpiry(DecodeToken(Token));
         EGSUnit."Renewal Pending" := false;
         EGSUnit.Modify();
         Message(RenewedMsg, EGSUnit.Code, EGSUnit."Certificate Expires On");

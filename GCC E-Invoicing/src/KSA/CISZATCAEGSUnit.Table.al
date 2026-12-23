@@ -81,6 +81,16 @@ table 70827576 "CIS ZATCA EGS Unit"
             Caption = 'Certificate expires on';
             Editable = false;
         }
+        field(34; "Certificate Serial No."; Text[100])
+        {
+            Caption = 'Certificate serial no.';
+            Editable = false;
+        }
+        field(35; "Certificate Issued On"; DateTime)
+        {
+            Caption = 'Certificate issued on';
+            Editable = false;
+        }
         field(40; "Last ICV"; BigInteger)
         {
             Caption = 'Last invoice counter value';
@@ -157,17 +167,27 @@ table 70827576 "CIS ZATCA EGS Unit"
         OutStr.Write(CertificateBase64);
     end;
 
-    /// <summary>Sets Certificate Expires On from the stored production certificate.</summary>
+    /// <summary>Sets Certificate Issued On, Expires On and the serial number from the stored production certificate.</summary>
     procedure UpdateCertificateExpiry()
+    begin
+        UpdateCertificateExpiry(GetCertificate(true));
+    end;
+
+    /// <summary>
+    /// Sets Certificate Issued On, Expires On and the serial number from the given production certificate. Callers that
+    /// have just called SetCertificate pass the new certificate here: reading it back with GetCertificate runs
+    /// CalcFields, which can return the value still stored in the database instead of the one not yet modified.
+    /// </summary>
+    procedure UpdateCertificateExpiry(CertificateBase64: Text)
     var
         X509: Codeunit "CIS X509 Reader";
-        Certificate: Text;
     begin
-        Certificate := GetCertificate(true);
-        if Certificate = '' then
+        if CertificateBase64 = '' then
             exit;
-        X509.LoadFromBase64(Certificate);
+        X509.LoadFromBase64(CertificateBase64);
         "Certificate Expires On" := X509.ValidTo();
+        "Certificate Issued On" := X509.ValidFrom();
+        "Certificate Serial No." := CopyStr(X509.SerialNumberDecimal(), 1, MaxStrLen("Certificate Serial No."));
     end;
 
     /// <summary>True when the production certificate's end date has passed.</summary>
