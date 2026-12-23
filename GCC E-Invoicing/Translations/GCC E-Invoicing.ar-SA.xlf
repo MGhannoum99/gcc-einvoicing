@@ -381,6 +381,18 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA EGS Unit - Field Certificate Expires On - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 4024522165 - Field 652056259 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Certificate issued on</source>
+          <target state="translated">تاريخ إصدار الشهادة</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA EGS Unit - Field Certificate Issued On - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4024522165 - Field 2333904014 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Certificate serial no.</source>
+          <target state="translated">الرقم التسلسلي للشهادة</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA EGS Unit - Field Certificate Serial No. - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 4024522165 - Field 3004954119 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Code</source>
           <target state="translated">الرمز</target>
@@ -861,6 +873,12 @@
           <note from="Developer" annotates="general" priority="2">%1 = EGS unit code, %2 = one line per document</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS ZATCA Onboarding - Method RenewProductionCsid - NamedType RenewalChecksFailedErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 3508046761 - Method 2855864363 - NamedType 2372307394" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The new production certificate of EGS unit %1 could not be stored, so nothing was changed and the unit keeps its current CSID. Contact your partner before you request it again.</source>
+          <target state="translated">تعذّر حفظ شهادة الإنتاج الجديدة لوحدة EGS %1، لذا لم يتغير شيء وتحتفظ الوحدة بشهادة CSID الحالية. تواصل مع شريكك قبل طلبها مرة أخرى.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = EGS unit code</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS ZATCA Onboarding - Method StoreProductionCsid - NamedType CertificateNotStoredErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 2614307209 - NamedType 1410247531" size-unit="char" translate="yes" xml:space="preserve">
           <source>QR code field %1 is longer than 255 bytes.</source>
           <target state="translated">حقل رمز الاستجابة السريعة %1 أطول من 255 بايت.</target>
@@ -920,6 +938,18 @@
           <target state="translated">يحدد موعد انتهاء صلاحية شهادة CSID للإنتاج.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA EGS Units - Control Certificate Expires On - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2950041548 - Control 652056259 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies when ZATCA issued the production CSID certificate. It changes when the CSID is renewed.</source>
+          <target state="translated">يحدد تاريخ إصدار الهيئة لشهادة CSID للإنتاج. يتغير عند تجديد الشهادة.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA EGS Units - Control Certificate Issued On - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2950041548 - Control 2333904014 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the serial number of the production CSID certificate. It changes when the CSID is renewed.</source>
+          <target state="translated">يحدد الرقم التسلسلي لشهادة CSID للإنتاج. يتغير عند تجديد الشهادة.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA EGS Units - Control Certificate Serial No. - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2950041548 - Control 3004954119 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the EGS unit code.</source>
