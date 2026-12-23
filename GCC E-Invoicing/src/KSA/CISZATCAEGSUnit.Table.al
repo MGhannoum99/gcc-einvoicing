@@ -165,6 +165,25 @@ table 70827576 "CIS ZATCA EGS Unit"
         "Certificate Expires On" := X509.ValidTo();
     end;
 
+    /// <summary>True when the production certificate's end date has passed.</summary>
+    procedure IsCertificateExpired(): Boolean
+    begin
+        exit(("Certificate Expires On" <> 0DT) and ("Certificate Expires On" < CurrentDateTime()));
+    end;
+
+    /// <summary>
+    /// Sets an active unit whose production certificate has passed its end date to Expired, so it can be
+    /// onboarded again. ZATCA only renews a CSID that is still valid. Returns true when the status changed.
+    /// </summary>
+    procedure MarkExpiredIfNeeded(): Boolean
+    begin
+        if (Status <> Status::Active) or not IsCertificateExpired() then
+            exit(false);
+        Status := Status::Expired;
+        Modify();
+        exit(true);
+    end;
+
     /// <summary>Certificates only work in the Fatoora environment that issued them.</summary>
     procedure CheckEnvironment()
     var
