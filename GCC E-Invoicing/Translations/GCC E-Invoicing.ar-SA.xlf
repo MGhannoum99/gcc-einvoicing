@@ -669,6 +669,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS ZATCA Format - NamedType DebitNoteReasonErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 2646497017 - NamedType 886993909" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The production CSID of EGS unit %1 expired on %2. Create a new signing key and onboard the unit again with a new OTP, or choose another default EGS unit.</source>
+          <target state="translated">انتهت صلاحية شهادة CSID للإنتاج لوحدة EGS %1 في %2. أنشئ مفتاح توقيع جديداً واربط الوحدة من جديد برمز OTP جديد، أو اختر وحدة EGS افتراضية أخرى.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = EGS unit code, %2 = expiry date and time</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS ZATCA Format - NamedType EgsExpiredErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 2646497017 - NamedType 3502508103" size-unit="char" translate="yes" xml:space="preserve">
           <source>EGS unit %1 has no production CSID yet. Finish onboarding in the ZATCA setup guide.</source>
           <target state="translated">لا تملك وحدة EGS %1 شهادة CSID للإنتاج بعد. أكمل الربط في دليل إعداد الهيئة.</target>
@@ -747,6 +753,12 @@
           <note from="Developer" annotates="general" priority="2">%1 = VAT business posting group, %2 = VAT product posting group</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS ZATCA Format - NamedType ZeroRateCategoryErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 731189742 - NamedType 886993909" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The production CSID of EGS unit %1 expired on %2, so ZATCA will not accept this document. Onboard a new EGS unit, make it the default and create the e-document again.</source>
+          <target state="translated">انتهت صلاحية شهادة CSID للإنتاج لوحدة EGS %1 في %2، لذا لن تقبل الهيئة هذا المستند. اربط وحدة EGS جديدة واجعلها الافتراضية ثم أنشئ المستند الإلكتروني من جديد.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = EGS unit code, %2 = expiry date and time</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS ZATCA Integration - NamedType EgsExpiredErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 731189742 - NamedType 1153743048" size-unit="char" translate="yes" xml:space="preserve">
           <source>No ZATCA data was found for this e-document. Re-create the e-document.</source>
           <target state="translated">لم يتم العثور على بيانات الهيئة لهذا المستند الإلكتروني. أعد إنشاء المستند الإلكتروني.</target>
@@ -789,6 +801,12 @@
           <note from="Developer" annotates="general" priority="2">%1 = EGS unit code</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS ZATCA Onboarding - NamedType ProductionCsidMsg</note>
         </trans-unit>
+        <trans-unit id="Codeunit 3508046761 - NamedType 1663430269" size-unit="char" translate="yes" xml:space="preserve">
+          <source>EGS unit %1 has a renewed production CSID, valid until %2. Invoicing continues with the same invoice counter.</source>
+          <target state="translated">حصلت وحدة EGS %1 على شهادة CSID للإنتاج مجددة، صالحة حتى %2. تستمر الفوترة بنفس عداد الفواتير.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = EGS unit code, %2 = new expiry date and time</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS ZATCA Onboarding - NamedType RenewedMsg</note>
+        </trans-unit>
         <trans-unit id="Codeunit 3508046761 - NamedType 4257224495" size-unit="char" translate="yes" xml:space="preserve">
           <source>ZATCA will return warnings for this seller data:\%1\Run the compliance checks anyway?</source>
           <target state="translated">ستُرجع الهيئة تحذيرات بشأن بيانات البائع هذه:\%1\هل تريد تشغيل فحوصات الامتثال على أي حال؟</target>
@@ -818,6 +836,18 @@
           <target state="translated">انتهت صلاحية وحدة EGS %1. هل تريد إنشاء مفتاح توقيع جديد؟ يجب بعد ذلك ربطها من جديد برمز OTP جديد.</target>
           <note from="Developer" annotates="general" priority="2">%1 = code</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS ZATCA Onboarding - Method CreateKey - NamedType ReplaceExpiredKeyQst</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3508046761 - Method 3541609495 - NamedType 1559042574" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The production CSID of EGS unit %1 has expired, and ZATCA only renews a CSID that is still valid. Create a new signing key and onboard the unit again with a new OTP.</source>
+          <target state="translated">انتهت صلاحية شهادة CSID للإنتاج لوحدة EGS %1، ولا تجدد الهيئة إلا الشهادات السارية. أنشئ مفتاح توقيع جديداً واربط الوحدة من جديد برمز OTP جديد.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = EGS unit code</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS ZATCA Onboarding - Method RenewProductionCsid - NamedType ExpiredErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3508046761 - Method 3541609495 - NamedType 2306504841" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Enter the OTP from the Fatoora portal to renew the CSID.</source>
+          <target state="translated">أدخل رمز OTP من بوابة فاتورة لتجديد الشهادة.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS ZATCA Onboarding - Method RenewProductionCsid - NamedType NoOtpErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 2614307209 - NamedType 1410247531" size-unit="char" translate="yes" xml:space="preserve">
           <source>QR code field %1 is longer than 255 bytes.</source>
@@ -992,6 +1022,18 @@
           <target state="translated">الحصول على شهادة CSID للإنتاج</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA EGS Units - Action ProductionCsid - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2950041548 - Action 2671694618 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Renew the production CSID before it expires, with a new OTP from the Fatoora portal. The current CSID keeps working until ZATCA issues the new one.</source>
+          <target state="translated">جدّد شهادة CSID للإنتاج قبل انتهاء صلاحيتها برمز OTP جديد من بوابة فاتورة. تبقى الشهادة الحالية صالحة حتى تصدر الهيئة الشهادة الجديدة.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA EGS Units - Action RenewCsid - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2950041548 - Action 2671694618 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Renew production CSID</source>
+          <target state="translated">تجديد شهادة CSID للإنتاج</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA EGS Units - Action RenewCsid - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2536286297 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>ZATCA one-time password</source>
