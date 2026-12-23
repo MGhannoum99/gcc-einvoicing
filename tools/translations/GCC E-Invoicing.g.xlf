@@ -558,6 +558,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS ZATCA Format - NamedType DebitNoteReasonErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 2646497017 - NamedType 886993909" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The production CSID of EGS unit %1 expired on %2. Create a new signing key and onboard the unit again with a new OTP, or choose another default EGS unit.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = EGS unit code, %2 = expiry date and time</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS ZATCA Format - NamedType EgsExpiredErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 2646497017 - NamedType 3502508103" size-unit="char" translate="yes" xml:space="preserve">
           <source>EGS unit %1 has no production CSID yet. Finish onboarding in the ZATCA setup guide.</source>
           <note from="Developer" annotates="general" priority="2">%1 = EGS unit code</note>
@@ -623,6 +628,11 @@
           <note from="Developer" annotates="general" priority="2">%1 = VAT business posting group, %2 = VAT product posting group</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS ZATCA Format - NamedType ZeroRateCategoryErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 731189742 - NamedType 886993909" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The production CSID of EGS unit %1 expired on %2, so ZATCA will not accept this document. Onboard a new EGS unit, make it the default and create the e-document again.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = EGS unit code, %2 = expiry date and time</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS ZATCA Integration - NamedType EgsExpiredErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 731189742 - NamedType 1153743048" size-unit="char" translate="yes" xml:space="preserve">
           <source>No ZATCA data was found for this e-document. Re-create the e-document.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -658,6 +668,11 @@
           <note from="Developer" annotates="general" priority="2">%1 = EGS unit code</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS ZATCA Onboarding - NamedType ProductionCsidMsg</note>
         </trans-unit>
+        <trans-unit id="Codeunit 3508046761 - NamedType 1663430269" size-unit="char" translate="yes" xml:space="preserve">
+          <source>EGS unit %1 has a renewed production CSID, valid until %2. Invoicing continues with the same invoice counter.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = EGS unit code, %2 = new expiry date and time</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS ZATCA Onboarding - NamedType RenewedMsg</note>
+        </trans-unit>
         <trans-unit id="Codeunit 3508046761 - NamedType 4257224495" size-unit="char" translate="yes" xml:space="preserve">
           <source>ZATCA will return warnings for this seller data:\%1\Run the compliance checks anyway?</source>
           <note from="Developer" annotates="general" priority="2">%1 = list of issues</note>
@@ -682,6 +697,16 @@
           <source>EGS unit %1 has expired. Create a new signing key? It must then be onboarded again with a new OTP.</source>
           <note from="Developer" annotates="general" priority="2">%1 = code</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS ZATCA Onboarding - Method CreateKey - NamedType ReplaceExpiredKeyQst</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3508046761 - Method 3541609495 - NamedType 1559042574" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The production CSID of EGS unit %1 has expired, and ZATCA only renews a CSID that is still valid. Create a new signing key and onboard the unit again with a new OTP.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = EGS unit code</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS ZATCA Onboarding - Method RenewProductionCsid - NamedType ExpiredErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3508046761 - Method 3541609495 - NamedType 2306504841" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Enter the OTP from the Fatoora portal to renew the CSID.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS ZATCA Onboarding - Method RenewProductionCsid - NamedType NoOtpErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 2614307209 - NamedType 1410247531" size-unit="char" translate="yes" xml:space="preserve">
           <source>QR code field %1 is longer than 255 bytes.</source>
@@ -827,6 +852,16 @@
           <source>Get production CSID</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA EGS Units - Action ProductionCsid - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2950041548 - Action 2671694618 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Renew the production CSID before it expires, with a new OTP from the Fatoora portal. The current CSID keeps working until ZATCA issues the new one.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA EGS Units - Action RenewCsid - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2950041548 - Action 2671694618 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Renew production CSID</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA EGS Units - Action RenewCsid - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2536286297 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>ZATCA one-time password</source>
