@@ -24,6 +24,8 @@ page 70827576 "CIS ZATCA EGS Units"
                 field(Environment; Rec.Environment) { ToolTip = 'Specifies the Fatoora environment this EGS unit got its CSIDs from. Its certificates only work there. It is filled in when the compliance CSID is requested.'; HideValue = NotOnboarded; }
                 field("Last ICV"; Rec."Last ICV") { ToolTip = 'Specifies the last invoice counter value used.'; }
                 field("Certificate Expires On"; Rec."Certificate Expires On") { ToolTip = 'Specifies when the production CSID expires.'; }
+                field("Certificate Issued On"; Rec."Certificate Issued On") { ToolTip = 'Specifies when ZATCA issued the production CSID certificate. It changes when the CSID is renewed.'; }
+                field("Certificate Serial No."; Rec."Certificate Serial No.") { ToolTip = 'Specifies the serial number of the production CSID certificate. It changes when the CSID is renewed.'; }
                 field("Renewal Pending"; Rec."Renewal Pending") { ToolTip = 'Specifies that ZATCA has issued a compliance CSID for a renewal and the unit still has to pass the compliance checks and get the new production CSID. The current production CSID stays in use until then. Run Renew production CSID again to continue without a new OTP.'; }
             }
         }
