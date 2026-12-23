@@ -383,6 +383,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA EGS Unit - Field Production Certificate - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 4024522165 - Field 3220527931 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Renewal in progress</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA EGS Unit - Field Renewal Pending - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 4024522165 - Field 87640997 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Format 1-&lt;solution name&gt;|2-&lt;model or version&gt;|3-&lt;serial&gt;, for example 1-CIS|2-BC|3-&lt;unique id&gt;.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -708,6 +713,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS ZATCA Onboarding - Method RenewProductionCsid - NamedType NoOtpErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 3508046761 - Method 3541609495 - NamedType 283050919" size-unit="char" translate="yes" xml:space="preserve">
+          <source>ZATCA did not accept all compliance documents for the renewal. EGS unit %1 keeps its current production CSID, so invoicing continues. Run Renew production CSID again to retry the checks without a new OTP.\%2</source>
+          <note from="Developer" annotates="general" priority="2">%1 = EGS unit code, %2 = one line per document</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS ZATCA Onboarding - Method RenewProductionCsid - NamedType RenewalChecksFailedErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 2614307209 - NamedType 1410247531" size-unit="char" translate="yes" xml:space="preserve">
           <source>QR code field %1 is longer than 255 bytes.</source>
           <note from="Developer" annotates="general" priority="2">%1 = tag number</note>
@@ -793,6 +803,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA EGS Units - Control Organization Unit - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 2950041548 - Control 3220527931 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies that ZATCA has issued a compliance CSID for a renewal and the unit still has to pass the compliance checks and get the new production CSID. The current production CSID stays in use until then. Run Renew production CSID again to continue without a new OTP.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA EGS Units - Control Renewal Pending - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 2950041548 - Control 87640997 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the EGS serial number sent to ZATCA.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -854,7 +869,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA EGS Units - Action ProductionCsid - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2950041548 - Action 2671694618 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Renew the production CSID before it expires, with a new OTP from the Fatoora portal. The current CSID keeps working until ZATCA issues the new one.</source>
+          <source>Renew the production CSID before it expires, with a new OTP from the Fatoora portal. ZATCA first issues a compliance CSID, so the compliance checks run again before the new production CSID is stored. The current CSID keeps working until then.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA EGS Units - Action RenewCsid - Property ToolTip</note>
         </trans-unit>
