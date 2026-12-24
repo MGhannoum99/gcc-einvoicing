@@ -146,19 +146,8 @@ codeunit 70827591 "CIS ZATCA Format" implements "E-Document"
         EGSUnit."Last Invoice Hash" := CopyStr(InvoiceHash, 1, MaxStrLen(EGSUnit."Last Invoice Hash"));
         EGSUnit.Modify();
 
-        Submission.Init();
-        Submission."E-Document Entry No." := EDocument."Entry No";
-        Submission."EGS Unit Code" := EGSUnit.Code;
-        Submission.ICV := TempHeader.ICV;
-        Submission."Invoice Hash" := CopyStr(InvoiceHash, 1, MaxStrLen(Submission."Invoice Hash"));
-        Submission."Document UUID" := TempHeader."Document UUID";
-        Submission.Simplified := TempHeader.Simplified;
-        Submission."Document No." := TempHeader."Document No.";
         SignedXml := '<?xml version="1.0" encoding="UTF-8"?>' + SignedXml;
-        Submission."Signed XML".CreateOutStream(OutStr, TextEncoding::UTF8);
-        OutStr.WriteText(SignedXml);
-        if not Submission.Insert() then
-            Submission.Modify();
+        Submission.StoreSignature(EDocument."Entry No", EGSUnit.Code, TempHeader.ICV, CopyStr(InvoiceHash, 1, 100), TempHeader."Document UUID", TempHeader.Simplified, TempHeader."Document No.", SignedXml);
 
         TempBlob.CreateOutStream(OutStr, TextEncoding::UTF8);
         OutStr.WriteText(SignedXml);
