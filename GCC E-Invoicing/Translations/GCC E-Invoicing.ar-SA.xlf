@@ -23,7 +23,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 3426590631 - NamedType 2706800192" size-unit="char" translate="yes" xml:space="preserve">
           <source>The Key Vault connection is not set up. Open ZATCA Setup and complete the Key Vault fields.</source>
-          <target state="translated">لم يتم إعداد الاتصال بـ Key Vault. افتح إعداد الهيئة وأكمل حقول Key Vault.</target>
+          <target state="translated">لم يتم إعداد الاتصال بـ Key Vault. افتح إعدادات الربط مع الهيئة وأكمل حقول Key Vault.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS Key Vault Client - NamedType NotInitializedErr</note>
         </trans-unit>
@@ -365,7 +365,7 @@
         </trans-unit>
         <trans-unit id="Table 4024522165 - Method 951961053 - NamedType 3750776645" size-unit="char" translate="yes" xml:space="preserve">
           <source>EGS unit %1 was onboarded in the %2 environment, but ZATCA Setup now uses %3. Onboard a new EGS unit for %3 and make it the default, or switch ZATCA Setup back to %2.</source>
-          <target state="translated">رُبطت وحدة EGS %1 في بيئة %2، لكن إعداد الهيئة يستخدم الآن %3. اربط وحدة EGS جديدة في %3 واجعلها الافتراضية، أو أعد إعداد الهيئة إلى %2.</target>
+          <target state="translated">رُبطت وحدة EGS %1 في بيئة %2، لكن إعدادات الربط مع الهيئة تستخدم الآن %3. اربط وحدة EGS جديدة في %3 واجعلها الافتراضية، أو أعد ضبط إعدادات الربط مع الهيئة على %2.</target>
           <note from="Developer" annotates="general" priority="2">%1 = EGS unit code, %2 = environment of the unit, %3 = environment in ZATCA Setup</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA EGS Unit - Method CheckEnvironment - NamedType WrongEnvironmentErr</note>
         </trans-unit>
@@ -461,7 +461,7 @@
         </trans-unit>
         <trans-unit id="Table 4024522165 - Field 3639362503 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Organization unit (branch name, or the 10-digit TIN for VAT groups)</source>
-          <target state="translated">الوحدة التنظيمية (اسم الفرع، أو الرقم الضريبي المكون من 10 أرقام للمجموعات الضريبية)</target>
+          <target state="translated">الوحدة التنظيمية (اسم الفرع، أو الرقم المميز المكون من 10 أرقام للمجموعات الضريبية)</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA EGS Unit - Field Organization Unit - Property Caption</note>
         </trans-unit>
@@ -497,7 +497,7 @@
         </trans-unit>
         <trans-unit id="Table 2548313341 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>ZATCA Setup</source>
-          <target state="translated">إعداد الهيئة</target>
+          <target state="translated">إعدادات الربط مع الهيئة</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Setup - Property Caption</note>
         </trans-unit>
@@ -575,7 +575,7 @@
         </trans-unit>
         <trans-unit id="Table 1269207408 - Method 1765660449 - NamedType 3364341931" size-unit="char" translate="yes" xml:space="preserve">
           <source>Document %1 was signed by EGS unit %2, which is still the default EGS unit. Make a working EGS unit the default in ZATCA Setup first.</source>
-          <target state="translated">وُقّع المستند %1 بوحدة EGS %2، وهي ما زالت الوحدة الافتراضية. اجعل وحدة EGS عاملة هي الافتراضية في إعداد الهيئة أولاً.</target>
+          <target state="translated">وُقّع المستند %1 بوحدة EGS %2، وهي ما زالت الوحدة الافتراضية. اجعل وحدة EGS عاملة هي الافتراضية في إعدادات الربط مع الهيئة أولاً.</target>
           <note from="Developer" annotates="general" priority="2">%1 = document no., %2 = EGS unit code</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Submission - Method ReleaseForDefaultUnit - NamedType SameUnitErr</note>
         </trans-unit>
@@ -683,7 +683,7 @@
         </trans-unit>
         <trans-unit id="Table 1269207408 - Field 2983437059 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>ZATCA Status</source>
-          <target state="translated">حالة الهيئة</target>
+          <target state="translated">الحالة لدى الهيئة</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table CIS ZATCA Submission - Field ZATCA Status - Property Caption</note>
         </trans-unit>
@@ -737,7 +737,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 2646497017 - NamedType 3502508103" size-unit="char" translate="yes" xml:space="preserve">
           <source>EGS unit %1 has no production CSID yet. Finish onboarding in the ZATCA setup guide.</source>
-          <target state="translated">لا تملك وحدة EGS %1 شهادة CSID للإنتاج بعد. أكمل الربط في دليل إعداد الهيئة.</target>
+          <target state="translated">لا تملك وحدة EGS %1 شهادة CSID للإنتاج بعد. أكمل الربط من خلال دليل إعداد الربط مع الهيئة.</target>
           <note from="Developer" annotates="general" priority="2">%1 = EGS unit code</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS ZATCA Format - NamedType EgsNotActiveErr</note>
         </trans-unit>
@@ -779,7 +779,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 2646497017 - NamedType 1825945447" size-unit="char" translate="yes" xml:space="preserve">
           <source>Choose a default EGS unit in ZATCA Setup before posting.</source>
-          <target state="translated">اختر وحدة EGS افتراضية في إعداد الهيئة قبل الترحيل.</target>
+          <target state="translated">اختر وحدة EGS افتراضية في إعدادات الربط مع الهيئة قبل الترحيل.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS ZATCA Format - NamedType NoEgsErr</note>
         </trans-unit>
@@ -1031,7 +1031,7 @@
         </trans-unit>
         <trans-unit id="Page 2950041548 - Control 3639362503 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the branch name, or the 10-digit TIN for VAT groups.</source>
-          <target state="translated">يحدد اسم الفرع، أو الرقم الضريبي المكون من 10 أرقام للمجموعات الضريبية.</target>
+          <target state="translated">يحدد اسم الفرع، أو الرقم المميز المكون من 10 أرقام للمجموعات الضريبية.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA EGS Units - Control Organization Unit - Property ToolTip</note>
         </trans-unit>
@@ -1145,7 +1145,7 @@
         </trans-unit>
         <trans-unit id="Page 2548313341 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>ZATCA Setup</source>
-          <target state="translated">إعداد الهيئة</target>
+          <target state="translated">إعدادات الربط مع الهيئة</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA Setup - Property Caption</note>
         </trans-unit>
@@ -1709,7 +1709,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 2446522915 - Field 588223444 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 552782286">
           <source>ZATCA status</source>
-          <target state="translated">حالة الهيئة</target>
+          <target state="translated">الحالة لدى الهيئة</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS ZATCA Sales Cr.Memo Hdr. - Field CIS ZATCA Status - Property Caption</note>
         </trans-unit>
@@ -1769,7 +1769,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3159172760 - Field 588223444 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 809936682">
           <source>ZATCA status</source>
-          <target state="translated">حالة الهيئة</target>
+          <target state="translated">الحالة لدى الهيئة</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS ZATCA Sales Inv. Header - Field CIS ZATCA Status - Property Caption</note>
         </trans-unit>
