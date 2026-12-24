@@ -1347,6 +1347,18 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA Submissions - Action DownloadCleared - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 3597692369 - Action 842895958 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Download the signed XML from before the document was signed again by another EGS unit, kept for audit.</source>
+          <target state="translated">نزّل ملف XML الموقّع قبل إعادة توقيع المستند بوحدة EGS أخرى، المحفوظ للتدقيق.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA Submissions - Action DownloadEarlierSigned - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3597692369 - Action 842895958 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Download earlier signed XML</source>
+          <target state="translated">تنزيل ملف XML الموقّع سابقاً</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS ZATCA Submissions - Action DownloadEarlierSigned - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 3597692369 - Action 4227853498 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Download the signed invoice XML that was sent to ZATCA.</source>
           <target state="translated">نزّل ملف XML الموقّع للفاتورة الذي أُرسل إلى الهيئة.</target>
