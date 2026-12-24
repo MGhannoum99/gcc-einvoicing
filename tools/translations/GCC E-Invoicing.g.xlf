@@ -1578,6 +1578,1766 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">EnumExtension CIS ZATCA Service Integration - EnumValue CIS ZATCA Fatoora - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2342723483 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>UAE Document Header Buffer</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Header - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2342723483 - Field 4269174574 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>AED per unit of document currency (BTAE-04)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Header - Field AED Rate - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2342723483 - Field 3529157178 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Free trade zone beneficiary ID (BTAE-01)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Header - Field Beneficiary ID - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2342723483 - Field 800480648 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Preceding invoice date</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Header - Field Billing Reference Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2342723483 - Field 2440066921 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Preceding invoice</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Header - Field Billing Reference No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2342723483 - Field 3026956266 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Buyer City</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Header - Field Buyer City - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2342723483 - Field 3758136779 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Buyer Country</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Header - Field Buyer Country - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2342723483 - Field 2546727302 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Buyer electronic address</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Header - Field Buyer Endpoint - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2342723483 - Field 2826207719 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Buyer issuing authority</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Header - Field Buyer Legal Reg. Authority - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2342723483 - Field 1188957755 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Buyer legal registration ID</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Header - Field Buyer Legal Reg. ID - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2342723483 - Field 3094872456 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Buyer legal registration type</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Header - Field Buyer Legal Reg. Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2342723483 - Field 311528218 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Buyer Name</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Header - Field Buyer Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2342723483 - Field 4003065394 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Customer No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Header - Field Buyer No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2342723483 - Field 1489901344 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Buyer Post Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Header - Field Buyer Post Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2342723483 - Field 1088104174 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Buyer Reference</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Header - Field Buyer Reference - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2342723483 - Field 2036454767 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Buyer Status</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Header - Field Buyer Status - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2342723483 - Field 846867364 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Buyer Street</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Header - Field Buyer Street - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2342723483 - Field 4195537440 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Buyer Emirate or State</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Header - Field Buyer Subdivision - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2342723483 - Field 1089484227 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Buyer TRN</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Header - Field Buyer TRN - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2342723483 - Field 3292666619 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Credit note reason (BTAE-03)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Header - Field Credit Reason - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2342723483 - Field 4198939294 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Currency Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Header - Field Currency Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2342723483 - Field 4049626917 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Deliver-to City</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Header - Field Delivery City - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2342723483 - Field 3125931320 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Deliver-to Country</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Header - Field Delivery Country - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2342723483 - Field 1753996983 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Deliver-to Street</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Header - Field Delivery Street - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2342723483 - Field 191783315 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Deliver-to Emirate or State</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Header - Field Delivery Subdivision - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2342723483 - Field 486908828 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Document No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Header - Field Document No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2342723483 - Field 874300694 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Document UUID (BTAE-07)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Header - Field Document UUID - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2342723483 - Field 4085727052 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Due Date</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Header - Field Due Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2342723483 - Field 219695063 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Issue Date</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Header - Field Issue Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2342723483 - Field 1323512517 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Local currency code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Header - Field LCY Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2342723483 - Field 3407654488 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Payee IBAN</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Header - Field Payee IBAN - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2342723483 - Field 1352397933 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Payment Means Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Header - Field Payment Means Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2342723483 - Field 459019446 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Invoice period end (IBT-074)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Header - Field Period End - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2342723483 - Field 864109087 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Invoice period start (IBT-073)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Header - Field Period Start - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2342723483 - Field 1885639513 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Principal TRN for disclosed agent billing (BTAE-14)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Header - Field Principal ID - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2342723483 - Field 3414299850 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Seller City</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Header - Field Seller City - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2342723483 - Field 2188799723 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Seller Country</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Header - Field Seller Country - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2342723483 - Field 1044392391 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Seller issuing authority</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Header - Field Seller Legal Reg. Authority - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2342723483 - Field 2013277595 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Seller legal registration ID</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Header - Field Seller Legal Reg. ID - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2342723483 - Field 2080212904 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Seller legal registration type</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Header - Field Seller Legal Reg. Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2342723483 - Field 3551524602 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Seller Name</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Header - Field Seller Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2342723483 - Field 1957896580 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Seller Street</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Header - Field Seller Street - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2342723483 - Field 1054061376 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Seller Emirate</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Header - Field Seller Subdivision - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2342723483 - Field 1390932446 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Seller TIN</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Header - Field Seller TIN - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2342723483 - Field 2423088483 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Seller TRN</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Header - Field Seller TRN - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2342723483 - Field 1155915910 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Built from an unposted document</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Header - Field Source Is Draft - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2342723483 - Field 3773776616 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Transaction type flags (BTAE-02)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Header - Field Transaction Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2342723483 - Field 354794055 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Type Code (380 invoice, 381 credit note)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Header - Field Type Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3450511252 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>UAE Document Line Buffer</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Line - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3450511252 - Field 3461834954 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item description</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Line - Field Description - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3450511252 - Field 397453056 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Exemption reason code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Line - Field Exemption Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3450511252 - Field 1021143079 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Exemption reason</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Line - Field Exemption Reason - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3450511252 - Field 1405402048 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item standard identifier, GTIN (IBT-157)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Line - Field GTIN - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3450511252 - Field 694290650 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>HS code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Line - Field HS Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3450511252 - Field 4093180191 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item type (BTAE-13)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Line - Field Item Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3450511252 - Field 3582421358 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Line net amount excl. VAT</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Line - Field Line Amount - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3450511252 - Field 3320823955 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Line No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Line - Field Line No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3450511252 - Field 2961552353 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item name</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Line - Field Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3450511252 - Field 2704404533 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Quantity</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Line - Field Quantity - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3450511252 - Field 228681024 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reverse charge goods type (BTAE-09)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Line - Field RCM Goods Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3450511252 - Field 375792187 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Service accounting code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Line - Field Service Accounting Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3450511252 - Field 495755103 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Tax category (S, Z, E, O, AE)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Line - Field Tax Category - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3450511252 - Field 2951275221 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>UN/ECE unit code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Line - Field Unit Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3450511252 - Field 2937233469 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Unit price excl. VAT (gross price)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Line - Field Unit Price - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3450511252 - Field 3996873474 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sales tax or another unsupported VAT calculation</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Line - Field Unsupported VAT Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3450511252 - Field 1246077090 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>VAT %</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Line - Field VAT % - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3450511252 - Field 1108276017 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Line VAT amount</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Line - Field VAT Amount - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3450511252 - Field 2331790981 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>VAT posting setup (business / product)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Line - Field VAT Setup Key - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 105681705 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>UAE E-Invoicing Setup</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 105681705 - Field 3414495286 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Accredited Service Provider</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Setup - Field ASP - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 105681705 - Field 2525175963 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>ASP API URL</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Setup - Field ASP API URL - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 105681705 - Field 2098021494 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the OAuth authorization URL of the ASP, for ASPs where a user signs in to connect Business Central.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Setup - Field ASP Authorize URL - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 105681705 - Field 2098021494 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>ASP sign-in (authorize) URL</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Setup - Field ASP Authorize URL - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 105681705 - Field 1318484386 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>ASP client or account ID</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Setup - Field ASP Client ID - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 105681705 - Field 3664295324 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the ID the ASP gave this company, if the ASP uses one in its API.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Setup - Field ASP Company ID - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 105681705 - Field 3664295324 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>ASP company or participant ID</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Setup - Field ASP Company ID - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 105681705 - Field 2015747105 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>ASP environment</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Setup - Field ASP Environment - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 105681705 - Field 4082781832 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the base URL of the ASP API that lists and downloads received documents, if it differs from the ASP API URL.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Setup - Field ASP Inbound API URL - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 105681705 - Field 4082781832 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>ASP inbound document API URL</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Setup - Field ASP Inbound API URL - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 105681705 - Field 3250811389 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the redirect URL registered with the ASP for this client. After sign-in, the browser opens this URL with the authorization code in it.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Setup - Field ASP Redirect URL - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 105681705 - Field 3250811389 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>ASP redirect URL</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Setup - Field ASP Redirect URL - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 105681705 - Field 1457206998 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the OAuth token URL of the ASP.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Setup - Field ASP Token URL - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 105681705 - Field 1457206998 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>ASP token URL</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Setup - Field ASP Token URL - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 105681705 - Field 1352397933 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the UNCL 4461 payment means code, for example 30 (credit transfer, needs the company IBAN), 10 (cash) or 48 (card).</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Setup - Field Payment Means Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 105681705 - Field 1352397933 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Default payment means code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Setup - Field Payment Means Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 105681705 - Field 1663593181 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Primary Key</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Setup - Field Primary Key - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 105681705 - Field 1654230371 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Receive supplier e-invoices</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Setup - Field Receive Incoming Documents - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 105681705 - Field 1425089438 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the emirate code of the seller address: AUH, DXB, SHJ, UAQ, FUJ, AJM or RAK.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Setup - Field Seller Emirate - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 105681705 - Field 1425089438 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Seller emirate</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Setup - Field Seller Emirate - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 105681705 - Field 1044392391 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the trade license issuing authority (for TL) or the ISO country code of the passport (for PAS).</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Setup - Field Seller Legal Reg. Authority - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 105681705 - Field 1044392391 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Issuing authority or passport country</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Setup - Field Seller Legal Reg. Authority - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 105681705 - Field 2013277595 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the trade license, Emirates ID, passport or cabinet decision number.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Setup - Field Seller Legal Reg. ID - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 105681705 - Field 2013277595 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Seller legal registration ID</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Setup - Field Seller Legal Reg. ID - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 105681705 - Field 2080212904 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Seller legal registration type</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Setup - Field Seller Legal Reg. Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 105681705 - Field 1390932446 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the 10-digit Tax Identification Number (the first 10 digits of the Corporate Tax TRN). It is the seller's electronic address (0235 scheme).</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Setup - Field Seller TIN - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 105681705 - Field 1390932446 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Seller TIN</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Setup - Field Seller TIN - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 266274820 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>UAE E-Invoice Submission</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Submission - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 266274820 - Field 3414495286 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>ASP</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Submission - Field ASP - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 266274820 - Field 3946975412 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>ASP document ID</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Submission - Field ASP Document ID - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 266274820 - Field 486908828 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Document No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Submission - Field Document No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 266274820 - Field 874300694 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Document UUID</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Submission - Field Document UUID - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 266274820 - Field 310582248 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>E-Document Entry No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Submission - Field E-Document Entry No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 266274820 - Field 320896088 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>HTTP status</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Submission - Field HTTP Status - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 266274820 - Field 2199882250 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Incoming</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Submission - Field Incoming - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 266274820 - Field 1175426187 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Last response</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Submission - Field Last Response - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 266274820 - Field 2705199325 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Last status at</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Submission - Field Last Status At - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 266274820 - Field 513339096 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Status</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Submission - Field Status - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 266274820 - Field 170103281 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Status message</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Submission - Field Status Message - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 266274820 - Field 2147549896 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Submitted at</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Submission - Field Submitted At - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2264994918 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>UAE E-Invoice Validation Issue</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Validation Issue - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2264994918 - Field 883711285 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Entry No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Validation Issue - Field Entry No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2264994918 - Field 2046523539 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>PINT AE field or rule</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Validation Issue - Field Field Reference - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2264994918 - Field 3458448172 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Where to fix it</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Validation Issue - Field Fix In - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2264994918 - Field 3320823955 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Line No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Validation Issue - Field Line No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2264994918 - Field 3080618677 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Message</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Validation Issue - Field Message - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3114757709 - NamedType 1175504364" size-unit="char" translate="yes" xml:space="preserve">
+          <source>UAE e-invoices support sales invoices and credit memos only.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Format - NamedType UnsupportedDocErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1643238202 - NamedType 1871949898" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Choose an Accredited Service Provider in UAE E-Invoicing Setup.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Integration - NamedType NoAspErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1643238202 - NamedType 1107154490" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The incoming document has no ASP document ID.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Integration - NamedType NoDocumentIdErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1643238202 - NamedType 1153743048" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No UAE e-invoice data was found for this e-document. Re-create the e-document.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Integration - NamedType NoSubmissionErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1643238202 - NamedType 2183601981" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The ASP rejected the document: %1</source>
+          <note from="Developer" annotates="general" priority="2">%1 = ASP message</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Integration - NamedType RejectedErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2198073716 - NamedType 281050059" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Accepted by the loopback test adapter. Nothing was sent.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Loopback Adapter - NamedType AcceptedTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2198073716 - NamedType 608244206" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The loopback test adapter has no incoming documents.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Loopback Adapter - NamedType NoIncomingErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2198073716 - NamedType 2935312819" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The document is not well-formed XML.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Loopback Adapter - NamedType NotXmlErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2198073716 - NamedType 2332289921" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Loopback test adapter: marked delivered and reported. Nothing was sent.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Loopback Adapter - NamedType ReportedTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1011266219 - NamedType 281050059" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Pagero processed the file. The FTA reporting status follows from Pagero.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Pagero Adapter - NamedType AcceptedTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1011266219 - NamedType 1106378522" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Connected to Pagero.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Pagero Adapter - NamedType ConnectedMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1011266219 - NamedType 4090211762" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Enter the Pagero client ID and client secret (API secret) in UAE E-Invoicing Setup first.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Pagero Adapter - NamedType MissingSetupErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1011266219 - NamedType 3456585827" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No authorization code was entered.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Pagero Adapter - NamedType NoCodeErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1011266219 - NamedType 3997533323" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Receiving documents from Pagero is not available yet in this version.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Pagero Adapter - NamedType NoInboundErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1011266219 - NamedType 1624801905" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Business Central is not connected to Pagero. Use Connect to ASP in UAE E-Invoicing Setup.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Pagero Adapter - NamedType NotConnectedErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1011266219 - NamedType 3686368837" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Pagero is processing the document (%1).</source>
+          <note from="Developer" annotates="general" priority="2">%1 = processing status</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Pagero Adapter - NamedType ProcessingTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1011266219 - NamedType 1404742739" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Pagero did not accept the file (HTTP %1): %2</source>
+          <note from="Developer" annotates="general" priority="2">%1 = status code, %2 = response</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Pagero Adapter - NamedType SendErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1011266219 - NamedType 3152294443" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Pagero status request failed (HTTP %1): %2</source>
+          <note from="Developer" annotates="general" priority="2">%1 = status code, %2 = response</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Pagero Adapter - NamedType StatusErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1011266219 - NamedType 2127484482" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Pagero did not issue a token (HTTP %1): %2</source>
+          <note from="Developer" annotates="general" priority="2">%1 = status code, %2 = response</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Pagero Adapter - NamedType TokenErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1011266219 - NamedType 2055218413" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Pagero needs an action on this document in Pagero Online: %1</source>
+          <note from="Developer" annotates="general" priority="2">%1 = possible actions</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Pagero Adapter - NamedType WaitingTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 295652234 - NamedType 3595261486" size-unit="char" translate="yes" xml:space="preserve">
+          <source>This document has everything a UAE e-invoice needs.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Readiness Check - NamedType ReadyMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 1054348157" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Free trade zone beneficiary ID (BTAE-01)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType BeneficiaryTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 3347391302" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Preceding invoice (IBG-03): Applies-to Doc. No. or UAE original invoice no.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType BillingRefTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 1750105706" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Buyer city (IBT-052)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType BuyerCityTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 912248318" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Buyer emirate (IBT-054)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType BuyerEmirateTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 3436580875" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Buyer TRN (IBT-048) or legal registration ID (IBT-047)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType BuyerIdOrTrnTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 3526164481" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Buyer legal registration ID (IBT-047)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType BuyerLegalIdTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 1341977790" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Buyer legal registration type (BTAE-16)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType BuyerLegalTypeTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 3818023034" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Buyer name (IBT-044)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType BuyerNameTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 3769505732" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Buyer address line 1 (IBT-050)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType BuyerStreetTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 2848968352" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Buyer emirate or state (IBT-054)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType BuyerSubdivisionTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 1237230974" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Buyer TIN, electronic address (IBT-049)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType BuyerTinTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 251550971" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Buyer TRN (IBT-048)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType BuyerTrnTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 148419875" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Buyer</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType BuyerTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 223241615" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Set the UAE tax category (S, Z, E or O) for VAT posting setup %1.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = VAT bus. / prod. posting group</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType CategoryErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 1466581505" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Company Information</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType CompanyTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 1254884917" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The customer is a consumer, which is out of scope for UAE e-invoicing. Use a document sending profile without e-documents for this customer.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType ConsumerErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 2114817920" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The credit note reason must be one of DL8.61.1.A to DL8.61.1.E, or VD.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType CreditReasonErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 2154816665" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Currencies</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType CurrencyTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 3920859232" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Customer card</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType CustomerTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 730183096" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Deliver-to street, city and state for exports (IBT-075, IBT-077, IBT-079)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType DeliveryTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 2903553241" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sales document</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType DocumentTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 31276292" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Payment due date (IBT-009)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType DueDateTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 1361319352" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Deliver-to street, city and emirate or state for e-commerce supplies (IBT-075, IBT-077, IBT-079)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType EcommerceDeliveryTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 1989440162" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 must be one of AUH, DXB, SHJ, UAQ, FUJ, AJM, RAK.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = field description</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType EmirateErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 4213215840" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Category E needs an exemption reason code DL8.46.1 to DL8.46.4 (VAT posting setup %1).</source>
+          <note from="Developer" annotates="general" priority="2">%1 = posting groups</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType ExemptionErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 2963562951" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The customer is set up as an export buyer without a Peppol ID, so the export flag (last of the 8 transaction type flags) must be 1.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType ExportFlagErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 1396714547" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reverse charge (AE) lines need the item GTIN (IBT-157) on the item card.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType GtinErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 3478396205" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Items of type goods need an HS code.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType HsCodeErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 3518093779" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Payment means 30 (credit transfer) needs the company IBAN.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType IbanErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 1100925567" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Invoice date (IBT-002)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType IssueDateTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 193163726" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item name (IBT-153)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType ItemNameTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 706784687" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item card</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType ItemTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 2797358033" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 needs the issuing authority for a trade license, or the passport country for a passport.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = party</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType LegalAuthorityErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 1428561597" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Margin scheme</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType MarginSchemeTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 3359697259" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The document has no lines with a quantity.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType NoLinesErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 267133852" size-unit="char" translate="yes" xml:space="preserve">
+          <source>A tax invoice or credit note must have at least one line that is not exempt (E) or out of scope (O).</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType OnlyExemptErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 2931971266" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Payment means code (IBT-081)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType PaymentMeansTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 919164090" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The invoice period end must not be before its start.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType PeriodOrderErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 2627882007" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Invoice period start and end (IBG-14) for a summary invoice</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType PeriodTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 1861733199" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The principal TRN must differ from your own TRN for disclosed agent billing.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType PrincipalSameErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 2152199134" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Principal TRN for disclosed agent billing (BTAE-14)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType PrincipalTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 1892836657" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The exchange rate to AED is missing for currency %1. When the local currency is not AED, set up currency AED with exchange rates for the document date.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = currency code</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType RateErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 46790619" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reverse charge (AE) lines need the reverse charge goods type DL8.48.8.1, DL8.48.8.2, DL8.48.3.1, DL8.48.3.2 or DL8.48.3.3 (VAT posting setup %1).</source>
+          <note from="Developer" annotates="general" priority="2">%1 = posting groups</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType RcmGoodsErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 3592808448" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 is required.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = field description</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType RequiredErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 2362830218" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reverse charge (AE) lines need the buyer TRN (IBT-048).</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType ReverseChargeBuyerTrnErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 3374039840" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Items of type services need a service accounting code.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType SacErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 3199147786" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Seller city (IBT-037)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType SellerCityTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 3055296990" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Seller emirate (IBT-039)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType SellerEmirateTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 1973464609" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Seller legal registration ID (IBT-030)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType SellerLegalIdTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 3551447262" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Seller legal registration type (BTAE-15)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType SellerLegalTypeTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 1637057946" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Seller name (IBT-027)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType SellerNameTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 4286135908" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Seller address line 1 (IBT-035)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType SellerStreetTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 1299816798" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Seller TIN, electronic address (IBT-034)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType SellerTinTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 3929523547" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Seller TRN (IBT-031)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType SellerTrnTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 470857475" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Seller</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType SellerTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 1430526505" size-unit="char" translate="yes" xml:space="preserve">
+          <source>UAE E-Invoicing Setup</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType SetupTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 1277587720" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Category S needs a VAT rate above zero (VAT posting setup %1).</source>
+          <note from="Developer" annotates="general" priority="2">%1 = posting groups</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType StandardRateErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 2334919687" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 must be 10 digits starting with 1 (the TIN).</source>
+          <note from="Developer" annotates="general" priority="2">%1 = field description</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType TinFormatErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 3496965347" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The UAE transaction type must be 8 characters of 0 and 1, for example 00000000.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType TransactionTypeErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 661787018" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 must be 15 digits, start with 1 and end with 03 (the TRN).</source>
+          <note from="Developer" annotates="general" priority="2">%1 = field description</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType TrnFormatErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 3489244460" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Tax category %1 (VAT posting setup %2) is not supported. Use S, Z, E, O or AE; the margin scheme (N) and sales tax are not supported yet.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = category, %2 = posting groups</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType UnsupportedCategoryErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 3662975272" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Transaction type flag "%1" is not supported yet by this connector.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = flag name</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType UnsupportedFlagErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 1050726576" size-unit="char" translate="yes" xml:space="preserve">
+          <source>VAT Posting Setup</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType VatSetupTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 4031131855" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Category Z needs a VAT rate of zero (VAT posting setup %1).</source>
+          <note from="Developer" annotates="general" priority="2">%1 = posting groups</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType ZeroRateErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - Method 2166945456 - NamedType 1184809232" size-unit="char" translate="yes" xml:space="preserve">
+          <source>UAE e-invoice check failed: %1 (%2). %3 more issue(s). Use "Check UAE e-invoice" on the document to see all.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = first message, %2 = field reference, %3 = count</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - Method Summary - NamedType SummaryTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - Method 2166945456 - NamedType 295907174" size-unit="char" translate="yes" xml:space="preserve">
+          <source>UAE e-invoice check failed: %1 (%2).</source>
+          <note from="Developer" annotates="general" priority="2">%1 = message, %2 = field reference</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - Method Summary - NamedType SingleTxt</note>
+        </trans-unit>
+        <trans-unit id="Page 3378936705 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Connect to ASP</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS UAE ASP Auth Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3378936705 - Control 3217899783 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the redirect address shown after sign-in, or only its code value.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS UAE ASP Auth Code - Control AuthCode - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3378936705 - Control 3217899783 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Address or code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS UAE ASP Auth Code - Control AuthCode - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3378936705 - Control 201881077 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sign in to the ASP in the browser tab that opened. When it sends you to the redirect page, copy the whole address from the address bar, or only the value after code=, and paste it here.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS UAE ASP Auth Code - Control Instructions - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 105681705 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>UAE E-Invoicing Setup</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS UAE Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 105681705 - NamedType 3293169420" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The ASP %1 does not use a sign-in. Enter its client ID and API secret instead.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = ASP</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS UAE Setup - NamedType NoSignInErr</note>
+        </trans-unit>
+        <trans-unit id="Page 105681705 - Control 297635827 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Accredited Service Provider</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS UAE Setup - Control Provider - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 105681705 - Control 1448169402 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the API secret or key from the ASP. It is stored in isolated storage; the field shows dots once a secret is stored.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS UAE Setup - Control ApiSecret - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 105681705 - Control 1448169402 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>API secret</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS UAE Setup - Control ApiSecret - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 105681705 - Control 3971835519 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies whether an API secret is stored for this company.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS UAE Setup - Control ApiSecretStored - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 105681705 - Control 3971835519 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>API secret stored</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS UAE Setup - Control ApiSecretStored - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 105681705 - Control 3414495286 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Accredited Service Provider that sends and receives this company's e-invoices.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS UAE Setup - Control ASP - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 105681705 - Control 2525175963 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the base URL of the ASP API.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS UAE Setup - Control ASP API URL - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 105681705 - Control 1318484386 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the client or account ID that the ASP issued.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS UAE Setup - Control ASP Client ID - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 105681705 - Control 2015747105 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies whether to use the ASP's test or production environment.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS UAE Setup - Control ASP Environment - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 105681705 - Control 1654230371 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies whether supplier e-invoices are received from the ASP and turned into draft purchase invoices.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS UAE Setup - Control Receive Incoming Documents - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 105681705 - Control 2737649659 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Seller</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS UAE Setup - Control Seller - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 105681705 - Control 2080212904 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the type of the seller's legal registration: trade license, Emirates ID, passport or cabinet decision.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS UAE Setup - Control Seller Legal Reg. Type - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 105681705 - Action 285658317 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shows the e-invoices sent to and received from the ASP, with their status.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS UAE Setup - Action Submissions - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 105681705 - Action 285658317 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Submissions</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS UAE Setup - Action Submissions - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 105681705 - Action 2045771728 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Signs in to the ASP and connects this company. For Pagero, a browser tab opens to sign in; then paste the code from the address bar.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS UAE Setup - Action ConnectAsp - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 105681705 - Action 2045771728 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Connect to ASP</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS UAE Setup - Action ConnectAsp - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1634645093 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>UAE E-Invoice Submissions</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS UAE Submissions - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1634645093 - Control 3414495286 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Accredited Service Provider.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS UAE Submissions - Control ASP - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1634645093 - Control 3946975412 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the document ID at the ASP.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS UAE Submissions - Control ASP Document ID - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1634645093 - Control 486908828 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the sales document number.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS UAE Submissions - Control Document No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1634645093 - Control 310582248 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the e-document.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS UAE Submissions - Control E-Document Entry No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1634645093 - Control 2199882250 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies whether the document was received from a supplier.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS UAE Submissions - Control Incoming - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1634645093 - Control 2705199325 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies when the status was last read.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS UAE Submissions - Control Last Status At - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1634645093 - Control 513339096 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the latest status from the ASP.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS UAE Submissions - Control Status - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1634645093 - Control 170103281 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the latest message from the ASP, including rejection reasons.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS UAE Submissions - Control Status Message - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1634645093 - Control 2147549896 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies when the document was sent or received.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS UAE Submissions - Control Submitted At - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1634645093 - Action 4103248860 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shows the last response from the ASP.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS UAE Submissions - Action ShowResponse - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1634645093 - Action 4103248860 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Show last response</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS UAE Submissions - Action ShowResponse - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 53134387 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>UAE E-Invoice Check</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS UAE Validation Issues - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 53134387 - Control 2046523539 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the PINT AE field or rule.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS UAE Validation Issues - Control Field Reference - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 53134387 - Control 3458448172 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies where to fix it.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS UAE Validation Issues - Control Fix In - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 53134387 - Control 3320823955 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the document line, if the issue is on a line.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS UAE Validation Issues - Control Line No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 53134387 - Control 3080618677 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies what is missing or wrong.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CIS UAE Validation Issues - Control Message - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2779564264 - Control 2829451875 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 523354100">
+          <source>UAE e-invoicing</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension CIS UAE Customer Card - Control CISUAEEInvoicing - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2779564264 - Control 3567945288 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 523354100">
+          <source>Specifies the trade license issuing authority, or the ISO country code of the passport.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension CIS UAE Customer Card - Control CIS UAE Legal Reg. Authority - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2779564264 - Control 1618159775 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 523354100">
+          <source>Specifies the type of the customer's legal registration: trade license, Emirates ID, passport or cabinet decision.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension CIS UAE Customer Card - Control CIS UAE Legal Reg. Type - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3897749163 - Control 2829451875 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
+          <source>UAE e-invoicing</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension CIS UAE Item Card - Control CISUAEEInvoicing - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3897749163 - Control 3742602690 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
+          <source>Specifies the Harmonized System code of the goods.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension CIS UAE Item Card - Control CIS UAE HS Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3897749163 - Control 587494865 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
+          <source>Specifies the service accounting code (SAC) of the service.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension CIS UAE Item Card - Control CIS UAE Service Acc. Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3916842636 - Action 1780554622 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2716593954">
+          <source>Checks that this posted document has every field a UAE e-invoice needs, and lists what is missing.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension CIS UAE Posted Sales Cr. Memo - Action CISUAECheckEInvoice - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3916842636 - Action 1780554622 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2716593954">
+          <source>Check UAE e-invoice</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension CIS UAE Posted Sales Cr. Memo - Action CISUAECheckEInvoice - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 462151976 - Action 1780554622 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2420212404">
+          <source>Checks that this posted document has every field a UAE e-invoice needs, and lists what is missing.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension CIS UAE Posted Sales Invoice - Action CISUAECheckEInvoice - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 462151976 - Action 1780554622 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2420212404">
+          <source>Check UAE e-invoice</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension CIS UAE Posted Sales Invoice - Action CISUAECheckEInvoice - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3324222837 - Action 1780554622 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1708100201">
+          <source>Checks that this document has every field a UAE e-invoice needs, and lists what is missing.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension CIS UAE Sales Credit Memo - Action CISUAECheckEInvoice - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3324222837 - Action 1780554622 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1708100201">
+          <source>Check UAE e-invoice</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension CIS UAE Sales Credit Memo - Action CISUAECheckEInvoice - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3933670687 - Action 1780554622 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4034894651">
+          <source>Checks that this document has every field a UAE e-invoice needs, and lists what is missing.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension CIS UAE Sales Invoice - Action CISUAECheckEInvoice - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3933670687 - Action 1780554622 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4034894651">
+          <source>Check UAE e-invoice</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension CIS UAE Sales Invoice - Action CISUAECheckEInvoice - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 707570858 - Action 1780554622 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1673401186">
+          <source>Checks that this document has every field a UAE e-invoice needs, and lists what is missing.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension CIS UAE Sales Order - Action CISUAECheckEInvoice - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 707570858 - Action 1780554622 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1673401186">
+          <source>Check UAE e-invoice</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension CIS UAE Sales Order - Action CISUAECheckEInvoice - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3106481788 - Control 1528755519 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4132487568">
+          <source>Specifies the exemption reason text shown with the exemption code.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension CIS UAE VAT Posting Setup - Control CIS UAE Exemption Reason - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 879745884 - Field 244933191 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1994964448">
+          <source>Specifies how the customer takes part in UAE e-invoicing. It decides the buyer electronic address on the e-invoice.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE Customer - Field CIS UAE Buyer Status - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 879745884 - Field 244933191 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1994964448">
+          <source>UAE e-invoicing status</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE Customer - Field CIS UAE Buyer Status - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 879745884 - Field 3580887957 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1994964448">
+          <source>Specifies the emirate of the billing address: AUH, DXB, SHJ, UAQ, FUJ, AJM or RAK. For customers outside the UAE, the County field is used.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE Customer - Field CIS UAE Emirate - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 879745884 - Field 3580887957 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1994964448">
+          <source>Emirate</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE Customer - Field CIS UAE Emirate - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 879745884 - Field 3567945288 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1994964448">
+          <source>Issuing authority or passport country</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE Customer - Field CIS UAE Legal Reg. Authority - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 879745884 - Field 874493428 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1994964448">
+          <source>Specifies the customer's trade license, Emirates ID, passport or cabinet decision number.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE Customer - Field CIS UAE Legal Reg. ID - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 879745884 - Field 874493428 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1994964448">
+          <source>UAE legal registration ID</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE Customer - Field CIS UAE Legal Reg. ID - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 879745884 - Field 1618159775 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1994964448">
+          <source>UAE legal registration type</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE Customer - Field CIS UAE Legal Reg. Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 879745884 - Field 2422896757 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1994964448">
+          <source>Specifies the customer's 10-digit Tax Identification Number, used as its electronic address (0235 scheme).</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE Customer - Field CIS UAE TIN - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 879745884 - Field 2422896757 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1994964448">
+          <source>UAE TIN</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE Customer - Field CIS UAE TIN - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 879745884 - Field 1587528928 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1994964448">
+          <source>Specifies the eight transaction type flags copied to new sales documents, for example 00000001 for exports.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE Customer - Field CIS UAE Transaction Type - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 879745884 - Field 1587528928 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1994964448">
+          <source>Default UAE transaction type</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE Customer - Field CIS UAE Transaction Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1541037391 - Field 3742602690 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3276313895">
+          <source>HS code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE Item - Field CIS UAE HS Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1541037391 - Field 1952737111 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3276313895">
+          <source>Specifies whether the item is goods, services or both on UAE e-invoices. Goods need an HS code and services a service accounting code.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE Item - Field CIS UAE Item Type - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1541037391 - Field 1952737111 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3276313895">
+          <source>UAE item type</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE Item - Field CIS UAE Item Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1541037391 - Field 587494865 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3276313895">
+          <source>Service accounting code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE Item - Field CIS UAE Service Acc. Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2446522915 - Field 2981234962 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 552782286">
+          <source>Specifies the beneficiary ID for a supply involving a free trade zone (transaction flag 1).</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE Sales Cr.Memo Hdr. - Field CIS UAE Beneficiary ID - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2446522915 - Field 2981234962 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 552782286">
+          <source>UAE free zone beneficiary ID</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE Sales Cr.Memo Hdr. - Field CIS UAE Beneficiary ID - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2446522915 - Field 3581773715 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 552782286">
+          <source>Specifies the credit note reason code: DL8.61.1.A to DL8.61.1.E, or VD for a volume discount.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE Sales Cr.Memo Hdr. - Field CIS UAE Credit Reason - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2446522915 - Field 3581773715 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 552782286">
+          <source>UAE credit note reason</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE Sales Cr.Memo Hdr. - Field CIS UAE Credit Reason - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2446522915 - Field 716044717 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 552782286">
+          <source>Specifies the invoice that a credit note corrects, when Applies-to Doc. No. is empty.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE Sales Cr.Memo Hdr. - Field CIS UAE Orig. Invoice No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2446522915 - Field 716044717 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 552782286">
+          <source>UAE original invoice no.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE Sales Cr.Memo Hdr. - Field CIS UAE Orig. Invoice No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2446522915 - Field 3219282638 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 552782286">
+          <source>Specifies the last day of the billing period for a summary invoice or continuous supply.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE Sales Cr.Memo Hdr. - Field CIS UAE Period End - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2446522915 - Field 3219282638 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 552782286">
+          <source>UAE invoice period end</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE Sales Cr.Memo Hdr. - Field CIS UAE Period End - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2446522915 - Field 4154162823 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 552782286">
+          <source>Specifies the first day of the billing period. Required for a summary invoice (transaction flag 4) and used for continuous supplies (flag 5).</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE Sales Cr.Memo Hdr. - Field CIS UAE Period Start - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2446522915 - Field 4154162823 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 552782286">
+          <source>UAE invoice period start</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE Sales Cr.Memo Hdr. - Field CIS UAE Period Start - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2446522915 - Field 3367204526 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 552782286">
+          <source>Specifies the TRN of the principal you invoice on behalf of, for disclosed agent billing (transaction flag 6). It must differ from your own TRN.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE Sales Cr.Memo Hdr. - Field CIS UAE Principal TRN - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2446522915 - Field 3367204526 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 552782286">
+          <source>UAE principal TRN</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE Sales Cr.Memo Hdr. - Field CIS UAE Principal TRN - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2446522915 - Field 1587528928 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 552782286">
+          <source>Specifies the eight PINT AE transaction type flags: free trade zone, deemed supply, margin scheme, summary invoice, continuous supply, disclosed agent billing, e-commerce, exports. For example 00000001 for an export.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE Sales Cr.Memo Hdr. - Field CIS UAE Transaction Type - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2446522915 - Field 1587528928 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 552782286">
+          <source>UAE transaction type</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE Sales Cr.Memo Hdr. - Field CIS UAE Transaction Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2219479909 - Field 2981234962 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1192395785">
+          <source>Specifies the beneficiary ID for a supply involving a free trade zone (transaction flag 1).</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE Sales Header - Field CIS UAE Beneficiary ID - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2219479909 - Field 2981234962 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1192395785">
+          <source>UAE free zone beneficiary ID</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE Sales Header - Field CIS UAE Beneficiary ID - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2219479909 - Field 3581773715 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1192395785">
+          <source>Specifies the credit note reason code: DL8.61.1.A to DL8.61.1.E, or VD for a volume discount.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE Sales Header - Field CIS UAE Credit Reason - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2219479909 - Field 3581773715 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1192395785">
+          <source>UAE credit note reason</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE Sales Header - Field CIS UAE Credit Reason - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2219479909 - Field 716044717 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1192395785">
+          <source>Specifies the invoice that a credit note corrects, when Applies-to Doc. No. is empty.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE Sales Header - Field CIS UAE Orig. Invoice No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2219479909 - Field 716044717 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1192395785">
+          <source>UAE original invoice no.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE Sales Header - Field CIS UAE Orig. Invoice No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2219479909 - Field 3219282638 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1192395785">
+          <source>Specifies the last day of the billing period for a summary invoice or continuous supply.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE Sales Header - Field CIS UAE Period End - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2219479909 - Field 3219282638 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1192395785">
+          <source>UAE invoice period end</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE Sales Header - Field CIS UAE Period End - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2219479909 - Field 4154162823 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1192395785">
+          <source>Specifies the first day of the billing period. Required for a summary invoice (transaction flag 4) and used for continuous supplies (flag 5).</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE Sales Header - Field CIS UAE Period Start - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2219479909 - Field 4154162823 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1192395785">
+          <source>UAE invoice period start</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE Sales Header - Field CIS UAE Period Start - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2219479909 - Field 3367204526 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1192395785">
+          <source>Specifies the TRN of the principal you invoice on behalf of, for disclosed agent billing (transaction flag 6). It must differ from your own TRN.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE Sales Header - Field CIS UAE Principal TRN - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2219479909 - Field 3367204526 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1192395785">
+          <source>UAE principal TRN</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE Sales Header - Field CIS UAE Principal TRN - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2219479909 - Field 1587528928 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1192395785">
+          <source>Specifies the eight PINT AE transaction type flags: free trade zone, deemed supply, margin scheme, summary invoice, continuous supply, disclosed agent billing, e-commerce, exports. For example 00000001 for an export.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE Sales Header - Field CIS UAE Transaction Type - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2219479909 - Field 1587528928 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1192395785">
+          <source>UAE transaction type</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE Sales Header - Field CIS UAE Transaction Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3159172760 - Field 2981234962 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 809936682">
+          <source>Specifies the beneficiary ID for a supply involving a free trade zone (transaction flag 1).</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE Sales Inv. Header - Field CIS UAE Beneficiary ID - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3159172760 - Field 2981234962 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 809936682">
+          <source>UAE free zone beneficiary ID</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE Sales Inv. Header - Field CIS UAE Beneficiary ID - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3159172760 - Field 3581773715 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 809936682">
+          <source>Specifies the credit note reason code: DL8.61.1.A to DL8.61.1.E, or VD for a volume discount.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE Sales Inv. Header - Field CIS UAE Credit Reason - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3159172760 - Field 3581773715 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 809936682">
+          <source>UAE credit note reason</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE Sales Inv. Header - Field CIS UAE Credit Reason - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3159172760 - Field 716044717 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 809936682">
+          <source>Specifies the invoice that a credit note corrects, when Applies-to Doc. No. is empty.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE Sales Inv. Header - Field CIS UAE Orig. Invoice No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3159172760 - Field 716044717 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 809936682">
+          <source>UAE original invoice no.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE Sales Inv. Header - Field CIS UAE Orig. Invoice No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3159172760 - Field 3219282638 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 809936682">
+          <source>Specifies the last day of the billing period for a summary invoice or continuous supply.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE Sales Inv. Header - Field CIS UAE Period End - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3159172760 - Field 3219282638 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 809936682">
+          <source>UAE invoice period end</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE Sales Inv. Header - Field CIS UAE Period End - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3159172760 - Field 4154162823 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 809936682">
+          <source>Specifies the first day of the billing period. Required for a summary invoice (transaction flag 4) and used for continuous supplies (flag 5).</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE Sales Inv. Header - Field CIS UAE Period Start - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3159172760 - Field 4154162823 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 809936682">
+          <source>UAE invoice period start</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE Sales Inv. Header - Field CIS UAE Period Start - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3159172760 - Field 3367204526 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 809936682">
+          <source>Specifies the TRN of the principal you invoice on behalf of, for disclosed agent billing (transaction flag 6). It must differ from your own TRN.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE Sales Inv. Header - Field CIS UAE Principal TRN - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3159172760 - Field 3367204526 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 809936682">
+          <source>UAE principal TRN</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE Sales Inv. Header - Field CIS UAE Principal TRN - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3159172760 - Field 1587528928 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 809936682">
+          <source>Specifies the eight PINT AE transaction type flags: free trade zone, deemed supply, margin scheme, summary invoice, continuous supply, disclosed agent billing, e-commerce, exports. For example 00000001 for an export.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE Sales Inv. Header - Field CIS UAE Transaction Type - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3159172760 - Field 1587528928 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 809936682">
+          <source>UAE transaction type</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE Sales Inv. Header - Field CIS UAE Transaction Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3106481788 - Field 2726342632 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4132487568">
+          <source>Specifies the exemption reason code for category E, for example DL8.46.2 (residential units).</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE VAT Posting Setup - Field CIS UAE Exemption Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3106481788 - Field 2726342632 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4132487568">
+          <source>UAE exemption reason code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE VAT Posting Setup - Field CIS UAE Exemption Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3106481788 - Field 1528755519 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4132487568">
+          <source>UAE exemption reason</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE VAT Posting Setup - Field CIS UAE Exemption Reason - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3106481788 - Field 2553921256 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4132487568">
+          <source>Specifies the type of goods under the domestic reverse charge (BTAE-09): DL8.48.8.1 gold and diamonds, DL8.48.8.2 electronic devices, DL8.48.3.1 crude or refined oil, DL8.48.3.2 natural gas, DL8.48.3.3 pure hydrocarbons.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE VAT Posting Setup - Field CIS UAE RCM Goods Type - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3106481788 - Field 2553921256 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4132487568">
+          <source>UAE reverse charge goods type</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE VAT Posting Setup - Field CIS UAE RCM Goods Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3106481788 - Field 3528393271 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4132487568">
+          <source>Specifies the PINT AE tax category: S standard, Z zero rated, E exempt, O out of scope, AE reverse charge. If blank, AE is used for reverse charge VAT and S when VAT % is above zero.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE VAT Posting Setup - Field CIS UAE Tax Category - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3106481788 - Field 3528393271 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4132487568">
+          <source>UAE tax category</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE VAT Posting Setup - Field CIS UAE Tax Category - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1845306334 - EnumValue 1371923692 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source> </source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum CIS UAE ASP - EnumValue   - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1845306334 - EnumValue 3371545260 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Loopback test adapter (no ASP)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum CIS UAE ASP - EnumValue Loopback (testing) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1845306334 - EnumValue 2938130098 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Pagero</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum CIS UAE ASP - EnumValue Pagero - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3243936969 - EnumValue 1065337893 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Production</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum CIS UAE ASP Environment - EnumValue Production - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3243936969 - EnumValue 3732224266 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Test</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum CIS UAE ASP Environment - EnumValue Test - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 244933191 - EnumValue 388054450 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Consumer (out of scope)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum CIS UAE Buyer Status - EnumValue Consumer - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 244933191 - EnumValue 2038721034 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Export without Peppol ID (0235:9900000099)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum CIS UAE Buyer Status - EnumValue Export No Peppol ID - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 244933191 - EnumValue 1079307697 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Not on UAE e-invoicing (0235:9900000098)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum CIS UAE Buyer Status - EnumValue Not Onboarded - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 244933191 - EnumValue 4059628121 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>UAE e-invoicing participant</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum CIS UAE Buyer Status - EnumValue Participant - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1952737111 - EnumValue 1371923692 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source> </source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum CIS UAE Item Type - EnumValue   - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1952737111 - EnumValue 1557983838 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Both</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum CIS UAE Item Type - EnumValue B - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1952737111 - EnumValue 2664468049 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Goods</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum CIS UAE Item Type - EnumValue G - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1952737111 - EnumValue 2533498501 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Services</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum CIS UAE Item Type - EnumValue S - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1618159775 - EnumValue 1371923692 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source> </source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum CIS UAE Legal Reg. Type - EnumValue   - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1618159775 - EnumValue 4161399809 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cabinet decision (CD)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum CIS UAE Legal Reg. Type - EnumValue CD - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1618159775 - EnumValue 4032101564 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Emirates ID (EID)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum CIS UAE Legal Reg. Type - EnumValue EID - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1618159775 - EnumValue 4240109830 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Passport (PAS)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum CIS UAE Legal Reg. Type - EnumValue PAS - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1618159775 - EnumValue 1777377724 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Commercial/trade license (TL)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum CIS UAE Legal Reg. Type - EnumValue TL - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 254763744 - EnumValue 4032710828 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Accepted by ASP</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum CIS UAE Submission Status - EnumValue Accepted by ASP - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 254763744 - EnumValue 1249475212 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Created</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum CIS UAE Submission Status - EnumValue Created - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 254763744 - EnumValue 545346504 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Delivered to buyer</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum CIS UAE Submission Status - EnumValue Delivered - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 254763744 - EnumValue 2248886284 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Error</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum CIS UAE Submission Status - EnumValue Error - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 254763744 - EnumValue 496445946 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Rejected</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum CIS UAE Submission Status - EnumValue Rejected - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 254763744 - EnumValue 2303351921 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reported to FTA</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum CIS UAE Submission Status - EnumValue Reported to FTA - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 254763744 - EnumValue 2561328176 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sent to ASP</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum CIS UAE Submission Status - EnumValue Sent - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="EnumExtension 2646497017 - EnumValue 258516713 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 397551968">
+          <source>PINT AE (United Arab Emirates)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">EnumExtension CIS UAE Format - EnumValue CIS UAE PINT AE - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="EnumExtension 2033643193 - EnumValue 1845306334 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 1694972421">
+          <source>UAE Accredited Service Provider</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">EnumExtension CIS UAE Service Integration - EnumValue CIS UAE ASP - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 1758803202 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>GCC E-Invoicing UAE administration</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet CIS E-INV UAE ADMIN - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 3068867796 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>GCC E-Invoicing UAE posting user</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet CIS E-INV UAE USER - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PermissionSet 2929895761 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>GCC E-Invoicing administration</source>
           <note from="Developer" annotates="general" priority="2"></note>
