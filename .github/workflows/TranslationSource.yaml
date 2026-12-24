@@ -1,0 +1,54 @@
+name: Translation source
+
+# Compiles the app on Linux with a BcContainerHelper compiler folder and commits the generated
+# XLIFF source (GCC E-Invoicing.g.xlf) to tools/translations, so translators (and the
+# ar-SA file) can be kept in sync without a local Business Central environment.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['GCC E-Invoicing/**', '.github/workflows/TranslationSource.yaml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: translation-source-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  xlf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile and extract g.xlf
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Install-Module BcContainerHelper -Force -AllowClobber -Scope CurrentUser
+          Import-Module BcContainerHelper
+          $app = Get-Content 'GCC E-Invoicing/app.json' | ConvertFrom-Json
+          $major = ([Version]$app.application).Major
+          $artifactUrl = Get-BCArtifactUrl -type Sandbox -country w1 -version "$major" -select Latest
+          Write-Host "Artifact: $artifactUrl"
+          $compiler = New-BcCompilerFolder -artifactUrl $artifactUrl -cacheFolder (Join-Path $env:RUNNER_TEMP 'bcartifacts') -containerName 'xlf'
+          $out = Join-Path $env:RUNNER_TEMP 'out'
+          New-Item -ItemType Directory -Path $out -Force | Out-Null
+          Compile-AppWithBcCompilerFolder -compilerFolder $compiler -appProjectFolder (Resolve-Path 'GCC E-Invoicing').Path -appOutputFolder $out -appSymbolsFolder (Join-Path $env:RUNNER_TEMP 'symbols')
+          $xlf = Get-ChildItem 'GCC E-Invoicing/Translations' -Filter '*.g.xlf' | Select-Object -First 1
+          if (-not $xlf) { throw 'No g.xlf generated' }
+          New-Item -ItemType Directory -Path 'tools/translations' -Force | Out-Null
+          Copy-Item $xlf.FullName 'tools/translations/' -Force
+      - name: Commit g.xlf if it changed
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f tools/translations
+          if git diff --cached --quiet; then echo "No change"; exit 0; fi
+          git commit -m "Update translation source (g.xlf)"
+          # A push may land on the branch while the compiler runs (for example a glossary update),
+          # so replay the g.xlf commit on top of it instead of failing the push. The compile leaves
+          # tracked files changed, hence --autostash.
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+          git push
