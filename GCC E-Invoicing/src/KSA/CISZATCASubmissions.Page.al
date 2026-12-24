@@ -28,6 +28,7 @@ page 70827578 "CIS ZATCA Submissions"
                 field("EGS Unit Code"; Rec."EGS Unit Code") { ToolTip = 'Specifies the EGS unit that signed the document.'; }
                 field(ICV; Rec.ICV) { ToolTip = 'Specifies the invoice counter value of the document.'; }
                 field("Invoice Hash"; Rec."Invoice Hash") { ToolTip = 'Specifies the invoice hash; the next document carries it as its previous invoice hash.'; }
+                field("Earlier Signature"; Rec."Earlier Signature") { ToolTip = 'Specifies the EGS unit and counter that signed this document before it was released to be signed again by another unit.'; }
             }
         }
     }
@@ -56,6 +57,18 @@ page 70827578 "CIS ZATCA Submissions"
                 trigger OnAction()
                 begin
                     DownloadBlob(Rec.FieldNo("Signed XML"), 'signed');
+                end;
+            }
+            action(SignAgain)
+            {
+                Caption = 'Sign again with default EGS unit';
+                ToolTip = 'For a document ZATCA refused (HTTP 400) or whose EGS unit could not sign in (HTTP 401 or 403), let the current default EGS unit sign it again. Afterwards, run Recreate Document and Send Document on the e-document. Documents ZATCA accepted, or whose outcome is unknown, cannot be signed again.';
+                Image = Signature;
+
+                trigger OnAction()
+                begin
+                    Rec.ReleaseForDefaultUnit();
+                    CurrPage.Update(false);
                 end;
             }
             action(DownloadCleared)
