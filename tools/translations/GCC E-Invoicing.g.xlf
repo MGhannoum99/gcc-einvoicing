@@ -2814,7 +2814,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension CIS UAE Item Card - Control CIS UAE HS Code - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 3897749163 - Control 587494865 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
-          <source>Specifies the service accounting code (SAC) of the service.</source>
+          <source>Specifies the service accounting code (SAC) of the service. Optional; sent when filled in.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension CIS UAE Item Card - Control CIS UAE Service Acc. Code - Property ToolTip</note>
         </trans-unit>
@@ -2939,7 +2939,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE Item - Field CIS UAE HS Code - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 1541037391 - Field 1952737111 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3276313895">
-          <source>Specifies whether the item is goods, services or both on UAE e-invoices. Goods need an HS code and services a service accounting code.</source>
+          <source>Specifies whether the item is goods, services or both on UAE e-invoices. Goods need an HS code. A service accounting code for services is optional.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE Item - Field CIS UAE Item Type - Property ToolTip</note>
         </trans-unit>
