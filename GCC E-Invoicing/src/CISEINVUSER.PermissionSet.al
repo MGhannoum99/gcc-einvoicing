@@ -2,11 +2,13 @@ namespace CloudIT.EInvoicing;
 
 using CloudIT.EInvoicing.KSA;
 using CloudIT.EInvoicing.Core;
+using CloudIT.EInvoicing.UAE;
 
 permissionset 70827576 "CIS E-INV USER"
 {
     Caption = 'GCC E-Invoicing posting user';
     Assignable = true;
+    IncludedPermissionSets = "CIS E-INV UAE USER";
     Permissions =
         tabledata "CIS ZATCA Setup" = R,
         tabledata "CIS ZATCA EGS Unit" = RM,
