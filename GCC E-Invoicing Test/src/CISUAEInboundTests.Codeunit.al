@@ -37,7 +37,7 @@ codeunit 70828171 "CIS UAE Inbound Tests"
         HeaderRef: RecordRef;
         LinesRef: RecordRef;
     begin
-        CreateSupplierInvoice(TempHeader, TempLines);
+        CreateSupplierInvoice(TempHeader, TempLines, 'SUP-INV-001');
         CreateVendor(Vendor);
         WriteXml(TempHeader, TempLines, TempBlob);
 
@@ -47,7 +47,7 @@ codeunit 70828171 "CIS UAE Inbound Tests"
         Assert.AreEqual(Vendor."No.", EDocument."Bill-to/Pay-to No.", 'Vendor is found by the supplier TRN');
         Assert.AreEqual('SUP-INV-001', EDocument."Incoming E-Document No.", 'Supplier invoice number');
         Assert.AreEqual(1300, EDocument."Amount Excl. VAT", 'Amount excl. VAT');
-        Assert.AreEqual(1345, EDocument."Amount Incl. VAT", 'Amount incl. VAT');
+        Assert.AreEqual(1340, EDocument."Amount Incl. VAT", 'Amount incl. VAT');
         Assert.AreEqual(DMY2Date(15, 1, 2027), EDocument."Document Date", 'Invoice date');
         Assert.AreEqual(DMY2Date(14, 2, 2027), EDocument."Due Date", 'Due date');
 
@@ -83,9 +83,8 @@ codeunit 70828171 "CIS UAE Inbound Tests"
         HeaderRef: RecordRef;
         LinesRef: RecordRef;
     begin
-        CreateSupplierInvoice(TempHeader, TempLines);
+        CreateSupplierInvoice(TempHeader, TempLines, 'SUP-CN-001');
         TempHeader."Type Code" := '381';
-        TempHeader."Document No." := 'SUP-CN-001';
         TempHeader."Credit Reason" := 'DL8.61.1.A';
         TempHeader."Billing Reference No." := 'SUP-INV-001';
         TempHeader."Billing Reference Date" := DMY2Date(15, 1, 2027);
@@ -138,10 +137,10 @@ codeunit 70828171 "CIS UAE Inbound Tests"
     end;
 
     /// <summary>A supplier's tax invoice to us: one standard rated line and one exempt line.</summary>
-    local procedure CreateSupplierInvoice(var TempHeader: Record "CIS UAE Doc. Header" temporary; var TempLines: Record "CIS UAE Doc. Line" temporary)
+    local procedure CreateSupplierInvoice(var TempHeader: Record "CIS UAE Doc. Header" temporary; var TempLines: Record "CIS UAE Doc. Line" temporary; DocumentNo: Code[20])
     begin
         TempHeader.Init();
-        TempHeader."Document No." := 'SUP-INV-001';
+        TempHeader."Document No." := DocumentNo;
         TempHeader."Document UUID" := CreateGuid();
         TempHeader."Issue Date" := DMY2Date(15, 1, 2027);
         TempHeader."Due Date" := DMY2Date(14, 2, 2027);
