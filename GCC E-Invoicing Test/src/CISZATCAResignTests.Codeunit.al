@@ -40,6 +40,34 @@ codeunit 70828076 "CIS ZATCA Resign Tests"
     end;
 
     [Test]
+    [HandlerFunctions('ConfirmYes')]
+    procedure SigningAgainKeepsEarlierSignature()
+    var
+        Submission: Record "CIS ZATCA Submission";
+        InStr: InStream;
+        SignedXml: Text;
+    begin
+        // [GIVEN] a failed document released for the new default unit
+        CreateSubmission(Submission, -6, '', 401);
+        SetDefaultUnit(NewUnitTxt);
+        Submission.ReleaseForDefaultUnit();
+
+        // [WHEN] Recreate Document signs it with the new unit (what CIS ZATCA Format.Create stores)
+        Submission.StoreSignature(-6, NewUnitTxt, 3, 'new-hash', CreateGuid(), false, 'TEST-6', '<Invoice>new</Invoice>');
+
+        // [THEN] the new signature is stored and the earlier one is still there for audit
+        Submission.Get(-6);
+        Submission.CalcFields("Signed XML", "Earlier Signed XML");
+        Assert.AreEqual(NewUnitTxt, Submission."EGS Unit Code", 'The new unit must be stored.');
+        Assert.IsTrue(Submission.ICV = 3, 'The new counter must be stored.');
+        Submission."Signed XML".CreateInStream(InStr, TextEncoding::UTF8);
+        InStr.Read(SignedXml);
+        Assert.AreEqual('<Invoice>new</Invoice>', SignedXml, 'The new signed XML must be stored.');
+        Assert.IsTrue(StrPos(Submission."Earlier Signature", OldUnitTxt) = 1, 'Earlier signature must survive signing again.');
+        Assert.IsTrue(Submission."Earlier Signed XML".HasValue(), 'Earlier signed XML must survive signing again.');
+    end;
+
+    [Test]
     procedure AcceptedDocumentIsNeverReleased()
     var
         Submission: Record "CIS ZATCA Submission";

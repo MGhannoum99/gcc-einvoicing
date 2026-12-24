@@ -71,6 +71,17 @@ page 70827578 "CIS ZATCA Submissions"
                     CurrPage.Update(false);
                 end;
             }
+            action(DownloadEarlierSigned)
+            {
+                Caption = 'Download earlier signed XML';
+                ToolTip = 'Download the signed XML from before the document was signed again by another EGS unit, kept for audit.';
+                Image = ExportFile;
+
+                trigger OnAction()
+                begin
+                    DownloadBlob(Rec.FieldNo("Earlier Signed XML"), 'earlier-signed');
+                end;
+            }
             action(DownloadCleared)
             {
                 Caption = 'Download cleared XML';

@@ -96,4 +96,32 @@ table 70827579 "CIS ZATCA Submission"
         "HTTP Status" := 0;
         Modify();
     end;
+
+    /// <summary>
+    /// Stores a new signature for an e-document. A submission that already exists (one released with
+    /// ReleaseForDefaultUnit) is updated in place, so Earlier Signature and Earlier Signed XML are kept for audit.
+    /// </summary>
+    procedure StoreSignature(EDocumentEntryNo: Integer; EGSUnitCode: Code[20]; NewICV: BigInteger; NewInvoiceHash: Text[100]; NewDocumentUuid: Guid; IsSimplified: Boolean; DocumentNo: Code[20]; SignedXml: Text)
+    var
+        OutStr: OutStream;
+        Exists: Boolean;
+    begin
+        Exists := Get(EDocumentEntryNo);
+        if not Exists then begin
+            Init();
+            "E-Document Entry No." := EDocumentEntryNo;
+        end;
+        "EGS Unit Code" := EGSUnitCode;
+        ICV := NewICV;
+        "Invoice Hash" := NewInvoiceHash;
+        "Document UUID" := NewDocumentUuid;
+        Simplified := IsSimplified;
+        "Document No." := DocumentNo;
+        "Signed XML".CreateOutStream(OutStr, TextEncoding::UTF8);
+        OutStr.WriteText(SignedXml);
+        if Exists then
+            Modify()
+        else
+            Insert();
+    end;
 }
