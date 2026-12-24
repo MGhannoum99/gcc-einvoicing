@@ -21,9 +21,12 @@ page 70827576 "CIS ZATCA EGS Units"
                 field("Invoice Types"; Rec."Invoice Types") { ToolTip = 'Specifies which invoice types the unit issues: 1100 = standard and simplified.'; }
                 field(Location; Rec.Location) { ToolTip = 'Specifies the registered address of the unit.'; }
                 field(Status; Rec.Status) { ToolTip = 'Specifies how far onboarding has progressed.'; }
-                field(Environment; Rec.Environment) { ToolTip = 'Specifies the Fatoora environment this EGS unit got its CSIDs from. Its certificates only work there.'; }
+                field(Environment; Rec.Environment) { ToolTip = 'Specifies the Fatoora environment this EGS unit got its CSIDs from. Its certificates only work there. It is filled in when the compliance CSID is requested.'; HideValue = NotOnboarded; }
                 field("Last ICV"; Rec."Last ICV") { ToolTip = 'Specifies the last invoice counter value used.'; }
                 field("Certificate Expires On"; Rec."Certificate Expires On") { ToolTip = 'Specifies when the production CSID expires.'; }
+                field("Certificate Issued On"; Rec."Certificate Issued On") { ToolTip = 'Specifies when ZATCA issued the production CSID certificate. It changes when the CSID is renewed.'; }
+                field("Certificate Serial No."; Rec."Certificate Serial No.") { ToolTip = 'Specifies the serial number of the production CSID certificate. It changes when the CSID is renewed.'; }
+                field("Renewal Pending"; Rec."Renewal Pending") { ToolTip = 'Specifies that ZATCA has issued a compliance CSID for a renewal and the unit still has to pass the compliance checks and get the new production CSID. The current production CSID stays in use until then. Run Renew production CSID again to continue without a new OTP.'; }
             }
         }
     }
@@ -74,6 +77,25 @@ page 70827576 "CIS ZATCA EGS Units"
                     Onboarding.RunComplianceChecks(Rec);
                 end;
             }
+            action(RenewCsid)
+            {
+                Caption = 'Renew production CSID';
+                ToolTip = 'Renew the production CSID before it expires, with a new OTP from the Fatoora portal. ZATCA first issues a compliance CSID, so the compliance checks run again before the new production CSID is stored. The current CSID keeps working until then.';
+                Image = Refresh;
+
+                trigger OnAction()
+                var
+                    Onboarding: Codeunit "CIS ZATCA Onboarding";
+                    OtpDialog: Page "CIS ZATCA OTP Dialog";
+                begin
+                    // A renewal that already has its compliance CSID resumes without a new OTP.
+                    if not Rec."Renewal Pending" then
+                        if OtpDialog.RunModal() <> Action::OK then
+                            exit;
+                    Onboarding.RenewProductionCsid(Rec, OtpDialog.GetOtp());
+                    CurrPage.Update(false);
+                end;
+            }
             action(DownloadComplianceRequest)
             {
                 Caption = 'Download compliance test request';
@@ -102,4 +124,24 @@ page 70827576 "CIS ZATCA EGS Units"
             }
         }
     }
+
+    var
+        NotOnboarded: Boolean;
+
+    trigger OnOpenPage()
+    var
+        EGSUnit: Record "CIS ZATCA EGS Unit";
+    begin
+        // Units whose production certificate has passed its end date show as Expired.
+        EGSUnit.SetRange(Status, EGSUnit.Status::Active);
+        if EGSUnit.FindSet(true) then
+            repeat
+                EGSUnit.MarkExpiredIfNeeded();
+            until EGSUnit.Next() = 0;
+    end;
+
+    trigger OnAfterGetRecord()
+    begin
+        NotOnboarded := Rec.Status in [Rec.Status::New, Rec.Status::"Key Created"];
+    end;
 }

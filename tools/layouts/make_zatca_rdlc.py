@@ -49,8 +49,11 @@ class Rdl:
                 % (escape(value), font, size, '<FontWeight>Bold</FontWeight>' if bold else ''))
 
     def para(self, value, size=9, bold=False, align='Left', font=FONT):
-        return ('<Paragraph><TextRuns>%s</TextRuns><Style><TextAlign>%s</TextAlign></Style></Paragraph>'
-                % (self.run(value, size, bold, font), align))
+        # The 2D font draws each text line as a band of QR modules. Default line spacing leaves white
+        # stripes between bands, which makes the QR code unreadable, so line height = font size.
+        line_height = '<LineHeight>%spt</LineHeight>' % size if font == QR_FONT else ''
+        return ('<Paragraph><TextRuns>%s</TextRuns><Style><TextAlign>%s</TextAlign>%s</Style></Paragraph>'
+                % (self.run(value, size, bold, font), align, line_height))
 
     def textbox(self, paras, pos=None, rtl=False, border=False, shade=None, hidden=None, prefix='Tb'):
         """paras: list of (value, size, bold, align[, font]). pos: (top, left, height, width) in cm, or None in a tablix cell."""
@@ -110,9 +113,10 @@ def doc_rectangle(r):
     # Title (left) and QR code (right).
     items.append(r.textbox([(f('TitleEn'), 14, True, 'Left')], (0, 0, 0.8, 13)))
     items.append(r.textbox([(f('TitleAr'), 14, True, 'Right')], (0.8, 0, 0.8, 13), rtl=True))
-    items.append(r.textbox([(f('QrCode'), 4, False, 'Center', QR_FONT)], (0, 14.5, 4.2, 4.5)))
+    # 5pt gives modules of about 0.45 mm, large enough for phone scanners; the box is wide enough not to wrap.
+    items.append(r.textbox([(f('QrCode'), 5, False, 'Center', QR_FONT)], (0, 13.5, 4.8, 5.5)))
     items.append(r.textbox([(lit('QR code not available / رمز الاستجابة السريعة غير متاح'), 7, False, 'Center')],
-                           (4.3, 14.5, 0.6, 4.5), hidden='=CStr(First(Fields!QrMissing.Value)) <> "True"'))
+                           (4.9, 13.5, 0.6, 5.5), hidden='=CStr(First(Fields!QrMissing.Value)) <> "True"'))
     # Document details.
     rows = [('Number', 'الرقم', 'No'), ('Issue date', 'تاريخ الإصدار', 'IssueDate'), ('Issue time', 'وقت الإصدار', 'IssueTime'),
             ('Supply date', 'تاريخ التوريد', 'SupplyDate'), ('Currency', 'العملة', 'CurrencyCode'),

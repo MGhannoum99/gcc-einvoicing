@@ -58,6 +58,11 @@ table 70827576 "CIS ZATCA EGS Unit"
             Caption = 'Onboarded in';
             Editable = false;
         }
+        field(23; "Renewal Pending"; Boolean)
+        {
+            Caption = 'Renewal in progress';
+            Editable = false;
+        }
         field(30; "Compliance Request ID"; Text[50])
         {
             Caption = 'Compliance request ID';
@@ -74,6 +79,16 @@ table 70827576 "CIS ZATCA EGS Unit"
         field(33; "Certificate Expires On"; DateTime)
         {
             Caption = 'Certificate expires on';
+            Editable = false;
+        }
+        field(34; "Certificate Serial No."; Text[100])
+        {
+            Caption = 'Certificate serial no.';
+            Editable = false;
+        }
+        field(35; "Certificate Issued On"; DateTime)
+        {
+            Caption = 'Certificate issued on';
             Editable = false;
         }
         field(40; "Last ICV"; BigInteger)
@@ -152,17 +167,46 @@ table 70827576 "CIS ZATCA EGS Unit"
         OutStr.Write(CertificateBase64);
     end;
 
-    /// <summary>Sets Certificate Expires On from the stored production certificate.</summary>
+    /// <summary>Sets Certificate Issued On, Expires On and the serial number from the stored production certificate.</summary>
     procedure UpdateCertificateExpiry()
+    begin
+        UpdateCertificateExpiry(GetCertificate(true));
+    end;
+
+    /// <summary>
+    /// Sets Certificate Issued On, Expires On and the serial number from the given production certificate. Callers that
+    /// have just called SetCertificate pass the new certificate here: reading it back with GetCertificate runs
+    /// CalcFields, which can return the value still stored in the database instead of the one not yet modified.
+    /// </summary>
+    procedure UpdateCertificateExpiry(CertificateBase64: Text)
     var
         X509: Codeunit "CIS X509 Reader";
-        Certificate: Text;
     begin
-        Certificate := GetCertificate(true);
-        if Certificate = '' then
+        if CertificateBase64 = '' then
             exit;
-        X509.LoadFromBase64(Certificate);
+        X509.LoadFromBase64(CertificateBase64);
         "Certificate Expires On" := X509.ValidTo();
+        "Certificate Issued On" := X509.ValidFrom();
+        "Certificate Serial No." := CopyStr(X509.SerialNumberDecimal(), 1, MaxStrLen("Certificate Serial No."));
+    end;
+
+    /// <summary>True when the production certificate's end date has passed.</summary>
+    procedure IsCertificateExpired(): Boolean
+    begin
+        exit(("Certificate Expires On" <> 0DT) and ("Certificate Expires On" < CurrentDateTime()));
+    end;
+
+    /// <summary>
+    /// Sets an active unit whose production certificate has passed its end date to Expired, so it can be
+    /// onboarded again. ZATCA only renews a CSID that is still valid. Returns true when the status changed.
+    /// </summary>
+    procedure MarkExpiredIfNeeded(): Boolean
+    begin
+        if (Status <> Status::Active) or not IsCertificateExpired() then
+            exit(false);
+        Status := Status::Expired;
+        Modify();
+        exit(true);
     end;
 
     /// <summary>Certificates only work in the Fatoora environment that issued them.</summary>
@@ -170,7 +214,11 @@ table 70827576 "CIS ZATCA EGS Unit"
     var
         Setup: Record "CIS ZATCA Setup";
         WrongEnvironmentErr: Label 'EGS unit %1 was onboarded in the %2 environment, but ZATCA Setup now uses %3. Onboard a new EGS unit for %3 and make it the default, or switch ZATCA Setup back to %2.', Comment = '%1 = EGS unit code, %2 = environment of the unit, %3 = environment in ZATCA Setup';
+        NotOnboardedErr: Label 'EGS unit %1 is not onboarded yet (status: %2). Run Create signing key and Request compliance CSID first.', Comment = '%1 = EGS unit code, %2 = status';
     begin
+        // Onboarded in is only set with the compliance CSID; before that it shows the enum default.
+        if Status in [Status::New, Status::"Key Created"] then
+            Error(NotOnboardedErr, Code, Status);
         Setup.GetRecordOnce();
         if Environment <> Setup.Environment then
             Error(WrongEnvironmentErr, Code, Environment, Setup.Environment);

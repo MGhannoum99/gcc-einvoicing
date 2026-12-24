@@ -5,12 +5,12 @@
   "version": "1.0.0.0",
   "brief": "ZATCA (Saudi Arabia) Phase 2 and UAE PINT AE e-invoicing for Business Central.",
   "description": "Direct connection from Business Central to ZATCA's Fatoora platform: UBL 2.1 XML, invoice hash chain, ECDSA secp256k1 cryptographic stamp, QR code, CSID onboarding and renewal, clearance and reporting. UAE: PINT AE invoices and credit notes with pre-send validation, sent and received through Accredited Service Providers. Built on the Business Central E-Document framework.",
-  "privacyStatement": "https://www.clouditservice.com/privacy",
-  "EULA": "https://www.clouditservice.com/eula",
-  "help": "https://www.clouditservice.com/einvoicing/help",
-  "url": "https://www.clouditservice.com",
-  "logo": "logo.png",
-  "contextSensitiveHelpUrl": "https://www.clouditservice.com/einvoicing/help/",
+  "privacyStatement": "https://clouditservice.com/privacy/",
+  "EULA": "https://clouditservice.com/eula/",
+  "help": "https://clouditservice.com/support/",
+  "url": "https://clouditservice.com/appsource/",
+  "logo": "cloudit-logo-250.png",
+  "contextSensitiveHelpUrl": "https://clouditservice.com/support/",
   "dependencies": [
     {
       "id": "e1d97edc-c239-46b4-8d84-6368bdf67c8b",
