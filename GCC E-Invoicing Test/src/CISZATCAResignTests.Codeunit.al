@@ -59,7 +59,7 @@ codeunit 70828076 "CIS ZATCA Resign Tests"
         Submission.Get(-6);
         Submission.CalcFields("Signed XML", "Earlier Signed XML");
         Assert.AreEqual(NewUnitTxt, Submission."EGS Unit Code", 'The new unit must be stored.');
-        Assert.AreEqual(3, Submission.ICV, 'The new counter must be stored.');
+        Assert.IsTrue(Submission.ICV = 3, 'The new counter must be stored.');
         Submission."Signed XML".CreateInStream(InStr, TextEncoding::UTF8);
         InStr.Read(SignedXml);
         Assert.AreEqual('<Invoice>new</Invoice>', SignedXml, 'The new signed XML must be stored.');
