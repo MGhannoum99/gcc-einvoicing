@@ -25,13 +25,12 @@ codeunit 70827777 "CIS UAE Validator"
         EmirateErr: Label '%1 must be one of AUH, DXB, SHJ, UAQ, FUJ, AJM, RAK.', Comment = '%1 = field description';
         TransactionTypeErr: Label 'The UAE transaction type must be 8 characters of 0 and 1, for example 00000000.';
         ExportFlagErr: Label 'The customer is set up as an export buyer without a Peppol ID, so the export flag (last of the 8 transaction type flags) must be 1.';
-        UnsupportedFlagErr: Label 'Transaction type flag "%1" is not supported yet by this connector.', Comment = '%1 = flag name';
         ConsumerErr: Label 'The customer is a consumer, which is out of scope for UAE e-invoicing. Use a document sending profile without e-documents for this customer.';
         RateErr: Label 'The exchange rate to AED is missing for currency %1. When the local currency is not AED, set up currency AED with exchange rates for the document date.', Comment = '%1 = currency code';
         NoLinesErr: Label 'The document has no lines with a quantity.';
         CategoryErr: Label 'Set the UAE tax category (S, Z, E or O) for VAT posting setup %1.', Comment = '%1 = VAT bus. / prod. posting group';
-        UnsupportedCategoryErr: Label 'Tax category %1 (VAT posting setup %2) is not supported. Use S, Z, E, O or AE; the margin scheme (N) and sales tax are not supported yet.', Comment = '%1 = category, %2 = posting groups';
-        RcmGoodsErr: Label 'Reverse charge (AE) lines need the reverse charge goods type DL8.48.8.1, DL8.48.8.2, DL8.48.3.1, DL8.48.3.2 or DL8.48.3.3 (VAT posting setup %1).', Comment = '%1 = posting groups';
+        UnsupportedCategoryErr: Label 'Tax category %1 (VAT posting setup %2) is not supported. Use S, Z, E, O, AE or N; sales tax is not supported.', Comment = '%1 = category, %2 = posting groups';
+        RcmGoodsErr: Label 'Reverse charge (AE) lines need the reverse charge goods type DL8.48.8.1, DL8.48.8.2, DL8.48.8.3, DL8.48.3.1, DL8.48.3.2 or DL8.48.3.3 (VAT posting setup %1).', Comment = '%1 = posting groups';
         GtinErr: Label 'Reverse charge (AE) lines need the item GTIN (IBT-157) on the item card.';
         ReverseChargeBuyerTrnErr: Label 'Reverse charge (AE) lines need the buyer TRN (IBT-048).';
         BeneficiaryTxt: Label 'Free trade zone beneficiary ID (BTAE-01)';
@@ -44,7 +43,6 @@ codeunit 70827777 "CIS UAE Validator"
         ZeroRateErr: Label 'Category Z needs a VAT rate of zero (VAT posting setup %1).', Comment = '%1 = posting groups';
         ExemptionErr: Label 'Category E needs an exemption reason code DL8.46.1 to DL8.46.4 (VAT posting setup %1).', Comment = '%1 = posting groups';
         HsCodeErr: Label 'Items of type goods need an HS code.';
-        SacErr: Label 'Items of type services need a service accounting code.';
         OnlyExemptErr: Label 'A tax invoice or credit note must have at least one line that is not exempt (E) or out of scope (O).';
         CreditReasonErr: Label 'The credit note reason must be one of DL8.61.1.A to DL8.61.1.E, or VD.';
         IbanErr: Label 'Payment means 30 (credit transfer) needs the company IBAN.';
@@ -64,7 +62,8 @@ codeunit 70827777 "CIS UAE Validator"
         BuyerTrnTxt: Label 'Buyer TRN (IBT-048)';
         BuyerLegalIdTxt: Label 'Buyer legal registration ID (IBT-047)';
         BuyerLegalTypeTxt: Label 'Buyer legal registration type (BTAE-16)';
-        BuyerIdOrTrnTxt: Label 'Buyer TRN (IBT-048) or legal registration ID (IBT-047)';
+        BuyerTrnNotOnboardedTxt: Label 'Buyer TRN (IBT-048) for a buyer without a UAE e-invoicing ID';
+        CommercialBuyerLegalTxt: Label 'Buyer legal registration ID (IBT-047) for a commercial invoice or credit note (type 480 or 81, all lines exempt or out of scope)';
         BuyerStreetTxt: Label 'Buyer address line 1 (IBT-050)';
         BuyerCityTxt: Label 'Buyer city (IBT-052)';
         BuyerSubdivisionTxt: Label 'Buyer emirate or state (IBT-054)';
@@ -75,7 +74,9 @@ codeunit 70827777 "CIS UAE Validator"
         DeliveryTxt: Label 'Deliver-to street, city and state for exports (IBT-075, IBT-077, IBT-079)';
         ItemNameTxt: Label 'Item name (IBT-153)';
         IssueDateTxt: Label 'Invoice date (IBT-002)';
-        MarginSchemeTxt: Label 'Margin scheme';
+        MarginOnlyNErr: Label 'A profit margin scheme invoice (transaction flag 3) can only have lines with tax category N. Line %1 has category %2.', Comment = '%1 = line no., %2 = category';
+        NWithoutMarginErr: Label 'Tax category N is only for the profit margin scheme. Set transaction flag 3 (00100000) on the document, or use another category (VAT posting setup %1).', Comment = '%1 = posting groups';
+        MarginRateErr: Label 'Category N needs the VAT rate of the margin, above zero (VAT posting setup %1).', Comment = '%1 = posting groups';
 
     /// <summary>Validates a mapped document. Returns true when there are no findings.</summary>
     procedure Validate(var Header: Record "CIS UAE Doc. Header"; var Lines: Record "CIS UAE Doc. Line"; var Issues: Record "CIS UAE Validation Issue"): Boolean
@@ -102,11 +103,8 @@ codeunit 70827777 "CIS UAE Validator"
         Flags := Header."Transaction Type";
         if (StrLen(Flags) <> 8) or (DelChr(Flags, '=', '01') <> '') then
             Add(Issues, 'ibr-154-ae', TransactionTypeErr, 0, DocumentTxt)
-        else begin
-            // The margin scheme needs category N with the margin as taxable amount, which this release does not calculate.
-            CheckFlagSupported(Issues, Flags, 3, MarginSchemeTxt);
+        else
             CheckSpecialSupply(Header, Issues);
-        end;
 
         if Header.IsCreditNote() then begin
             if not IsCreditReason(Header."Credit Reason") then
@@ -188,13 +186,13 @@ codeunit 70827777 "CIS UAE Validator"
         if (Header."Buyer TRN" <> '') and (Header."Buyer Country" = 'AE') and not IsTrn(Header."Buyer TRN") then
             Add(Issues, 'ibr-132-ae', StrSubstNo(TrnFormatErr, BuyerTrnTxt), 0, DocumentTxt);
 
-        // ibr-149-ae: a participant buyer (TIN starting 1) needs its legal registration ID.
-        if Header."Buyer Status" = Header."Buyer Status"::Participant then
-            if Header."Buyer Legal Reg. ID" = '' then
-                AddRequired(Issues, 'ibr-149-ae', BuyerLegalIdTxt, CustomerTxt);
-        // ibr-135-ae: outside exports, the buyer needs a TRN or a legal registration ID.
-        if not Header.IsExport() and (Header."Buyer TRN" = '') and (Header."Buyer Legal Reg. ID" = '') then
-            AddRequired(Issues, 'ibr-135-ae', BuyerIdOrTrnTxt, CustomerTxt);
+        // ibr-135-ae (PINT AE 1.0.5): outside exports, a buyer whose electronic address is not its TIN needs a TRN.
+        // A buyer that is a participant is identified by its TIN, so it needs neither (guidelines v2.1, Appendix 6).
+        if not Header.IsExport() and (Header."Buyer Status" <> Header."Buyer Status"::Participant) and (Header."Buyer TRN" = '') then
+            AddRequired(Issues, 'ibr-135-ae', BuyerTrnNotOnboardedTxt, CustomerTxt);
+        // ibr-136-ae: a commercial invoice or credit note (480, 81) needs the buyer legal registration ID.
+        if Header.IsCommercial() and (Header."Buyer Legal Reg. ID" = '') then
+            AddRequired(Issues, 'ibr-136-ae', CommercialBuyerLegalTxt, CustomerTxt);
         if (Header."Buyer Legal Reg. ID" <> '') and (Header."Buyer Legal Reg. Type" = Header."Buyer Legal Reg. Type"::" ") then
             AddRequired(Issues, 'ibr-180-ae', BuyerLegalTypeTxt, CustomerTxt);
         if (Header."Buyer Legal Reg. ID" <> '') and (Header."Buyer Legal Reg. Type" in [Header."Buyer Legal Reg. Type"::TL, Header."Buyer Legal Reg. Type"::PAS]) and (Header."Buyer Legal Reg. Authority" = '') then
@@ -242,6 +240,13 @@ codeunit 70827777 "CIS UAE Validator"
                             AddLine(Issues, 'ibr-167-ae', StrSubstNo(ExemptionErr, Lines."VAT Setup Key"), Lines."Line No.", VatSetupTxt);
                     'O':
                         ;
+                    'N':
+                        begin
+                            if not Header.HasFlag(3) then
+                                AddLine(Issues, 'ibr-116-ae', StrSubstNo(NWithoutMarginErr, Lines."VAT Setup Key"), Lines."Line No.", VatSetupTxt);
+                            if Lines."VAT %" <= 0 then
+                                AddLine(Issues, 'ibr-111-ae', StrSubstNo(MarginRateErr, Lines."VAT Setup Key"), Lines."Line No.", VatSetupTxt);
+                        end;
                     'AE':
                         begin
                             HasReverseCharge := true;
@@ -255,21 +260,18 @@ codeunit 70827777 "CIS UAE Validator"
                 end;
             if not (Lines."Tax Category" in ['E', 'O']) then
                 HasTaxableLine := true;
+            // ibr-116-ae: on a margin scheme invoice every line is category N.
+            if Header.HasFlag(3) and (Lines."Tax Category" <> 'N') then
+                AddLine(Issues, 'ibr-116-ae', StrSubstNo(MarginOnlyNErr, Lines."Line No.", Lines."Tax Category"), Lines."Line No.", VatSetupTxt);
             if (Lines."Item Type" in [Lines."Item Type"::G, Lines."Item Type"::B]) and (Lines."HS Code" = '') then
                 AddLine(Issues, 'ibr-184-ae', HsCodeErr, Lines."Line No.", ItemTxt);
-            if (Lines."Item Type" in [Lines."Item Type"::S, Lines."Item Type"::B]) and (Lines."Service Accounting Code" = '') then
-                AddLine(Issues, 'ibr-185-ae', SacErr, Lines."Line No.", ItemTxt);
         until Lines.Next() = 0;
-        if not HasTaxableLine then
+        // ibr-151-ae: a tax invoice or credit note (380, 381) needs a taxable line. The mapping already turns
+        // documents with only E and O lines into 480 or 81, so this fires only with flags 2, 3 or 4 set.
+        if not HasTaxableLine and not Header.IsCommercial() then
             Add(Issues, 'ibr-151-ae', OnlyExemptErr, 0, DocumentTxt);
         if HasReverseCharge and (Header."Buyer TRN" = '') then
             Add(Issues, 'ibr-103-ae', ReverseChargeBuyerTrnErr, 0, CustomerTxt);
-    end;
-
-    local procedure CheckFlagSupported(var Issues: Record "CIS UAE Validation Issue"; Flags: Text; Position: Integer; FlagName: Text)
-    begin
-        if CopyStr(Flags, Position, 1) = '1' then
-            Add(Issues, 'BTAE-02', StrSubstNo(UnsupportedFlagErr, FlagName), 0, DocumentTxt);
     end;
 
     procedure IsTin(Value: Text): Boolean
@@ -294,7 +296,7 @@ codeunit 70827777 "CIS UAE Validator"
 
     procedure IsRcmGoodsType(Value: Text): Boolean
     begin
-        exit(Value in ['DL8.48.8.1', 'DL8.48.8.2', 'DL8.48.3.1', 'DL8.48.3.2', 'DL8.48.3.3']);
+        exit(Value in ['DL8.48.8.1', 'DL8.48.8.2', 'DL8.48.8.3', 'DL8.48.3.1', 'DL8.48.3.2', 'DL8.48.3.3']);
     end;
 
     procedure IsExemptionCode(Value: Text): Boolean

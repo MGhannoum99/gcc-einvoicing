@@ -361,6 +361,31 @@ SAMPLES = {
         seller=SELLER, buyer=BUYER,
         lines=[dict(id="10000", qty=1, unit="H87", price="400", net="400", vat="20", cat="S", pct=5,
                     name="Gift", description="Business gift without consideration", item_type="G", hs_code="940320")]),
+    "invoice-margin-scheme": dict(
+        no="SI-0007", uuid="6f1b8a52-6e2c-4c4f-9e60-1f3a2a7c0008", issue_date="2027-01-15", due_date="2027-01-15",
+        type_code="380", transaction_type="00100000", currency="AED", payment_means="30", iban="AE070331234567890123456",
+        seller=SELLER, buyer=BUYER,
+        lines=[dict(id="10000", qty=1, unit="H87", price="1000", net="1000", vat="0", cat="N", pct=5,
+                    name="Used car", description="Second-hand vehicle under the profit margin scheme", item_type="G",
+                    hs_code="870323")]),
+    "invoice-commercial-exempt": dict(
+        no="SI-0008", uuid="6f1b8a52-6e2c-4c4f-9e60-1f3a2a7c0009", issue_date="2027-01-15", due_date="2027-02-14",
+        type_code="480", transaction_type="00000000", currency="AED", payment_means="30", iban="AE070331234567890123456",
+        seller=SELLER, buyer=BUYER,
+        lines=[
+            dict(id="10000", qty=1, unit="E48", price="2000", net="2000", vat="0", cat="E", pct=0,
+                 name="Loan arrangement", description="Exempt financial service", item_type="S",
+                 exemption_code="DL8.46.1", exemption_reason="Financial services"),
+            dict(id="20000", qty=1, unit="E48", price="300", net="300", vat="0", cat="O", pct=0,
+                 name="Fine recharge", description="Out of scope recharge", item_type="S"),
+        ]),
+    "creditnote-commercial-exempt": dict(
+        no="CM-0002", uuid="6f1b8a52-6e2c-4c4f-9e60-1f3a2a7c0010", issue_date="2027-01-20", type_code="81",
+        transaction_type="00000000", currency="AED", credit_reason="DL8.61.1.C", billing_ref="SI-0008",
+        billing_ref_date="2027-01-15", seller=SELLER, buyer=BUYER,
+        lines=[dict(id="10000", qty=1, unit="E48", price="500", net="500", vat="0", cat="E", pct=0,
+                    name="Loan arrangement", description="Fee reduction", item_type="S",
+                    exemption_code="DL8.46.1", exemption_reason="Financial services")]),
 }
 
 if __name__ == "__main__":

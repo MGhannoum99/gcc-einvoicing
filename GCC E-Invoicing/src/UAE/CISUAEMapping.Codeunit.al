@@ -48,6 +48,8 @@ codeunit 70827775 "CIS UAE Mapping"
                     SalesInvoiceLine.Quantity, SalesInvoiceLine."Unit of Measure Code", SalesInvoiceLine."Unit Price", SalesInvoiceHeader."Prices Including VAT",
                     SalesInvoiceLine.Amount, SalesInvoiceLine."Amount Including VAT", SalesInvoiceLine."VAT %", SalesInvoiceLine."VAT Bus. Posting Group", SalesInvoiceLine."VAT Prod. Posting Group");
             until SalesInvoiceLine.Next() = 0;
+        ApplyMarginScheme(Header, Lines);
+        ApplyDocumentType(Header, Lines);
     end;
 
     procedure FromSalesCrMemo(SalesCrMemoHeader: Record "Sales Cr.Memo Header"; var Header: Record "CIS UAE Doc. Header"; var Lines: Record "CIS UAE Doc. Line")
@@ -73,6 +75,8 @@ codeunit 70827775 "CIS UAE Mapping"
                     SalesCrMemoLine.Quantity, SalesCrMemoLine."Unit of Measure Code", SalesCrMemoLine."Unit Price", SalesCrMemoHeader."Prices Including VAT",
                     SalesCrMemoLine.Amount, SalesCrMemoLine."Amount Including VAT", SalesCrMemoLine."VAT %", SalesCrMemoLine."VAT Bus. Posting Group", SalesCrMemoLine."VAT Prod. Posting Group");
             until SalesCrMemoLine.Next() = 0;
+        ApplyMarginScheme(Header, Lines);
+        ApplyDocumentType(Header, Lines);
     end;
 
     /// <summary>Maps an unposted sales document, for the readiness check before posting. Amounts are as on the lines now.</summary>
@@ -108,6 +112,8 @@ codeunit 70827775 "CIS UAE Mapping"
                     SalesLine.Quantity, SalesLine."Unit of Measure Code", SalesLine."Unit Price", SalesHeader."Prices Including VAT",
                     SalesLine.Amount, SalesLine."Amount Including VAT", SalesLine."VAT %", SalesLine."VAT Bus. Posting Group", SalesLine."VAT Prod. Posting Group");
             until SalesLine.Next() = 0;
+        ApplyMarginScheme(Header, Lines);
+        ApplyDocumentType(Header, Lines);
     end;
 
     local procedure InitHeader(var Header: Record "CIS UAE Doc. Header"; DocumentNo: Code[20]; TypeCode: Code[3]; IssueDate: Date; CurrencyCode: Code[10]; CurrencyFactor: Decimal)
@@ -336,6 +342,67 @@ codeunit 70827775 "CIS UAE Mapping"
                 Lines.GTIN := Item.GTIN;
             end;
         Lines.Insert();
+    end;
+
+    /// <summary>
+    /// Profit margin scheme (transaction flag 3, or VAT posting setup category N): the invoice shows
+    /// no VAT, because VAT is due on the margin only and the buyer cannot recover it. Each line goes
+    /// out as category N with the full amount charged as its taxable amount, zero VAT, and the VAT
+    /// rate of the margin (ibr-111-ae: above zero, 5 when the posting setup has none).
+    /// </summary>
+    local procedure ApplyMarginScheme(var Header: Record "CIS UAE Doc. Header"; var Lines: Record "CIS UAE Doc. Line")
+    var
+        GrossAmount: Decimal;
+    begin
+        Lines.Reset();
+        if not Lines.FindSet() then
+            exit;
+        repeat
+            if Header.HasFlag(3) or (Lines."Tax Category" = 'N') then begin
+                GrossAmount := Lines."Line Amount" + Lines."VAT Amount";
+                if (Lines."VAT Amount" <> 0) and (Lines."Line Amount" <> 0) then
+                    Lines."Unit Price" := Round(Lines."Unit Price" * GrossAmount / Lines."Line Amount", 0.00001);
+                Lines."Line Amount" := GrossAmount;
+                Lines."VAT Amount" := 0;
+                Lines."Tax Category" := 'N';
+                if Lines."VAT %" <= 0 then
+                    Lines."VAT %" := StandardVatRate();
+                Lines."Exemption Code" := '';
+                Lines."Exemption Reason" := '';
+                Lines.Modify();
+            end;
+        until Lines.Next() = 0;
+    end;
+
+    /// <summary>
+    /// Guidelines v2.1 section 18.3.1: an invoice made up only of exempt (E) and out-of-scope (O) supplies
+    /// is a commercial invoice, type 480; its credit note is type 81. ibr-151-ae rejects 380 and 381 for them.
+    /// Deemed supply, margin scheme and summary invoices stay tax invoices (ibr-157-ae).
+    /// </summary>
+    local procedure ApplyDocumentType(var Header: Record "CIS UAE Doc. Header"; var Lines: Record "CIS UAE Doc. Line")
+    begin
+        if Header.HasFlag(2) or Header.HasFlag(3) or Header.HasFlag(4) then
+            exit;
+        Lines.Reset();
+        if Lines.IsEmpty() then
+            exit;
+        Lines.SetFilter("Tax Category", '<>E&<>O');
+        if not Lines.IsEmpty() then begin
+            Lines.Reset();
+            exit;
+        end;
+        Lines.Reset();
+        if Header.IsCreditNote() then
+            Header."Type Code" := '81'
+        else
+            Header."Type Code" := '480';
+        Header.Modify();
+    end;
+
+    local procedure StandardVatRate(): Decimal
+    begin
+        // UAE standard VAT rate (Federal Decree-Law No. 8 of 2017, Article 3).
+        exit(5);
     end;
 
     local procedure UnitCode(UnitOfMeasureCode: Code[10]): Code[10]

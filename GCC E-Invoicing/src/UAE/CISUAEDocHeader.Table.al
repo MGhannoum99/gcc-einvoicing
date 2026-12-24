@@ -17,7 +17,7 @@ table 70827776 "CIS UAE Doc. Header"
         field(2; "Document UUID"; Guid) { Caption = 'Document UUID (BTAE-07)'; }
         field(3; "Issue Date"; Date) { Caption = 'Issue Date'; }
         field(4; "Due Date"; Date) { Caption = 'Due Date'; }
-        field(5; "Type Code"; Code[3]) { Caption = 'Type Code (380 invoice, 381 credit note)'; }
+        field(5; "Type Code"; Code[3]) { Caption = 'Type Code (380 tax invoice, 381 tax credit note, 480 commercial invoice, 81 commercial credit note)'; }
         field(6; "Transaction Type"; Code[8]) { Caption = 'Transaction type flags (BTAE-02)'; }
         field(7; "Currency Code"; Code[3]) { Caption = 'Currency Code'; }
         field(8; "AED Rate"; Decimal) { Caption = 'AED per unit of document currency (BTAE-04)'; DecimalPlaces = 0 : 6; }
@@ -73,6 +73,12 @@ table 70827776 "CIS UAE Doc. Header"
     procedure IsCreditNote(): Boolean
     begin
         exit("Type Code" in ['381', '81']);
+    end;
+
+    /// <summary>Commercial invoice (480) or credit note (81): only exempt or out-of-scope supplies.</summary>
+    procedure IsCommercial(): Boolean
+    begin
+        exit("Type Code" in ['480', '81']);
     end;
 
     procedure IsForeignCurrency(): Boolean

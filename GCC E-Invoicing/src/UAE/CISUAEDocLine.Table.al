@@ -16,7 +16,7 @@ table 70827777 "CIS UAE Doc. Line"
         field(6; "Unit Price"; Decimal) { Caption = 'Unit price excl. VAT (gross price)'; DecimalPlaces = 0 : 5; }
         field(7; "Line Amount"; Decimal) { Caption = 'Line net amount excl. VAT'; AutoFormatType = 1; }
         field(8; "VAT Amount"; Decimal) { Caption = 'Line VAT amount'; AutoFormatType = 1; }
-        field(9; "Tax Category"; Code[2]) { Caption = 'Tax category (S, Z, E, O, AE)'; }
+        field(9; "Tax Category"; Code[2]) { Caption = 'Tax category (S, Z, E, O, AE, N)'; }
         field(10; "VAT %"; Decimal) { Caption = 'VAT %'; DecimalPlaces = 0 : 2; }
         field(11; "Exemption Code"; Code[20]) { Caption = 'Exemption reason code'; }
         field(12; "Exemption Reason"; Text[250]) { Caption = 'Exemption reason'; }

@@ -263,6 +263,117 @@ codeunit 70828075 "CIS UAE PINT Tests"
         Assert.IsTrue(Validator.Validate(TempHeader, TempLines, TempIssues), Validator.Summary(TempIssues));
     end;
 
+    [Test]
+    procedure MarginSchemeNeedsCategoryNOnEveryLine()
+    var
+        TempHeader: Record "CIS UAE Doc. Header" temporary;
+        TempLines: Record "CIS UAE Doc. Line" temporary;
+        TempIssues: Record "CIS UAE Validation Issue" temporary;
+        Validator: Codeunit "CIS UAE Validator";
+        Builder: Codeunit "CIS UAE PINT Builder";
+        Xml: Text;
+    begin
+        CreateStandardInvoice(TempHeader, TempLines);
+        TempHeader."Transaction Type" := '00100000';
+        TempHeader.Modify();
+        Validator.Validate(TempHeader, TempLines, TempIssues);
+        TempIssues.SetRange("Field Reference", 'IBR-116-AE');
+        Assert.RecordIsNotEmpty(TempIssues);
+
+        TempLines.Get(10000);
+        TempLines."Tax Category" := 'N';
+        TempLines."Unit Price" := 315;
+        TempLines."Line Amount" := 945;
+        TempLines."VAT Amount" := 0;
+        TempLines.Modify();
+        Assert.IsTrue(Validator.Validate(TempHeader, TempLines, TempIssues), Validator.Summary(TempIssues));
+        Xml := Builder.Build(TempHeader, TempLines);
+        Assert.IsTrue(Xml.Contains('<cbc:ProfileExecutionID>00100000</cbc:ProfileExecutionID>'), 'Margin flag');
+        Assert.IsTrue(Xml.Contains('<cac:ClassifiedTaxCategory><cbc:ID>N</cbc:ID><cbc:Percent>5</cbc:Percent>'), 'Category N with rate');
+        Assert.IsTrue(Xml.Contains('<cbc:PayableAmount currencyID="AED">945.00</cbc:PayableAmount>'), 'No VAT added on top');
+    end;
+
+    [Test]
+    procedure CategoryNNeedsMarginFlag()
+    var
+        TempHeader: Record "CIS UAE Doc. Header" temporary;
+        TempLines: Record "CIS UAE Doc. Line" temporary;
+        TempIssues: Record "CIS UAE Validation Issue" temporary;
+        Validator: Codeunit "CIS UAE Validator";
+    begin
+        CreateStandardInvoice(TempHeader, TempLines);
+        TempLines.Get(10000);
+        TempLines."Tax Category" := 'N';
+        TempLines."VAT Amount" := 0;
+        TempLines.Modify();
+        Validator.Validate(TempHeader, TempLines, TempIssues);
+        TempIssues.SetRange("Field Reference", 'IBR-116-AE');
+        Assert.RecordIsNotEmpty(TempIssues);
+    end;
+
+    [Test]
+    procedure CommercialInvoiceForExemptSuppliesNeedsBuyerLegalId()
+    var
+        TempHeader: Record "CIS UAE Doc. Header" temporary;
+        TempLines: Record "CIS UAE Doc. Line" temporary;
+        TempIssues: Record "CIS UAE Validation Issue" temporary;
+        Validator: Codeunit "CIS UAE Validator";
+        Builder: Codeunit "CIS UAE PINT Builder";
+        Xml: Text;
+    begin
+        // Guidelines v2.1 18.3.1: only exempt or out-of-scope lines make a commercial invoice (480).
+        CreateStandardInvoice(TempHeader, TempLines);
+        TempLines.DeleteAll();
+        AddLine(TempLines, 10000, 1, 900, 900, 0, 'E', 0);
+        TempLines."Exemption Code" := 'DL8.46.1';
+        TempLines."Exemption Reason" := 'Financial services';
+        TempLines.Modify();
+        TempHeader."Type Code" := '480';
+        TempHeader."Buyer Legal Reg. ID" := '';
+        TempHeader."Buyer Legal Reg. Type" := TempHeader."Buyer Legal Reg. Type"::" ";
+        TempHeader."Buyer Legal Reg. Authority" := '';
+        TempHeader.Modify();
+        Validator.Validate(TempHeader, TempLines, TempIssues);
+        TempIssues.SetRange("Field Reference", 'IBR-136-AE');
+        Assert.RecordIsNotEmpty(TempIssues);
+        TempIssues.SetRange("Field Reference", 'IBR-151-AE');
+        Assert.RecordIsEmpty(TempIssues);
+
+        TempHeader."Buyer Legal Reg. Type" := TempHeader."Buyer Legal Reg. Type"::TL;
+        TempHeader."Buyer Legal Reg. ID" := 'CN-998877';
+        TempHeader."Buyer Legal Reg. Authority" := 'Abu Dhabi ADDED';
+        TempHeader.Modify();
+        Assert.IsTrue(Validator.Validate(TempHeader, TempLines, TempIssues), Validator.Summary(TempIssues));
+        Xml := Builder.Build(TempHeader, TempLines);
+        Assert.IsTrue(Xml.Contains('<cbc:InvoiceTypeCode>480</cbc:InvoiceTypeCode>'), 'Commercial invoice type');
+    end;
+
+    [Test]
+    procedure ParticipantBuyerNeedsNoLegalId()
+    var
+        TempHeader: Record "CIS UAE Doc. Header" temporary;
+        TempLines: Record "CIS UAE Doc. Line" temporary;
+        TempIssues: Record "CIS UAE Validation Issue" temporary;
+        Validator: Codeunit "CIS UAE Validator";
+    begin
+        // PINT AE 1.0.5: a buyer whose electronic address is its TIN needs no legal ID on a tax invoice.
+        CreateStandardInvoice(TempHeader, TempLines);
+        TempHeader."Buyer Legal Reg. ID" := '';
+        TempHeader."Buyer Legal Reg. Type" := TempHeader."Buyer Legal Reg. Type"::" ";
+        TempHeader."Buyer Legal Reg. Authority" := '';
+        TempHeader.Modify();
+        Assert.IsTrue(Validator.Validate(TempHeader, TempLines, TempIssues), Validator.Summary(TempIssues));
+
+        // A buyer that is not on the network yet needs its TRN (ibr-135-ae).
+        TempHeader."Buyer Status" := TempHeader."Buyer Status"::"Not Onboarded";
+        TempHeader."Buyer Endpoint" := '9900000098';
+        TempHeader."Buyer TRN" := '';
+        TempHeader.Modify();
+        Validator.Validate(TempHeader, TempLines, TempIssues);
+        TempIssues.SetRange("Field Reference", 'IBR-135-AE');
+        Assert.RecordIsNotEmpty(TempIssues);
+    end;
+
     local procedure CreateStandardInvoice(var TempHeader: Record "CIS UAE Doc. Header" temporary; var TempLines: Record "CIS UAE Doc. Line" temporary)
     begin
         TempHeader.Init();
