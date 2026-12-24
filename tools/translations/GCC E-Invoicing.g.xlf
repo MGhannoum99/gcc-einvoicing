@@ -1814,7 +1814,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Header - Field Transaction Type - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2342723483 - Field 354794055 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Type Code (380 invoice, 381 credit note)</source>
+          <source>Type Code (380 tax invoice, 381 tax credit note, 480 commercial invoice, 81 commercial credit note)</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Header - Field Type Code - Property Caption</note>
         </trans-unit>
@@ -1884,7 +1884,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Line - Field Service Accounting Code - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3450511252 - Field 495755103 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Tax category (S, Z, E, O, AE)</source>
+          <source>Tax category (S, Z, E, O, AE, N)</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table CIS UAE Doc. Line - Field Tax Category - Property Caption</note>
         </trans-unit>
@@ -2278,11 +2278,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType BuyerEmirateTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 439860874 - NamedType 3436580875" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Buyer TRN (IBT-048) or legal registration ID (IBT-047)</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType BuyerIdOrTrnTxt</note>
-        </trans-unit>
         <trans-unit id="Codeunit 439860874 - NamedType 3526164481" size-unit="char" translate="yes" xml:space="preserve">
           <source>Buyer legal registration ID (IBT-047)</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -2313,6 +2308,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType BuyerTinTxt</note>
         </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 4147169426" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Buyer TRN (IBT-048) for a buyer without a UAE e-invoicing ID</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType BuyerTrnNotOnboardedTxt</note>
+        </trans-unit>
         <trans-unit id="Codeunit 439860874 - NamedType 251550971" size-unit="char" translate="yes" xml:space="preserve">
           <source>Buyer TRN (IBT-048)</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -2327,6 +2327,11 @@
           <source>Set the UAE tax category (S, Z, E or O) for VAT posting setup %1.</source>
           <note from="Developer" annotates="general" priority="2">%1 = VAT bus. / prod. posting group</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType CategoryErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 433509922" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Buyer legal registration ID (IBT-047) for a commercial invoice or credit note (type 480 or 81, all lines exempt or out of scope)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType CommercialBuyerLegalTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 439860874 - NamedType 1466581505" size-unit="char" translate="yes" xml:space="preserve">
           <source>Company Information</source>
@@ -2423,15 +2428,25 @@
           <note from="Developer" annotates="general" priority="2">%1 = party</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType LegalAuthorityErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 439860874 - NamedType 1428561597" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Margin scheme</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType MarginSchemeTxt</note>
+        <trans-unit id="Codeunit 439860874 - NamedType 2065130611" size-unit="char" translate="yes" xml:space="preserve">
+          <source>A profit margin scheme invoice (transaction flag 3) can only have lines with tax category N. Line %1 has category %2.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = line no., %2 = category</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType MarginOnlyNErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 422214603" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Category N needs the VAT rate of the margin, above zero (VAT posting setup %1).</source>
+          <note from="Developer" annotates="general" priority="2">%1 = posting groups</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType MarginRateErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 439860874 - NamedType 3359697259" size-unit="char" translate="yes" xml:space="preserve">
           <source>The document has no lines with a quantity.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType NoLinesErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 439860874 - NamedType 2208894347" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Tax category N is only for the profit margin scheme. Set transaction flag 3 (00100000) on the document, or use another category (VAT posting setup %1).</source>
+          <note from="Developer" annotates="general" priority="2">%1 = posting groups</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType NWithoutMarginErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 439860874 - NamedType 267133852" size-unit="char" translate="yes" xml:space="preserve">
           <source>A tax invoice or credit note must have at least one line that is not exempt (E) or out of scope (O).</source>
@@ -2469,7 +2484,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType RateErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 439860874 - NamedType 46790619" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Reverse charge (AE) lines need the reverse charge goods type DL8.48.8.1, DL8.48.8.2, DL8.48.3.1, DL8.48.3.2 or DL8.48.3.3 (VAT posting setup %1).</source>
+          <source>Reverse charge (AE) lines need the reverse charge goods type DL8.48.8.1, DL8.48.8.2, DL8.48.8.3, DL8.48.3.1, DL8.48.3.2 or DL8.48.3.3 (VAT posting setup %1).</source>
           <note from="Developer" annotates="general" priority="2">%1 = posting groups</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType RcmGoodsErr</note>
         </trans-unit>
@@ -2482,11 +2497,6 @@
           <source>Reverse charge (AE) lines need the buyer TRN (IBT-048).</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType ReverseChargeBuyerTrnErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 439860874 - NamedType 3374039840" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Items of type services need a service accounting code.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType SacErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 439860874 - NamedType 3199147786" size-unit="char" translate="yes" xml:space="preserve">
           <source>Seller city (IBT-037)</source>
@@ -2559,14 +2569,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType TrnFormatErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 439860874 - NamedType 3489244460" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Tax category %1 (VAT posting setup %2) is not supported. Use S, Z, E, O or AE; the margin scheme (N) and sales tax are not supported yet.</source>
+          <source>Tax category %1 (VAT posting setup %2) is not supported. Use S, Z, E, O, AE or N; sales tax is not supported.</source>
           <note from="Developer" annotates="general" priority="2">%1 = category, %2 = posting groups</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType UnsupportedCategoryErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 439860874 - NamedType 3662975272" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Transaction type flag "%1" is not supported yet by this connector.</source>
-          <note from="Developer" annotates="general" priority="2">%1 = flag name</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CIS UAE Validator - NamedType UnsupportedFlagErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 439860874 - NamedType 1050726576" size-unit="char" translate="yes" xml:space="preserve">
           <source>VAT Posting Setup</source>
@@ -3174,7 +3179,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE VAT Posting Setup - Field CIS UAE Exemption Reason - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 3106481788 - Field 2553921256 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4132487568">
-          <source>Specifies the type of goods under the domestic reverse charge (BTAE-09): DL8.48.8.1 gold and diamonds, DL8.48.8.2 electronic devices, DL8.48.3.1 crude or refined oil, DL8.48.3.2 natural gas, DL8.48.3.3 pure hydrocarbons.</source>
+          <source>Specifies the type of goods under the domestic reverse charge (BTAE-09): DL8.48.8.1 gold and diamonds, DL8.48.8.2 electronic devices, DL8.48.8.3 metal scrap, DL8.48.3.1 crude or refined oil, DL8.48.3.2 natural gas, DL8.48.3.3 pure hydrocarbons.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE VAT Posting Setup - Field CIS UAE RCM Goods Type - Property ToolTip</note>
         </trans-unit>
@@ -3184,7 +3189,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE VAT Posting Setup - Field CIS UAE RCM Goods Type - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 3106481788 - Field 3528393271 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4132487568">
-          <source>Specifies the PINT AE tax category: S standard, Z zero rated, E exempt, O out of scope, AE reverse charge. If blank, AE is used for reverse charge VAT and S when VAT % is above zero.</source>
+          <source>Specifies the PINT AE tax category: S standard, Z zero rated, E exempt, O out of scope, AE reverse charge, N profit margin scheme. If blank, AE is used for reverse charge VAT and S when VAT % is above zero.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension CIS UAE VAT Posting Setup - Field CIS UAE Tax Category - Property ToolTip</note>
         </trans-unit>
